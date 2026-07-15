@@ -1,0 +1,126 @@
+{
+  "$schema": "./state-map.schema.json",
+  "name": "Native UI Autoresearch Demo",
+  "goal": 0.9,
+  "outputDir": "runs",
+  "target": {
+    "baseUrl": "web/index.html",
+    "browserChannel": "chrome",
+    "viewport": {
+      "width": 900,
+      "height": 700,
+      "deviceScaleFactor": 1
+    },
+    "captureAnimations": "disabled"
+  },
+  "vision": {
+    "enabled": true,
+    "required": true,
+    "provider": "codex-cli",
+    "command": "codex",
+    "model": null,
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "modelEnv": "VISION_MODEL",
+    "maxFindings": 8
+  },
+  "dimensions": [
+    {
+      "id": "geometry",
+      "label": "Geometry",
+      "question": "Do bounds, position, spacing, alignment, radii, and clipping match?"
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "question": "Do family, size, weight, line height, wrapping, truncation, and baseline match?"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "question": "Do foreground, surface, border, status, and icon colors match?"
+    },
+    {
+      "id": "iconography",
+      "label": "Iconography",
+      "question": "Do glyph identity, optical size, weight, alignment, and state tint match?"
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "question": "Do translucency, backdrop influence, blur, tint, shadow, border, and refraction match?"
+    },
+    {
+      "id": "state",
+      "label": "State behavior",
+      "question": "Does this state visibly behave like the same native interaction state and remain consistent with siblings?"
+    }
+  ],
+  "states": [
+    {
+      "id": "notice-card.rest.light.canvas-a",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "rest",
+      "backdrop": "canvas-a",
+      "url": "?state=notice-card.rest.light.canvas-a&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.rest.light.canvas-a.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [
+        {
+          "file": "native-source/README.md",
+          "symbol": "Example native source anchor",
+          "decides": "state semantics and intended token mapping"
+        }
+      ]
+    },
+    {
+      "id": "notice-card.hover.light.canvas-a",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "hover",
+      "backdrop": "canvas-a",
+      "url": "?state=notice-card.hover.light.canvas-a&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.hover.light.canvas-a.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [
+        {
+          "file": "native-source/README.md",
+          "symbol": "Example native source anchor",
+          "decides": "hover affordance and icon tint"
+        }
+      ]
+    },
+    {
+      "id": "notice-card.rest.dark.canvas-b",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "dark",
+      "interaction": "rest",
+      "backdrop": "canvas-b",
+      "url": "?state=notice-card.rest.dark.canvas-b&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.rest.dark.canvas-b.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [
+        {
+          "file": "native-source/README.md",
+          "symbol": "Example native source anchor",
+          "decides": "dark material intent and semantic color tokens"
+        }
+      ]
+    }
+  ]
+}

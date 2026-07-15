@@ -1,0 +1,28 @@
+{
+  "stateId": "component.interaction.theme.backdrop",
+  "kind": "native",
+  "nativeCommit": "",
+  "capturedAt": "",
+  "os": "",
+  "display": {
+    "width": 0,
+    "height": 0,
+    "scale": 2
+  },
+  "theme": "light",
+  "interaction": "rest",
+  "backdrop": "neutral-light",
+  "fixture": "",
+  "selectorEquivalent": "",
+  "captureBounds": {
+    "width": 0,
+    "height": 0
+  },
+  "accessibility": {
+    "reduceTransparency": false,
+    "increaseContrast": false,
+    "reduceMotion": true
+  },
+  "notes": ""
+}
+

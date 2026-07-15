@@ -1,0 +1,27 @@
+{
+  "name": "native-ui-autoresearch",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "A repeatable, auditable loop for recreating native app UI states in web code.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "audit": "node scripts/audit.mjs",
+    "reference:import": "node scripts/import-reference.mjs",
+    "demo:references": "node scripts/capture-reference.mjs --all",
+    "experiment": "node scripts/experiment.mjs",
+    "report": "node scripts/report.mjs",
+    "test": "node scripts/validate.mjs && node scripts/experiment.mjs --all --no-vision --label smoke-test"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.54.1",
+    "pngjs": "^7.0.0",
+    "ssim.js": "^3.5.0"
+  }
+}

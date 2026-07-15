@@ -1,0 +1,24 @@
+{
+  "stateId": "notice-card.hover.light.canvas-a",
+  "kind": "demo-seed",
+  "createdAt": "2026-07-15T23:10:09.046Z",
+  "source": "web demo pipeline seed",
+  "theme": "light",
+  "interaction": "hover",
+  "backdrop": "canvas-a",
+  "selector": "[data-capture-id=notice-card]",
+  "capture": {
+    "url": "file:///Users/mete/Developer/Remarc/.worktrees/native-ui-autoresearch/web/index.html?state=notice-card.hover.light.canvas-a&capture=1",
+    "bounds": {
+      "x": 240,
+      "y": 273,
+      "width": 420,
+      "height": 154
+    },
+    "viewport": {
+      "width": 900,
+      "height": 700,
+      "deviceScaleFactor": 1
+    }
+  }
+}
