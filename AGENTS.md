@@ -1,6 +1,27 @@
 # Agent Instructions
 
-This repository recreates native UI in web code through an auditable experiment loop. Read `CONTEXT.md`, `ui-research.config.json`, and the relevant native source anchors before changing the web implementation.
+This repository recreates native UI as editable website/video assets through an auditable experiment loop. Read this file first. It is the shared entry point for Codex, Claude and other coding agents; the host's actual available tools determine which adapters can run.
+
+## Start here
+
+1. Read [the agent workflow](docs/AGENT_WORKFLOW.md) for the complete discover → capture → implement → verify → export procedure.
+2. Identify the toolkit checkout and active reconstruction project. Read that project's `CONTEXT.md`, selected config/profile and `HANDOFF.md`, when present. Config paths resolve from the config directory; native operator paths resolve from its operator file.
+3. Run doctor and validation. Native evidence may be incomplete in discovery mode; capture prerequisites remain explicit. Never replace another person's project config with the sample to make a check pass.
+4. Continue the authorized work with concrete evidence. Ask only for information or authorization actually missing from the session; do independent work while waiting.
+
+Use [AGENT_BOOTSTRAP](prompts/AGENT_BOOTSTRAP.md) to start, [NEW_EXPERIMENT](prompts/NEW_EXPERIMENT.md) for one hypothesis, and [HANDOFF_TEMPLATE](prompts/HANDOFF_TEMPLATE.md)/[RESUME](prompts/RESUME.md) across agents or sessions. New projects created with `init` include local copies of these instructions and a toolkit locator.
+
+## Route to the needed contract
+
+| Task | Read |
+| --- | --- |
+| Native discovery, actions and replay | [Computer-use operator](docs/NATIVE_COMPUTER_USE.md), [native workflow](docs/NATIVE_WORKFLOW.md) |
+| States, assets, source ownership and unknowns | [Coverage](docs/COVERAGE.md) |
+| Hypothesis, coding-agent provider, keep/revert and resume | [Research](docs/RESEARCH.md) |
+| Fidelity decisions and historical evidence | [Run artifacts](docs/RUN_ARTIFACTS.md), [profiles](docs/PROFILES.md) |
+| Editable components and website/video reuse | [Assets](docs/ASSETS.md), [export](docs/EXPORT.md), [video](docs/VIDEO.md) |
+| Current sample capabilities and limitations | [Implementation record](docs/IMPLEMENTATION.md) |
+
 
 ## Non-negotiable rules
 
@@ -14,7 +35,7 @@ This repository recreates native UI in web code through an auditable experiment 
 
 ## Working order
 
-Work from small to large:
+Map complete surfaces and constraints first, then refine from small to large:
 
 1. Primitive tokens: color, type, radii, borders, shadows, blur.
 2. Atomic elements across all of their states.
@@ -80,3 +101,9 @@ Use the native operator and replay contracts in `docs/NATIVE_COMPUTER_USE.md`; n
 Treat `executionStatus` and `acceptanceStatus` separately. A missing state or demo seed cannot pass native fidelity. Export one verified source revision with its original evaluation inputs. Human review records a decision; it does not authorize source edits or publishing.
 
 Keep semantic element handles, deterministic fixtures and history-independent seeking stable. Website/video consumers use the same runtime; presentation choreography must not rewrite native internal layout. Record all material/font/asset limitations in the component manifest.
+
+## Concurrent agents and stopping
+
+Use one owner per editable component and one operator per native session. Read-only source inspection and review of completed captures can run in parallel. Freeze shared implementation/reference/evaluator inputs before a batch; an edit during capture invalidates it.
+
+Stop an iteration at a verified result, concrete missing prerequisite, or declared controller budget. Keep unfinished scope visible and leave an evidence-linked handoff. Do not call a toolkit test pass, a kept patch, a model's visual pass or a partial state gallery a completed native conversion.

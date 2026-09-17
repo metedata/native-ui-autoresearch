@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-09-17",
+  "purpose": "Portable inspection index for retained historical evidence. This is not a reference sidecar, a metadata replacement, or an acceptance decision.",
+  "pathBase": "repository-root",
+  "policy": {
+    "immutableOriginalsPreserved": true,
+    "automaticFallbackAllowed": false,
+    "historicalMetadataEligibleAsIs": false,
+    "canonicalAuthority": "The native configs select the current canonical reference sidecars. Validate those sidecars and their attachments before use. Archived sidecars with broken paths are not eligible as-is.",
+    "companionUse": "Inspect a verified companion only after checking its SHA-256 against this index and the recorded sidecar hash. Do not silently substitute it into a run, promote an archived sidecar, or infer fidelity acceptance. A deliberate new import needs a valid new sidecar and the normal validation gates.",
+    "rawSamples": "Absolute stabilization paths in original sidecars identify original capture locations, not distributable files. Recorded hashes alone do not establish that those frames are available or independently verified. The main reference and full context remain independently distributed and hash-validated."
+  },
+  "counts": {
+    "verifiedHistoricalCompanions": 26,
+    "sidecarsWithOriginalSampleLocations": 24,
+    "originalSampleLocations": 80,
+    "canonicalNativeReferences": 6
+  },
+  "canonicalNativeReferences": [
+    {
+      "config": "native-macos.config.json",
+      "stateId": "notice-card.rest.light.canvas-a",
+      "image": "examples/native/references/macos/notice-card.rest.light.canvas-a.png",
+      "imageSha256": "8b992c3055dc8ac703d76bc3bab7194e1dfd886e2fa60df5f7da29fb5ad8138f",
+      "sidecar": "examples/native/references/macos/notice-card.rest.light.canvas-a.png.json",
+      "sidecarSha256": "396397961b3ed6c6f2ef9ce08afd3b8fa415536e38bedc267ed95b51e9bd8595",
+      "referenceKind": "native",
+      "authority": "native capture for its declared state and environment; HTML fidelity requires a separate accepted verification"
+    },
+    {
+      "config": "native-macos.config.json",
+      "stateId": "notice-card.editing.light.canvas-a",
+      "image": "examples/native/references/macos/notice-card.editing.light.canvas-a.png",
+      "imageSha256": "9d73dfbc8c67b57b4df82a1b8233481e73d2689069123069faa33b06c7e3e66a",
+      "sidecar": "examples/native/references/macos/notice-card.editing.light.canvas-a.png.json",
+      "sidecarSha256": "1b081edd25049cb1438152b5ee276dc161dea99e7eae405b5336e2344c8fd2dc",
+      "referenceKind": "native",
+      "authority": "native capture for its declared state and environment; HTML fidelity requires a separate accepted verification"
+    },
+    {
+      "config": "native-macos.config.json",
+      "stateId": "notice-card.saved.light.canvas-a",
+      "image": "examples/native/references/macos/notice-card.saved.light.canvas-a.png",
+      "imageSha256": "0dc4fac46029202783ace47a621e1c67dadbc6e824f63b7d92fde48acebf1fdb",
+      "sidecar": "examples/native/references/macos/notice-card.saved.light.canvas-a.png.json",
+      "sidecarSha256": "a2eda6ecb7c3177e0113d3931186c33dcc7289ddc35bd9a91fc686f25c4f72e5",
+      "referenceKind": "native",
+      "authority": "native capture for its declared state and environment; HTML fidelity requires a separate accepted verification"
+    },
+    {
+      "config": "native-ios.config.json",
+      "stateId": "notice-card.rest.light.canvas-a",
+      "image": "examples/native/references/ios/notice-card.rest.light.canvas-a.png",
+      "imageSha256": "15f556ab77ceb4144a908b353f69eb0ffb928b92a5dc41e5c5500ec2650c235f",
+      "sidecar": "examples/native/references/ios/notice-card.rest.light.canvas-a.png.json",
+      "sidecarSha256": "e38deb23515237748619f0e2af25f33850428460922c1e0b0260ab719ff81898",
+      "referenceKind": "native",
+      "authority": "native capture for its declared state and environment; HTML fidelity requires a separate accepted verification"
+    },
+    {
+      "config": "native-ios.config.json",
+      "stateId": "notice-card.editing.light.canvas-a",
+      "image": "examples/native/references/ios/notice-card.editing.light.canvas-a.png",
+      "imageSha256": "1666c127f8d01729baa1103aacf9070bbc0609cefb92b0f19db2da8940cf6d08",
+      "sidecar": "examples/native/references/ios/notice-card.editing.light.canvas-a.png.json",
+      "sidecarSha256": "a06fe8a1d940b7ee3a358072990a990678a018c3637c1b61cb0de410039bce4b",
+      "referenceKind": "native",
+      "authority": "native capture for its declared state and environment; HTML fidelity requires a separate accepted verification"
+    },
+    {
+      "config": "native-ios.config.json",
+      "stateId": "notice-card.saved.light.canvas-a",
+      "image": "examples/native/references/ios/notice-card.saved.light.canvas-a.png",
+      "imageSha256": "ea3c84eeb494b3616c544bc5adccdf1f9afdee76f77636d2dcda5eb69fd86e33",
+      "sidecar": "examples/native/references/ios/notice-card.saved.light.canvas-a.png.json",
+      "sidecarSha256": "02d3ab0c70efc1b273b59c5e9e18d01e4aa58c1e69af6ee80dc8a7df08915a58",
+      "referenceKind": "native",
+      "authority": "native capture for its declared state and environment; HTML fidelity requires a separate accepted verification"
+    }
+  ],
+  "historicalAttachments": [
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.editing.light.canvas-a/ios-editing-1789652236376/metadata.json",
+      "sidecarSha256": "3ec74f2aa0e756de05836e5a637c57a56513bbbafd489b63e1c7c3a43e4a3e3a",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/ios-editing-1789652236376/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.editing.light.canvas-a/ios-editing-1789652236376/contextImage.png",
+      "sha256": "d40df8f0db073618051ce70f719932d86be6002287115ed32c76fdfc5376d49c",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.editing.light.canvas-a/ios-editing-1789652332872/metadata.json",
+      "sidecarSha256": "a9f1905115dc89cdca519cc58e9f3939855f698839e6b1f54fa45445e5ea8960",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/ios-editing-1789652332872/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.editing.light.canvas-a/ios-editing-1789652332872/contextImage.png",
+      "sha256": "d40df8f0db073618051ce70f719932d86be6002287115ed32c76fdfc5376d49c",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.editing.light.canvas-a/previous-2026-09-17T13-38-53-000Z-6122bb6b/metadata.json",
+      "sidecarSha256": "3ec74f2aa0e756de05836e5a637c57a56513bbbafd489b63e1c7c3a43e4a3e3a",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/ios-editing-1789652236376/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.editing.light.canvas-a/ios-editing-1789652236376/contextImage.png",
+      "sha256": "d40df8f0db073618051ce70f719932d86be6002287115ed32c76fdfc5376d49c",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.rest.light.canvas-a/ios-rest-1789652235900/metadata.json",
+      "sidecarSha256": "0893ad28668d529948be82372fe527e0e8259e20d52d3156bbf7222a084ddfa3",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/ios-rest-1789652235900/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.rest.light.canvas-a/ios-rest-1789652235900/contextImage.png",
+      "sha256": "666439d9c31c67655ab06235b04f0db47098bb2dd6bfeb083b686d38cdc5465d",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.rest.light.canvas-a/ios-rest-1789652332397/metadata.json",
+      "sidecarSha256": "44b1f198ce3d44564ecb1195162383cd547bd284a7f21c7131ec06a654f94386",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/ios-rest-1789652332397/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.rest.light.canvas-a/ios-rest-1789652332397/contextImage.png",
+      "sha256": "666439d9c31c67655ab06235b04f0db47098bb2dd6bfeb083b686d38cdc5465d",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.rest.light.canvas-a/previous-2026-09-17T13-38-52-555Z-bc9d3999/metadata.json",
+      "sidecarSha256": "0893ad28668d529948be82372fe527e0e8259e20d52d3156bbf7222a084ddfa3",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/ios-rest-1789652235900/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.rest.light.canvas-a/ios-rest-1789652235900/contextImage.png",
+      "sha256": "666439d9c31c67655ab06235b04f0db47098bb2dd6bfeb083b686d38cdc5465d",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.saved.light.canvas-a/ios-saved-1789652236814/metadata.json",
+      "sidecarSha256": "12169473091595e0e9fa6b71eec7bd587d5819874cfc01a9aa73cc87b3fb2681",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/ios-saved-1789652236814/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.saved.light.canvas-a/ios-saved-1789652236814/contextImage.png",
+      "sha256": "46abc1c0050ec46c08d4de89c82c46622b89a82f0f0fdbf29c193d9f5dc3b743",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.saved.light.canvas-a/ios-saved-1789652333309/metadata.json",
+      "sidecarSha256": "2a3a4f27c3d9d8494f73d78a55a7be7ff1b16595474ccd5e3457a6a16328f87c",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/ios-saved-1789652333309/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.saved.light.canvas-a/ios-saved-1789652333309/contextImage.png",
+      "sha256": "46abc1c0050ec46c08d4de89c82c46622b89a82f0f0fdbf29c193d9f5dc3b743",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/ios/.revisions/notice-card.saved.light.canvas-a/previous-2026-09-17T13-38-53-434Z-209d8f7a/metadata.json",
+      "sidecarSha256": "12169473091595e0e9fa6b71eec7bd587d5819874cfc01a9aa73cc87b3fb2681",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/ios-saved-1789652236814/contextImage.png",
+      "verifiedCompanion": "examples/native/references/ios/.revisions/notice-card.saved.light.canvas-a/ios-saved-1789652236814/contextImage.png",
+      "sha256": "46abc1c0050ec46c08d4de89c82c46622b89a82f0f0fdbf29c193d9f5dc3b743",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652235327/metadata.json",
+      "sidecarSha256": "e3e8502be2a0f6d4a3c91dad3d918ebfaeb640cb57b0d6d3487825696c22d363",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/macos-editing-1789652235327/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652235327/contextImage.png",
+      "sha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652331833/metadata.json",
+      "sidecarSha256": "eea40410271007f69826b072b7224fbba7745c9772c88bcaea2bb94a07c54c71",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/macos-editing-1789652331833/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652331833/contextImage.png",
+      "sha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/previous-2026-09-17T13-38-51-895Z-91f7e8ae/metadata.json",
+      "sidecarSha256": "e3e8502be2a0f6d4a3c91dad3d918ebfaeb640cb57b0d6d3487825696c22d363",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/macos-editing-1789652235327/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652235327/contextImage.png",
+      "sha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652235140/metadata.json",
+      "sidecarSha256": "dc49cab5aa5bf92df672d896ad6e3c983d3957897585b558cd57803d33052a73",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/macos-rest-1789652235140/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652235140/contextImage.png",
+      "sha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652331645/metadata.json",
+      "sidecarSha256": "128c0d381cc56922dbc297af9557953736d7acb698da926fd69fe8fe9ab2ca77",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/macos-rest-1789652331645/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652331645/contextImage.png",
+      "sha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/previous-2026-09-17T13-38-51-728Z-49d950a7/metadata.json",
+      "sidecarSha256": "dc49cab5aa5bf92df672d896ad6e3c983d3957897585b558cd57803d33052a73",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/macos-rest-1789652235140/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652235140/contextImage.png",
+      "sha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652235486/metadata.json",
+      "sidecarSha256": "f84a2962923b542780ef97689d5d935d6ec5ce1aba6cd8143aa0cefec1cfa475",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/macos-saved-1789652235486/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652235486/contextImage.png",
+      "sha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652331991/metadata.json",
+      "sidecarSha256": "9f760f1cdd1bf56e8aafa267c7b183dadbe5feefdc55dbb648f28f087a0707aa",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/macos-saved-1789652331991/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652331991/contextImage.png",
+      "sha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/previous-2026-09-17T13-38-52-047Z-9c731f5c/metadata.json",
+      "sidecarSha256": "f84a2962923b542780ef97689d5d935d6ec5ce1aba6cd8143aa0cefec1cfa475",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/macos-saved-1789652235486/contextImage.png",
+      "verifiedCompanion": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652235486/contextImage.png",
+      "sha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.editing.light.canvas-a/2026-09-17T13-33-10-335Z-c2f2117a/metadata.json",
+      "sidecarSha256": "06f2b8b619d06acfd775ad5246483aa7f5fceb0933b23e53e6e816f6ca846d82",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.editing.light.canvas-a/2026-09-17T13-33-10-335Z-c2f2117a/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.editing.light.canvas-a/2026-09-17T13-33-10-335Z-c2f2117a/contextImage.png",
+      "sha256": "fe743ca1821839c83c7ec18ca15d2f5415c0e188186c67a210bec76faae56932",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.error.light.canvas-a/2026-09-17T13-33-11-367Z-62532412/metadata.json",
+      "sidecarSha256": "7dbc5a9e760764d033baef25957a501056c1aadf30e05b2d36df702a7967a9b2",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.error.light.canvas-a/2026-09-17T13-33-11-367Z-62532412/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.error.light.canvas-a/2026-09-17T13-33-11-367Z-62532412/contextImage.png",
+      "sha256": "bf8231f9ccb03f6b0b5274f8660887d6367ac91248557281fd98381fade5e18b",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.hover.light.canvas-a/2026-09-17T13-33-09-771Z-b52a61ba/metadata.json",
+      "sidecarSha256": "2eb16b7f5742db998a94ebc11120cfacc7e04d10876a7df226803670e10ddf6d",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.hover.light.canvas-a/2026-09-17T13-33-09-771Z-b52a61ba/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.hover.light.canvas-a/2026-09-17T13-33-09-771Z-b52a61ba/contextImage.png",
+      "sha256": "a5384b83e023b4a6f5635e4da2203c0c6ad4df61170c42a2422b0985f7f06777",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.rest.dark.canvas-b/2026-09-17T13-33-11-874Z-996be040/metadata.json",
+      "sidecarSha256": "e9abe82207d504a08dafedb114f005fda9e56fdab09009b34306c17db6de62d4",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.dark.canvas-b/2026-09-17T13-33-11-874Z-996be040/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.rest.dark.canvas-b/2026-09-17T13-33-11-874Z-996be040/contextImage.png",
+      "sha256": "9bd6094de6508086110728a32837d926fc3918c96a0371b2272436d0ad0de4eb",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.rest.light.canvas-a/2026-09-17T13-33-09-196Z-40fabd20/metadata.json",
+      "sidecarSha256": "73b857938098353739f284b0defaafd4c8827abcf626249ec54e678b62909344",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-a/2026-09-17T13-33-09-196Z-40fabd20/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.rest.light.canvas-a/2026-09-17T13-33-09-196Z-40fabd20/contextImage.png",
+      "sha256": "e2e815968071b85cce67aa97273611f1738dfbf9018efa1f65ace0ddce6e733e",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.rest.light.canvas-b/2026-09-17T13-33-12-366Z-3a006363/metadata.json",
+      "sidecarSha256": "283011aa7c408b903272ff788495c7c5e3168058a9ddaf009a00c3e7305ecc10",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-b/2026-09-17T13-33-12-366Z-3a006363/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.rest.light.canvas-b/2026-09-17T13-33-12-366Z-3a006363/contextImage.png",
+      "sha256": "77f7167a8bbcc00f86de4e24cc50f27190def42df23661a4116c8321954f4799",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.rest.light.canvas-c/2026-09-17T13-33-12-866Z-c74f4ea8/metadata.json",
+      "sidecarSha256": "4662b86a8302d6d18625dbd750fcebcd4e85ca1e8e209d98b919236f8cd3a00a",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.rest.light.canvas-c/2026-09-17T13-33-12-866Z-c74f4ea8/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.rest.light.canvas-c/2026-09-17T13-33-12-866Z-c74f4ea8/contextImage.png",
+      "sha256": "99e42fd791ffd6fabfa0d0a103750755ebc9fb314561018b6ecede1a21e87b20",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    },
+    {
+      "sidecar": "references/.revisions/notice-card.saved.light.canvas-a/2026-09-17T13-33-10-860Z-75624275/metadata.json",
+      "sidecarSha256": "080acac3d5164858a2d05add3b4429cef107aa313da8f5099f764108bd588cc7",
+      "field": "capture.contextImage",
+      "recordedPath": ".revisions/notice-card.saved.light.canvas-a/2026-09-17T13-33-10-860Z-75624275/contextImage.png",
+      "verifiedCompanion": "references/.revisions/notice-card.saved.light.canvas-a/2026-09-17T13-33-10-860Z-75624275/contextImage.png",
+      "sha256": "f006de5708c49c6afe6b9bf037b5cc6936e19446e00e08f5a78f4421eb14784e",
+      "matchesRecordedHash": true,
+      "sidecarEligibility": "not-eligible-as-is",
+      "purpose": "historical-inspection-only"
+    }
+  ],
+  "originalSampleLocations": [
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652235327/metadata.json",
+      "sidecarSha256": "e3e8502be2a0f6d4a3c91dad3d918ebfaeb640cb57b0d6d3487825696c22d363",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652331833/metadata.json",
+      "sidecarSha256": "eea40410271007f69826b072b7224fbba7745c9772c88bcaea2bb94a07c54c71",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789652988431/metadata.json",
+      "sidecarSha256": "3f14c3fb2d96ddf859f6b520d6570ae86b71223d5c99a2eaeb24e0cb1b955616",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/macos-editing-1789653293929/metadata.json",
+      "sidecarSha256": "36f2c788b4f64d6d79ce84d33cdc36963929afc9e704eccf2664616d16dea629",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/previous-2026-09-17T13-38-51-895Z-91f7e8ae/metadata.json",
+      "sidecarSha256": "e3e8502be2a0f6d4a3c91dad3d918ebfaeb640cb57b0d6d3487825696c22d363",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/previous-2026-09-17T13-49-48-490Z-a8ef597f/metadata.json",
+      "sidecarSha256": "e2ebb0bfc1d51db6a9cc2993590eea84ac813fb861a98b04a3a0396563503d41",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.editing.light.canvas-a/previous-2026-09-17T13-54-54-035Z-35e89776/metadata.json",
+      "sidecarSha256": "3f14c3fb2d96ddf859f6b520d6570ae86b71223d5c99a2eaeb24e0cb1b955616",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652235140/metadata.json",
+      "sidecarSha256": "dc49cab5aa5bf92df672d896ad6e3c983d3957897585b558cd57803d33052a73",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652331645/metadata.json",
+      "sidecarSha256": "128c0d381cc56922dbc297af9557953736d7acb698da926fd69fe8fe9ab2ca77",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789652988199/metadata.json",
+      "sidecarSha256": "c9b3857aa47c75cf8d24d2210895cf8ec01aaf9bad8b9d431998a4c566d6821e",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/macos-rest-1789653293591/metadata.json",
+      "sidecarSha256": "2fc787ee7ebec5bf882f934d120b3729bcc0e2f75e8fe20a69c8c40ece6e3a32",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/previous-2026-09-17T13-38-51-728Z-49d950a7/metadata.json",
+      "sidecarSha256": "dc49cab5aa5bf92df672d896ad6e3c983d3957897585b558cd57803d33052a73",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/previous-2026-09-17T13-49-48-284Z-274db76c/metadata.json",
+      "sidecarSha256": "caf2c0215322553f39a257e9ee66ac9028cd6e9e362e7dfd6f55cf1d0a1ea411",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.rest.light.canvas-a/previous-2026-09-17T13-54-53-734Z-28142919/metadata.json",
+      "sidecarSha256": "c9b3857aa47c75cf8d24d2210895cf8ec01aaf9bad8b9d431998a4c566d6821e",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652235486/metadata.json",
+      "sidecarSha256": "f84a2962923b542780ef97689d5d935d6ec5ce1aba6cd8143aa0cefec1cfa475",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652331991/metadata.json",
+      "sidecarSha256": "9f760f1cdd1bf56e8aafa267c7b183dadbe5feefdc55dbb648f28f087a0707aa",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789652988627/metadata.json",
+      "sidecarSha256": "524f43d9fd93f5e734c1dd064e85cde4e07e66da72dd5aa9c3fa030a5e6fbe9e",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/macos-saved-1789653294237/metadata.json",
+      "sidecarSha256": "ebc1e77a275532b8ae344fce8fd1ea1de624846b5dd68e794296b87f2c06a33a",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/previous-2026-09-17T13-38-52-047Z-9c731f5c/metadata.json",
+      "sidecarSha256": "f84a2962923b542780ef97689d5d935d6ec5ce1aba6cd8143aa0cefec1cfa475",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/previous-2026-09-17T13-49-48-683Z-6c8523bf/metadata.json",
+      "sidecarSha256": "6f1a06009f7525c2b919f0d42b1c0f745eb304544ce7fb62962ce715ee13bdd2",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/.revisions/notice-card.saved.light.canvas-a/previous-2026-09-17T13-54-54-344Z-84f09d8f/metadata.json",
+      "sidecarSha256": "524f43d9fd93f5e734c1dd064e85cde4e07e66da72dd5aa9c3fa030a5e6fbe9e",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/notice-card.editing.light.canvas-a.png.json",
+      "sidecarSha256": "1b081edd25049cb1438152b5ee276dc161dea99e7eae405b5336e2344c8fd2dc",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "e85aa83c7590f1f929c1c3d52e1cde029ffb587dca8c6b1ef1445e8b54ac32e0",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/notice-card.rest.light.canvas-a.png.json",
+      "sidecarSha256": "396397961b3ed6c6f2ef9ce08afd3b8fa415536e38bedc267ed95b51e9bd8595",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "129ae51a188e7bf4f0284c3e1950055be0d5b73a5cdcdd0b3040c287cd14d36c",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.3.path",
+          "fileName": "frame-3.png",
+          "recordedSha256": "ae0569718d05633567250fb70fee5542796c576ed49717d83b9ca1eb3a5cf2d7",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    },
+    {
+      "sidecar": "examples/native/references/macos/notice-card.saved.light.canvas-a.png.json",
+      "sidecarSha256": "a2eda6ecb7c3177e0113d3931186c33dcc7289ddc35bd9a91fc686f25c4f72e5",
+      "samples": [
+        {
+          "field": "capture.stabilization.observations.0.path",
+          "fileName": "frame-0.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.1.path",
+          "fileName": "frame-1.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        },
+        {
+          "field": "capture.stabilization.observations.2.path",
+          "fileName": "frame-2.png",
+          "recordedSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "classification": "original-capture-location",
+          "distributed": false,
+          "hashVerification": "recorded-only; raw frame not part of this repository"
+        }
+      ]
+    }
+  ]
+}

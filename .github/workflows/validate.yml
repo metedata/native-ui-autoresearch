@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NATIVE_UI_BROWSER_CHANNEL: chromium
+      PLAYWRIGHT_CHANNEL: bundled
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,5 +59,7 @@ jobs:
         if: always()
         with:
           name: original-ios-captures
-          path: examples/native/captures/ci-ios/
+          path: |
+            examples/native/captures/ci-ios/
+            !examples/native/captures/ci-ios/DerivedData/**
           retention-days: 14

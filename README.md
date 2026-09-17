@@ -24,6 +24,12 @@ versioned website/video bundle
 
 A coding agent can propose a scoped implementation change. The controller evaluates it against fixed evidence, retains an improvement or reverts it, and records the decision. Export requires a complete accepted batch; draft exports remain visibly unverified.
 
+## Use it with an agent
+
+Give Codex, Claude or another coding agent this repository and the native app/source location. Ask it to read [AGENTS.md](AGENTS.md) and follow the [agent workflow](docs/AGENT_WORKFLOW.md). [CLAUDE.md](CLAUDE.md) points to the same shared instructions; no separate policy needs to be kept in sync.
+
+A ready-to-use starting prompt is in [AGENT_BOOTSTRAP.md](prompts/AGENT_BOOTSTRAP.md). The workflow explains source-assisted/binary-only discovery, actual computer-use tools, capture/replay, the optional coding-agent provider, exact-batch verification, website/video export and handoff between sessions. `init` copies this context into new reconstruction projects so it is available where the agent is working.
+
 ## Start with the browser demo
 
 Requirements: Node.js 20+ and stable Chrome. The dependency lock pins the evaluated toolkit. macOS native capture additionally needs Xcode, Accessibility and Screen Recording access. iOS journeys use a dedicated simulator and XCTest.

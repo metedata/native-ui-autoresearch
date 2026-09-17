@@ -19,6 +19,7 @@ Implemented against the original public template at `c247b1bd81e2203666c1431f195
 | Reusable runtime | Editable HTML, semantic IDs/aliases, reusable tokens, slots/props, five states, explicit time, reset and extensible surface registry | Same implementation in website and video; exact backward/random-seek screenshot hashes |
 | Revision export | Verified source/config/evaluation bundles, one accepted batch, historical coverage, separate human decisions, draft labeling | Exported bundle rendered; edited sources/evidence/statuses and incomplete acceptance refused |
 | Review gallery | Entire inventory, evidence badges, compatible histories, overlay/wipe/blink/zoom/context, findings and human records | Actual browser review confirms 100% browser-demo scores still display unverified |
+| Agent context | Shared AGENTS.md, Claude entry point, computer-use workflow, bootstrap/resume and evidence-linked handoff; init copies context and templates | 81-test publication follow-up; fresh external-project setup, all context links, quoted paths and eight-state browser comparison |
 | Adoption and portability | Init/doctor, native apps/capture recipes, fixture contracts, manifests/types, rendering profiles, pinned dependencies and CI lanes | External-project init/paths tests; CLI smoke; macOS build and optional original-iOS-capture workflows |
 
 ## What the validation establishes
@@ -39,7 +40,7 @@ The source inventory is heuristic and intentionally unresolved. It includes nati
 - iOS native full-screen comparisons: rest 77.12%, editing 77.43%, saved 81.25%. The measured viewport contract is valid; the lower visual scores expose native device chrome, typography/material and layout work still needed.
 - A real Codex CLI review using `gpt-5.6-sol` completed on the Mac rest state. It returned a visual pass at 0.97 with minor findings and methodology notes. The complete acceptance gate still rejected the candidate. An earlier unsupported model request was retained as a provider error, not a completed review.
 - The exported draft rendered five time samples; repeated time 3.125 after forward/backward seeks produced the identical image hash. Computer-use review confirmed the corrected player reaches 8.00 seconds.
-- All three final batches passed input-freshness checks. No accepted native export or remote CI/publication is claimed.
+- All three final batches passed input-freshness checks. At this local checkpoint, no accepted native export or remote CI/publication was claimed.
 
 The structured record is [validation-2026-09-17.json](validation-2026-09-17.json). Scores are evaluator ranking signals, not percentages of an entire app reconstructed.
 

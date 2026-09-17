@@ -20,6 +20,16 @@ These facts establish native capture and interaction operation. They **do not ce
 
 `references/` contains native images, immutable revisions and full context. `evidence/` contains the replay journeys, traces and observed semantic trees. Native captures can contain system-owned pixels: the macOS full window includes its screen-sharing control, and iOS full-device captures include system safe areas/status UI. These are visible scope differences, not pixels to silently erase from evidence.
 
+## Portable evidence and historical archives
+
+Use the six current canonical references selected by `native-macos.config.json` and `native-ios.config.json` as the authoritative native captures for their declared states and environments. Validate their sidecars and attachments before use; native authority does not establish that an HTML recreation has passed fidelity review.
+
+[The portability index](evidence/portability.json) documents 26 broken attachment paths in early archived sidecars, including the browser demo archives. Each entry identifies an existing tracked companion image and its measured SHA-256, which matches the original sidecar's recorded hash. The index also pins each original sidecar's hash. Original images and metadata remain unchanged. Some companions are alongside the archived sidecar; others are in the original revision that the archive references.
+
+Those old sidecars are **not eligible as-is**. An agent may use the index to inspect a verified companion, but must not silently reinterpret a path during evaluation, promote an archive, or treat the index as an acceptance decision. A deliberate new reference import requires a valid new sidecar and the normal validation gates.
+
+The index also classifies 80 absolute stabilization sample paths across 24 sidecars as **original capture locations**. These raw frame files are not distributed in this repository. Their recorded hashes are historical observations, not independently verified portable attachments. The current main reference images and full context are distributed separately and remain hash-validated. No missing native frame is reconstructed or invented.
+
 ## Reimport a new capture revision
 
 After reproducing the native journeys with the documented commands:
