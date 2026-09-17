@@ -1,0 +1,1057 @@
+{
+  "source": {
+    "schemaVersion": 1,
+    "mode": "source-assisted",
+    "sourceRoot": "examples/native/Shared",
+    "declarations": [
+      {
+        "id": "NoticeFixtureApp.swift:1879",
+        "kind": "component",
+        "name": "FixtureSurface",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 47,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "struct FixtureSurface: View"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3862",
+        "kind": "component",
+        "name": "FixtureBackdrop",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 82,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "struct FixtureBackdrop: View"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5191",
+        "kind": "component",
+        "name": "NoticeCard",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 107,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "struct NoticeCard: View"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:1437",
+        "kind": "surface",
+        "name": "WindowGroup",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 33,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "WindowGroup("
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2695",
+        "kind": "surface",
+        "name": "contextMenu",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 61,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".contextMenu {"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3393",
+        "kind": "surface",
+        "name": "sheet",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 72,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".sheet("
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2631",
+        "kind": "element",
+        "name": "notice-card",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 60,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-card\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2774",
+        "kind": "element",
+        "name": "context-edit",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 62,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"context-edit\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2887",
+        "kind": "element",
+        "name": "context-error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 63,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"context-error\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3005",
+        "kind": "element",
+        "name": "context-details",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 64,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"context-details\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3196",
+        "kind": "element",
+        "name": "fixture-surface",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 69,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"fixture-surface\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3518",
+        "kind": "element",
+        "name": "details-title",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 74,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"details-title\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3698",
+        "kind": "element",
+        "name": "details-done",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 76,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"details-done\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3801",
+        "kind": "element",
+        "name": "details-sheet",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 77,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"details-sheet\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6110",
+        "kind": "element",
+        "name": "status-dot",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 122,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"status-dot\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6362",
+        "kind": "element",
+        "name": "notice-label",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 125,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-label\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6634",
+        "kind": "element",
+        "name": "notice-title",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 128,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-title\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6712",
+        "kind": "element",
+        "name": "edit-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 129,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"edit-notice\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7100",
+        "kind": "element",
+        "name": "notice-input",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 133,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-input\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7296",
+        "kind": "element",
+        "name": "save-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 135,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"save-notice\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7676",
+        "kind": "element",
+        "name": "notice-message",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 139,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-message\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7889",
+        "kind": "element",
+        "name": "notice-error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 142,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-error\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:8002",
+        "kind": "element",
+        "name": "retry-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 143,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"retry-notice\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:8556",
+        "kind": "element",
+        "name": "dismiss-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 150,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"dismiss-notice\")"
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2755",
+        "kind": "state",
+        "name": "editing",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 62,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"editing\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2870",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 63,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"error\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5422",
+        "kind": "state",
+        "name": "hover",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 113,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"hover\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5517",
+        "kind": "state",
+        "name": "saved",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 115,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"saved\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5703",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 118,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"error\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6073",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 122,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"error\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6428",
+        "kind": "state",
+        "name": "editing",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 126,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"editing\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6805",
+        "kind": "state",
+        "name": "editing",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 130,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"editing\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7178",
+        "kind": "state",
+        "name": "saved",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 134,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"saved\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7756",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 141,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"error\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7968",
+        "kind": "state",
+        "name": "saved",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 143,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"saved\""
+        }
+      },
+      {
+        "id": "NoticeFixtureApp.swift:8144",
+        "kind": "state",
+        "name": "dismissed",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 146,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"dismissed\""
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "width",
+        "expression": "420",
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 22,
+        "verified": false
+      },
+      {
+        "name": "minimumHeight",
+        "expression": "154",
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 23,
+        "verified": false
+      },
+      {
+        "name": "radius",
+        "expression": "18",
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 24,
+        "verified": false
+      },
+      {
+        "name": "padding",
+        "expression": "24",
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 25,
+        "verified": false
+      },
+      {
+        "name": "gap",
+        "expression": "16",
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 26,
+        "verified": false
+      },
+      {
+        "name": "primary",
+        "expression": "Color(red: 0.361, green: 0.294, blue: 0.847)",
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 27,
+        "verified": false
+      }
+    ],
+    "assets": [],
+    "limitations": [
+      "Regex extraction is a discovery aid, not a Swift parser.",
+      "Decorative layers, dynamic branches and system-hosted surfaces require runtime and manual inventory."
+    ]
+  },
+  "reconciliation": {
+    "schemaVersion": 1,
+    "nodes": [
+      {
+        "id": "NoticeFixtureApp.swift:1879",
+        "kind": "component",
+        "name": "FixtureSurface",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 47,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "struct FixtureSurface: View"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3862",
+        "kind": "component",
+        "name": "FixtureBackdrop",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 82,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "struct FixtureBackdrop: View"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5191",
+        "kind": "component",
+        "name": "NoticeCard",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 107,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "struct NoticeCard: View"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:1437",
+        "kind": "surface",
+        "name": "WindowGroup",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 33,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "WindowGroup("
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2695",
+        "kind": "surface",
+        "name": "contextMenu",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 61,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".contextMenu {"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3393",
+        "kind": "surface",
+        "name": "sheet",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 72,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".sheet("
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2631",
+        "kind": "element",
+        "name": "notice-card",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 60,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-card\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2774",
+        "kind": "element",
+        "name": "context-edit",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 62,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"context-edit\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2887",
+        "kind": "element",
+        "name": "context-error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 63,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"context-error\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3005",
+        "kind": "element",
+        "name": "context-details",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 64,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"context-details\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3196",
+        "kind": "element",
+        "name": "fixture-surface",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 69,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"fixture-surface\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3518",
+        "kind": "element",
+        "name": "details-title",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 74,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"details-title\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3698",
+        "kind": "element",
+        "name": "details-done",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 76,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"details-done\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:3801",
+        "kind": "element",
+        "name": "details-sheet",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 77,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"details-sheet\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6110",
+        "kind": "element",
+        "name": "status-dot",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 122,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"status-dot\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6362",
+        "kind": "element",
+        "name": "notice-label",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 125,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-label\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6634",
+        "kind": "element",
+        "name": "notice-title",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 128,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-title\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6712",
+        "kind": "element",
+        "name": "edit-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 129,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"edit-notice\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7100",
+        "kind": "element",
+        "name": "notice-input",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 133,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-input\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7296",
+        "kind": "element",
+        "name": "save-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 135,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"save-notice\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7676",
+        "kind": "element",
+        "name": "notice-message",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 139,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-message\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7889",
+        "kind": "element",
+        "name": "notice-error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 142,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"notice-error\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:8002",
+        "kind": "element",
+        "name": "retry-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 143,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"retry-notice\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:8556",
+        "kind": "element",
+        "name": "dismiss-notice",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 150,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": ".accessibilityIdentifier(\"dismiss-notice\")"
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2755",
+        "kind": "state",
+        "name": "editing",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 62,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"editing\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:2870",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 63,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"error\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5422",
+        "kind": "state",
+        "name": "hover",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 113,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"hover\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5517",
+        "kind": "state",
+        "name": "saved",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 115,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"saved\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:5703",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 118,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"error\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6073",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 122,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"error\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6428",
+        "kind": "state",
+        "name": "editing",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 126,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"editing\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:6805",
+        "kind": "state",
+        "name": "editing",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 130,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"editing\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7178",
+        "kind": "state",
+        "name": "saved",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 134,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"saved\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7756",
+        "kind": "state",
+        "name": "error",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 141,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state == \"error\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:7968",
+        "kind": "state",
+        "name": "saved",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 143,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"saved\""
+        },
+        "runtime": null
+      },
+      {
+        "id": "NoticeFixtureApp.swift:8144",
+        "kind": "state",
+        "name": "dismissed",
+        "status": "inferred",
+        "evidence": {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 146,
+          "sourceSha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+          "excerpt": "state = \"dismissed\""
+        },
+        "runtime": null
+      }
+    ],
+    "missingRuntime": [
+      "NoticeFixtureApp.swift:1879",
+      "NoticeFixtureApp.swift:3862",
+      "NoticeFixtureApp.swift:5191",
+      "NoticeFixtureApp.swift:1437",
+      "NoticeFixtureApp.swift:2695",
+      "NoticeFixtureApp.swift:3393",
+      "NoticeFixtureApp.swift:2631",
+      "NoticeFixtureApp.swift:2774",
+      "NoticeFixtureApp.swift:2887",
+      "NoticeFixtureApp.swift:3005",
+      "NoticeFixtureApp.swift:3196",
+      "NoticeFixtureApp.swift:3518",
+      "NoticeFixtureApp.swift:3698",
+      "NoticeFixtureApp.swift:3801",
+      "NoticeFixtureApp.swift:6110",
+      "NoticeFixtureApp.swift:6362",
+      "NoticeFixtureApp.swift:6634",
+      "NoticeFixtureApp.swift:6712",
+      "NoticeFixtureApp.swift:7100",
+      "NoticeFixtureApp.swift:7296",
+      "NoticeFixtureApp.swift:7676",
+      "NoticeFixtureApp.swift:7889",
+      "NoticeFixtureApp.swift:8002",
+      "NoticeFixtureApp.swift:8556",
+      "NoticeFixtureApp.swift:2755",
+      "NoticeFixtureApp.swift:2870",
+      "NoticeFixtureApp.swift:5422",
+      "NoticeFixtureApp.swift:5517",
+      "NoticeFixtureApp.swift:5703",
+      "NoticeFixtureApp.swift:6073",
+      "NoticeFixtureApp.swift:6428",
+      "NoticeFixtureApp.swift:6805",
+      "NoticeFixtureApp.swift:7178",
+      "NoticeFixtureApp.swift:7756",
+      "NoticeFixtureApp.swift:7968",
+      "NoticeFixtureApp.swift:8144"
+    ],
+    "missingSource": [],
+    "counts": {
+      "declared": 36,
+      "observed": 0
+    },
+    "unknowns": [
+      "AX can merge or omit visual children.",
+      "No discovery stopping rule establishes exhaustive application coverage."
+    ],
+    "source": {
+      "tokens": [
+        {
+          "name": "width",
+          "expression": "420",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 22,
+          "verified": false
+        },
+        {
+          "name": "minimumHeight",
+          "expression": "154",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 23,
+          "verified": false
+        },
+        {
+          "name": "radius",
+          "expression": "18",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 24,
+          "verified": false
+        },
+        {
+          "name": "padding",
+          "expression": "24",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 25,
+          "verified": false
+        },
+        {
+          "name": "gap",
+          "expression": "16",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 26,
+          "verified": false
+        },
+        {
+          "name": "primary",
+          "expression": "Color(red: 0.361, green: 0.294, blue: 0.847)",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 27,
+          "verified": false
+        }
+      ],
+      "assets": []
+    }
+  }
+}

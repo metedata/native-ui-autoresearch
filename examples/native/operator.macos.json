@@ -1,0 +1,7 @@
+{
+  "type": "macos",
+  "bundleId": "org.nativeuiautoresearch.fixture.macos",
+  "windowTitle": "Native UI Fixture",
+  "appPath": "DerivedData/Build/Products/Debug/NativeFixtureMac.app",
+  "helper": "../../native/.build/native-operator"
+}

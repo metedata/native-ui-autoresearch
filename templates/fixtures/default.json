@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "version": "1",
+  "implementationStatus": "app-bridge-required",
+  "seed": 42,
+  "clock": "2026-01-01T12:00:00Z",
+  "locale": "en-US",
+  "direction": "ltr",
+  "account": "demo",
+  "network": "fixture-only",
+  "responses": {},
+  "content": { "title": "Native UI fixture", "items": [] },
+  "scroll": { "x": 0, "y": 0 },
+  "animationTime": 0,
+  "permissionSimulation": {},
+  "launchEnvironment": { "NATIVE_UI_FIXTURE": "default", "NATIVE_UI_SEED": "42", "NATIVE_UI_CLOCK": "2026-01-01T12:00:00Z" },
+  "notes": "The app must implement these controls. Declaring this file does not freeze time, fake permissions, seed randomness, reset data, or intercept network traffic by itself. Use disposable demo data."
+}

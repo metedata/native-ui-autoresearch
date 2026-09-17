@@ -1,0 +1,41 @@
+@import url("./backdrops.css");
+/* Values come from the native fixture; CSS material remains a declared approximation. */
+.nui-surface-frame {
+  --nui-accent:#5c4bd8; --nui-fg:#33343e; --nui-muted:rgba(47,52,64,.72);
+  --nui-fill:rgba(245,245,255,.30); --nui-border:rgba(255,255,255,.54);
+  --nui-shadow:0 24px 60px rgba(0,0,0,.20);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:0;
+  color:var(--nui-fg); color-scheme:light; box-sizing:border-box;
+  padding:32px 80px 88px; width:max-content; max-width:100%;
+}
+.nui-surface-frame *, .nui-surface-frame *::before, .nui-surface-frame *::after {box-sizing:border-box}
+.nui-surface-frame [hidden], .nui-surface-frame[hidden] {display:none!important}
+.nui-surface-frame[data-theme="dark"] {
+  --nui-fg:#f3f4f8; --nui-muted:rgba(235,237,244,.68);
+  --nui-fill:rgba(24,28,38,.64); --nui-border:rgba(255,255,255,.19);
+  --nui-shadow:0 28px 72px rgba(0,0,0,.42); color-scheme:dark;
+}
+.nui-notice-card {
+  position:relative; width:420px; max-width:100%; min-height:154px; display:grid;
+  grid-template-columns:12px minmax(0,1fr) 34px; gap:16px; align-items:start; padding:24px;
+  border:0; border-radius:18px; background:var(--nui-fill); box-shadow:var(--nui-shadow);
+  backdrop-filter:blur(24px) saturate(1.18); -webkit-backdrop-filter:blur(24px) saturate(1.18);
+}
+/* Native stroke is an overlay; it must not add a pixel to content insets. */
+.nui-notice-card::after {content:"";position:absolute;inset:-.5px;pointer-events:none;border:1px solid var(--nui-border);border-radius:18px}
+.nui-notice-card.is-hovered::after {border-color:rgba(92,75,216,.45)}
+.nui-status-dot {width:10px;height:10px;margin-top:7px;margin-left:1px;border-radius:50%;background:var(--nui-accent);box-shadow:0 0 0 1px rgba(255,255,255,.72),0 3px 10px rgba(67,52,189,.34)}
+[data-state="error"] .nui-status-dot {background:#ff3b30}
+.nui-notice-label {margin-bottom:7px;color:var(--nui-accent);font-size:12px;font-weight:600;line-height:15px}
+.nui-notice-title {display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--nui-fg);font:600 20px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;cursor:pointer}
+/* SwiftUI lineSpacing adds space between lines without adding it at the outer edges. */
+.nui-notice-message {margin:7.5px 0 -1.5px;color:var(--nui-muted);font-size:14px;font-weight:400;line-height:20px}
+.nui-dismiss {width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--nui-muted);font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.is-hovered .nui-dismiss {background:rgba(82,70,178,.10);color:var(--nui-accent)}
+.nui-message-editor {display:block;appearance:none;resize:none;width:100%;min-height:46px;height:46px;margin:9px 0 0;padding:6px;border:0;border-radius:5px;color:var(--nui-fg);background:rgba(255,255,255,.5);font:400 14px/17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+.nui-feedback {font:400 12px/15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:9px 0 0;color:#ff3b30}
+.nui-primary {display:block;width:max-content;min-height:24px;margin-top:9px;border:0;border-radius:6px;padding:3.5px 12px;background:rgba(245,245,245,.9);color:#313131;font:400 13px/17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.nui-text-button {display:block;border:0;padding:0;margin-top:13px;background:transparent;color:var(--nui-accent);font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+[data-theme="dark"] .nui-primary {background:rgba(75,75,85,.9);color:#f5f5f5}
+[data-theme="dark"] .nui-message-editor {background:rgba(20,20,25,.5)}
+.nui-surface-frame button:focus-visible,.nui-message-editor:focus-visible {outline:2px solid var(--nui-accent);outline-offset:3px}

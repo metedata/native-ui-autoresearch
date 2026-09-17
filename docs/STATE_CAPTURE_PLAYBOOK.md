@@ -85,23 +85,7 @@ Keep the component state identical. These captures reveal whether the web recrea
 
 ## 7. Record provenance
 
-At minimum, save:
-
-```json
-{
-  "stateId": "comment-card.hover.dark.wallpaper-a",
-  "nativeCommit": "<sha>",
-  "capturedAt": "<ISO-8601>",
-  "os": "macOS <version>",
-  "displayScale": 2,
-  "theme": "dark",
-  "interaction": "hover",
-  "backdrop": "wallpaper-a",
-  "fixture": "design-system-v3",
-  "captureBounds": { "width": 356, "height": 142 },
-  "notes": "Cursor hidden; reduce transparency disabled"
-}
-```
+Use the version-2 [reference metadata template](../templates/reference-metadata.template.json). It records original image hash, native build/source hashes, fixture, environment/accessibility, logical and pixel bounds, crop origin, cursor policy, context/parent attachments, readiness, phase and adapter provenance. Fill it from actual capture evidence; placeholder values are not evidence. `reference:import --metadata ...` validates and archives it.
 
 ## 8. Audit gaps before implementation
 

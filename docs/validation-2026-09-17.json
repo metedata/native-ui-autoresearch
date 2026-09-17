@@ -1,0 +1,653 @@
+{
+  "date": "2026-09-17",
+  "testSuite": {
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0
+  },
+  "batches": [
+    {
+      "config": "ui-research.config.json",
+      "batchId": "2026-09-17T14-01-24-294Z-099cca6c",
+      "acceptance": "unverified",
+      "inputFreshness": "passed",
+      "candidateFingerprint": "a83cc94bf8c7e16e0a832c7cef8628eef2284b16a29c167b4fb85b843e386571",
+      "coverage": {
+        "surface": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "component": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "element": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "state": {
+          "total": 8,
+          "required": 8,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 8,
+          "ratio": 0
+        },
+        "transition": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "context": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "token": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "asset": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        }
+      },
+      "scores": [
+        {
+          "state": "notice-card.rest.light.canvas-a",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.hover.light.canvas-a",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.editing.light.canvas-a",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.saved.light.canvas-a",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.error.light.canvas-a",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.rest.dark.canvas-b",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.rest.light.canvas-b",
+          "score": 1,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.rest.light.canvas-c",
+          "score": 0.9999363853649481,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 13,
+            "findings": []
+          },
+          "contractValid": true
+        }
+      ]
+    },
+    {
+      "config": "native-macos.config.json",
+      "batchId": "2026-09-17T14-01-24-291Z-5c2a440a",
+      "acceptance": "rejected",
+      "inputFreshness": "passed",
+      "candidateFingerprint": "a83cc94bf8c7e16e0a832c7cef8628eef2284b16a29c167b4fb85b843e386571",
+      "coverage": {
+        "surface": {
+          "total": 4,
+          "required": 4,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 4,
+          "ratio": 0
+        },
+        "component": {
+          "total": 3,
+          "required": 3,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 3,
+          "ratio": 0
+        },
+        "element": {
+          "total": 14,
+          "required": 14,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 14,
+          "ratio": 0
+        },
+        "state": {
+          "total": 9,
+          "required": 9,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 9,
+          "ratio": 0
+        },
+        "transition": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "context": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "token": {
+          "total": 45,
+          "required": 45,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 45,
+          "ratio": 0
+        },
+        "asset": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        }
+      },
+      "scores": [
+        {
+          "state": "notice-card.rest.light.canvas-a",
+          "score": 0.9423789148208732,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 5,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.editing.light.canvas-a",
+          "score": 0.9404783338568028,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 6,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.saved.light.canvas-a",
+          "score": 0.952234986706966,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 5,
+            "findings": []
+          },
+          "contractValid": true
+        }
+      ]
+    },
+    {
+      "config": "native-ios.config.json",
+      "batchId": "2026-09-17T14-01-24-178Z-d1f66664",
+      "acceptance": "rejected",
+      "inputFreshness": "passed",
+      "candidateFingerprint": "a83cc94bf8c7e16e0a832c7cef8628eef2284b16a29c167b4fb85b843e386571",
+      "coverage": {
+        "surface": {
+          "total": 4,
+          "required": 4,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 4,
+          "ratio": 0
+        },
+        "component": {
+          "total": 3,
+          "required": 3,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 3,
+          "ratio": 0
+        },
+        "element": {
+          "total": 14,
+          "required": 14,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 14,
+          "ratio": 0
+        },
+        "state": {
+          "total": 9,
+          "required": 9,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 9,
+          "ratio": 0
+        },
+        "transition": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "context": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        },
+        "token": {
+          "total": 45,
+          "required": 45,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 45,
+          "ratio": 0
+        },
+        "asset": {
+          "total": 0,
+          "required": 0,
+          "excluded": 0,
+          "optional": 0,
+          "verified": 0,
+          "blocked": 0,
+          "missing": 0,
+          "ratio": null
+        }
+      },
+      "scores": [
+        {
+          "state": "notice-card.rest.light.canvas-a",
+          "score": 0.7711515541790667,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 5,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.editing.light.canvas-a",
+          "score": 0.774335730352825,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 6,
+            "findings": []
+          },
+          "contractValid": true
+        },
+        {
+          "state": "notice-card.saved.light.canvas-a",
+          "score": 0.8124727681203389,
+          "geometry": {
+            "score": 1,
+            "passed": true,
+            "maxDelta": 0,
+            "deltas": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "tolerance": 0.5
+          },
+          "semantic": {
+            "score": 1,
+            "evaluated": 5,
+            "findings": []
+          },
+          "contractValid": true
+        }
+      ]
+    }
+  ],
+  "vision": {
+    "provider": "codex-cli",
+    "model": "gpt-5.6-sol",
+    "status": "reviewed",
+    "pass": true,
+    "overallScore": 0.97,
+    "findings": [
+      {
+        "severity": "minor",
+        "dimension": "geometry",
+        "location": "Notice-card outer bounds",
+        "description": "The HTML card is approximately 1 px farther right and extends about 1–2 px lower/right than the native card.",
+        "suggestedFix": "Adjust only the card wrapper bounds: move it about 1 px left and reduce its width/height by roughly 1 px, then recheck the radius outline.",
+        "confidence": 0.95,
+        "evidence": "The deterministic diff shows continuous red traces along the left, bottom, and right card edges; visually, native ends near x=1000/y=372 while HTML reaches near x=1001/y=373."
+      },
+      {
+        "severity": "minor",
+        "dimension": "material",
+        "location": "Card surface and perimeter border",
+        "description": "The HTML surface appears marginally flatter and its lower/right border slightly more pronounced than the native rendering, whose tint varies a little more with the backdrop.",
+        "suggestedFix": "Make a very small material-only adjustment: slightly reduce border opacity and marginally increase backdrop contribution or translucency. Do not replace the material with a sampled opaque fill.",
+        "confidence": 0.7,
+        "evidence": "The native card has subtly stronger blue-to-lavender pickup across its interior, while the HTML card reads slightly more uniform; the lower and right perimeter are more visibly defined in HTML."
+      },
+      {
+        "severity": "minor",
+        "dimension": "typography",
+        "location": "Title and body text",
+        "description": "The HTML glyph rasterization is fractionally different, with some letter edges appearing slightly heavier or sharper, although font size, weight class, baselines, and wrapping match closely.",
+        "suggestedFix": "First verify the exact native font family and weight mapping. If already correct, treat the residual as platform rasterization rather than changing size or spacing.",
+        "confidence": 0.63,
+        "evidence": "The diff contains thin red contours across many glyph edges, while direct comparison shows matching line breaks and nearly identical text bounds rather than a structural typography mismatch."
+      }
+    ],
+    "methodologyNotes": [
+      "The component crops are directly comparable and use matching content, state, theme, and backdrop.",
+      "The full context images differ because native context includes macOS traffic-light controls while HTML context does not; this does not invalidate the supplied component crop but makes whole-context scoring unsuitable without a shared crop contract.",
+      "The edge-heavy deterministic diff appears sensitive to subpixel antialiasing; it should not be interpreted as a major typography mismatch without font metadata or additional rasterization controls.",
+      "No interaction behavior or sibling-state consistency can be established from this single rest-state still."
+    ],
+    "nativeAcceptance": "rejected"
+  },
+  "export": {
+    "releaseStatus": "draft",
+    "frames": 5,
+    "randomBackwardSeekHashMatched": true
+  },
+  "nativeCaptures": {
+    "macos": "actual AX/ScreenCaptureKit replay, three stable frames per state",
+    "ios": "actual XCTest simulator replay, three stable frames per state",
+    "physicalDevice": "not tested"
+  },
+  "browserReview": [
+    "website edit and save",
+    "video reaches 8.00 seconds",
+    "backward seek restores state",
+    "gallery visibly marks browser seeds unverified",
+    "overlay comparison"
+  ],
+  "ci": "Workflow defined; remote CI not run",
+  "publication": "Local branch only"
+}

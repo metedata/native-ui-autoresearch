@@ -1,0 +1,181 @@
+{
+  "coordinateSpace": "device-screen-points-top-left",
+  "elements": [
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 4)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": false,
+      "identifier": "fixture-surface",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": "notice-fixture-v1|launch-demo|rest|light|canvas-a|time=0.000000"
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "fixture-surface",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": "notice-fixture-v1|launch-demo|rest|light|canvas-a|time=0.000000"
+    },
+    {
+      "bounds": {
+        "height": 11,
+        "width": 11,
+        "x": 48.5,
+        "y": 390.1666666666667
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "status-dot",
+      "label": "Ready",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 14.333333333333314,
+        "width": 82.66666666666666,
+        "x": 76,
+        "y": 383.6666666666667
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "notice-label",
+      "label": "Design review",
+      "role": "XCUIElementType(rawValue: 48)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 48,
+        "width": 189,
+        "x": 76,
+        "y": 405
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "edit-notice",
+      "label": "Edit notice",
+      "role": "XCUIElementType(rawValue: 9)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 56.33333333333326,
+        "width": 226.33333333333331,
+        "x": 76,
+        "y": 462
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "notice-message",
+      "label": "Compare the same component across real states before changing shared tokens.",
+      "role": "XCUIElementType(rawValue: 48)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 28.666666666666742,
+        "width": 15,
+        "x": 329.5,
+        "y": 386.3333333333333
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "dismiss-notice",
+      "label": "Dismiss",
+      "role": "XCUIElementType(rawValue: 9)",
+      "value": ""
+    }
+  ],
+  "id": "96532115-EBF5-40CB-9493-299DC1FBDEA0",
+  "logicalBounds": {
+    "height": 874,
+    "width": 402,
+    "x": 0,
+    "y": 0
+  },
+  "sensor": "XCTest"
+}

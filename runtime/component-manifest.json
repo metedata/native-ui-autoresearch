@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "notice-card",
+  "version": "1.0.0",
+  "runtime": {
+    "entry": "surface.js",
+    "stylesheet": "surface.css",
+    "api": [
+      "mountSurface",
+      "ready",
+      "setState",
+      "setProps",
+      "seek",
+      "reset",
+      "element",
+      "snapshot",
+      "destroy",
+      "registerSurface",
+      "captureContext"
+    ],
+    "types": "surface.d.ts"
+  },
+  "classification": "editable-html",
+  "evidenceStatus": "unverified",
+  "sourceOwners": [
+    {
+      "path": "examples/native/Shared/NoticeFixtureApp.swift",
+      "symbol": "NoticeCard",
+      "status": "requires-capture-calibration"
+    }
+  ],
+  "props": {
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "backdrop": [
+      "canvas-a",
+      "canvas-b",
+      "canvas-c",
+      "transparent"
+    ],
+    "fixture": [
+      "launch-demo"
+    ],
+    "interactive": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "slots": {
+    "label": {
+      "type": "text",
+      "default": "Design review"
+    },
+    "title": {
+      "type": "text",
+      "default": "Native UI, measured carefully."
+    },
+    "message": {
+      "type": "text",
+      "default": "Compare the same component across real states before changing shared tokens."
+    },
+    "savedTitle": {
+      "type": "text",
+      "default": "Changes saved."
+    }
+  },
+  "states": [
+    "rest",
+    "hover",
+    "editing",
+    "error",
+    "saved"
+  ],
+  "elements": [
+    "surface-frame",
+    "notice-card",
+    "status-dot",
+    "notice-copy",
+    "notice-label",
+    "edit-notice",
+    "notice-message",
+    "notice-input",
+    "notice-error",
+    "save-notice",
+    "retry-notice",
+    "edit-button",
+    "dismiss-notice"
+  ],
+  "bounds": {
+    "unit": "css-px",
+    "width": 420,
+    "minHeight": 154,
+    "height": "content-dependent",
+    "editingHeight": 182
+  },
+  "safePadding": {
+    "top": 32,
+    "right": 80,
+    "bottom": 88,
+    "left": 80,
+    "unit": "css-px"
+  },
+  "tokens": {
+    "radius": 18,
+    "padding": 24,
+    "gap": 16,
+    "titleSize": 20,
+    "bodySize": 14,
+    "labelSize": 12,
+    "accent": "#5c4bd8",
+    "light": {
+      "foreground": "#33343e",
+      "surface": "rgba(245,245,255,.30)"
+    },
+    "dark": {
+      "foreground": "#f3f4f8",
+      "surface": "rgba(24,28,38,.64)"
+    }
+  },
+  "assets": [],
+  "fonts": [
+    {
+      "family": "system-ui",
+      "source": "local operating system",
+      "redistributed": false,
+      "portableMatch": "requires-separate-environment-validation"
+    }
+  ],
+  "material": {
+    "classification": "documented-approximation",
+    "recipe": {
+      "substrate": "backdrop",
+      "blurPx": 24,
+      "saturation": 1.18,
+      "tint": "theme-dependent",
+      "border": "1px translucent",
+      "shadow": "theme-dependent CSS shadow"
+    },
+    "backdropDependency": "live",
+    "supportedBackdrops": [
+      "canvas-a",
+      "canvas-b",
+      "canvas-c"
+    ],
+    "limitations": [
+      "CSS blur and tint are not Apple's Liquid Glass compositor.",
+      "No claim of native refraction, shape merging, or touch-responsive specular behavior.",
+      "Transparent exports preserve live backdrop dependence; a PNG captures only a fixed shot."
+    ]
+  },
+  "animation": {
+    "clock": "explicit-seconds",
+    "historyIndependent": true,
+    "kind": "declared-approximation",
+    "description": "Explicit timeline cues with deterministic content fade and 3px settling; requires native temporal calibration."
+  },
+  "validatedEnvironments": [],
+  "knownMismatches": [
+    "Browser demo only until native capture evidence is accepted.",
+    "System font metrics depend on OS and browser."
+  ],
+  "elementAliases": {
+    "label": "notice-label",
+    "title": "edit-notice",
+    "message": "notice-message",
+    "message-editor": "notice-input",
+    "feedback": "notice-error",
+    "save-button": "save-notice",
+    "retry-button": "retry-notice",
+    "dismiss-button": "dismiss-notice"
+  },
+  "nativeCalibration": {
+    "platform": "macOS",
+    "geometry": "Three native states matched position and size exactly in the recorded 900x700 @2x host.",
+    "status": "below-acceptance-threshold",
+    "scores": {
+      "rest": 0.9424,
+      "editing": 0.9405,
+      "saved": 0.9522
+    },
+    "batch": "2026-09-17T13-47-42-936Z-67e2f995",
+    "vision": "not-run"
+  }
+}

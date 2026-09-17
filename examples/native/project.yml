@@ -1,0 +1,56 @@
+name: NativeFixtures
+options:
+  bundleIdPrefix: org.nativeuiautoresearch
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_ALLOWED: NO
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  NativeFixtureMac:
+    type: application
+    platform: macOS
+    sources: [Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.nativeuiautoresearch.fixture.macos
+        ENABLE_APP_SANDBOX: NO
+        INFOPLIST_KEY_CFBundleDisplayName: Native UI Fixture
+  NativeFixtureIOS:
+    type: application
+    platform: iOS
+    sources: [Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.nativeuiautoresearch.fixture.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Native UI Fixture
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  NativeFixtureUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests, ../../native/ios]
+    dependencies:
+      - target: NativeFixtureIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.nativeuiautoresearch.fixture.uitests
+        TEST_TARGET_NAME: NativeFixtureIOS
+schemes:
+  NativeFixtureMac:
+    build:
+      targets:
+        NativeFixtureMac: all
+  NativeFixtureIOS:
+    build:
+      targets:
+        NativeFixtureIOS: all
+        NativeFixtureUITests: [test]
+    test:
+      targets: [NativeFixtureUITests]

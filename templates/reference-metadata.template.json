@@ -1,28 +1,50 @@
 {
-  "stateId": "component.interaction.theme.backdrop",
+  "schemaVersion": 2,
+  "stateId": "component.rest.light.canvas-a",
   "kind": "native",
-  "nativeCommit": "",
-  "capturedAt": "",
-  "os": "",
-  "display": {
-    "width": 0,
-    "height": 0,
-    "scale": 2
+  "revision": "replace-with-unique-capture-id",
+  "capturedAt": "2026-01-01T00:00:00Z",
+  "imageSha256": "REPLACE_WITH_ACTUAL_ORIGINAL_PNG_SHA256",
+  "nativeBuild": "REPLACE_WITH_ACTUAL_BUILD_ID_OR_EXECUTABLE_SHA256",
+  "nativeCommit": null,
+  "fixture": "fixture-v1",
+  "environment": {
+    "platform": "macos",
+    "os": "REPLACE_WITH_ACTUAL_OS_BUILD",
+    "theme": "light",
+    "interaction": "rest",
+    "backdrop": "canvas-a",
+    "displayScale": 2,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "increaseContrast": false
+    }
   },
-  "theme": "light",
-  "interaction": "rest",
-  "backdrop": "neutral-light",
-  "fixture": "",
-  "selectorEquivalent": "",
-  "captureBounds": {
-    "width": 0,
-    "height": 0
+  "capture": {
+    "logicalBounds": {
+      "x": 100,
+      "y": 100,
+      "width": 300,
+      "height": 200
+    },
+    "cropBounds": {
+      "x": 80,
+      "y": 80,
+      "width": 340,
+      "height": 240
+    },
+    "pixelWidth": 680,
+    "pixelHeight": 480,
+    "cursor": "hidden"
   },
-  "accessibility": {
-    "reduceTransparency": false,
-    "increaseContrast": false,
-    "reduceMotion": true
+  "provenance": {
+    "origin": "native",
+    "adapter": "REPLACE_WITH_REAL_CAPTURE_ADAPTER",
+    "version": "1"
   },
-  "notes": ""
+  "sourceHashes": {},
+  "notes": "Field guide only. Replace every example value from real capture evidence. Do not import placeholders."
 }
-

@@ -11,7 +11,13 @@
       "height": 700,
       "deviceScaleFactor": 1
     },
-    "captureAnimations": "disabled"
+    "captureAnimations": "disabled",
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "colorSpace": "srgb",
+    "reducedMotion": "no-preference",
+    "seed": 42,
+    "frozenTime": "2026-01-01T12:00:00Z"
   },
   "vision": {
     "enabled": true,
@@ -70,11 +76,25 @@
         "kind": "demo-seed",
         "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
       },
-      "nativeSource": [
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
         {
-          "file": "native-source/README.md",
-          "symbol": "Example native source anchor",
-          "decides": "state semantics and intended token mapping"
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
         }
       ]
     },
@@ -92,11 +112,133 @@
         "kind": "demo-seed",
         "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
       },
-      "nativeSource": [
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
         {
-          "file": "native-source/README.md",
-          "symbol": "Example native source anchor",
-          "decides": "hover affordance and icon tint"
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-card.editing.light.canvas-a",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "editing",
+      "backdrop": "canvas-a",
+      "url": "?state=notice-card.editing.light.canvas-a&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.editing.light.canvas-a.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-card.saved.light.canvas-a",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "saved",
+      "backdrop": "canvas-a",
+      "url": "?state=notice-card.saved.light.canvas-a&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.saved.light.canvas-a.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Changes saved."
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-card.error.light.canvas-a",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "error",
+      "backdrop": "canvas-a",
+      "url": "?state=notice-card.error.light.canvas-a&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.error.light.canvas-a.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
         }
       ]
     },
@@ -114,13 +256,116 @@
         "kind": "demo-seed",
         "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
       },
-      "nativeSource": [
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
         {
-          "file": "native-source/README.md",
-          "symbol": "Example native source anchor",
-          "decides": "dark material intent and semantic color tokens"
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-card.rest.light.canvas-b",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "rest",
+      "backdrop": "canvas-b",
+      "url": "?state=notice-card.rest.light.canvas-b&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.rest.light.canvas-b.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
+        }
+      ]
+    },
+    {
+      "id": "notice-card.rest.light.canvas-c",
+      "family": "notice-card",
+      "level": "component",
+      "theme": "light",
+      "interaction": "rest",
+      "backdrop": "canvas-c",
+      "url": "?state=notice-card.rest.light.canvas-c&capture=1",
+      "selector": "[data-capture-id=notice-card]",
+      "reference": {
+        "image": "references/notice-card.rest.light.canvas-c.png",
+        "kind": "demo-seed",
+        "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+      },
+      "nativeSource": [],
+      "fixture": "launch-demo",
+      "required": true,
+      "readySelector": "body[data-ready=\"true\"]",
+      "capture": {
+        "padding": {
+          "top": 32,
+          "right": 80,
+          "bottom": 88,
+          "left": 80
+        },
+        "fullContext": true
+      },
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"edit-notice\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          }
         }
       ]
     }
-  ]
+  ],
+  "schemaVersion": 2,
+  "mode": "demo",
+  "sourceRoots": [
+    "web",
+    "runtime",
+    "examples/website",
+    "examples/video"
+  ],
+  "acceptance": {
+    "thresholds": {
+      "alpha": 0.999
+    },
+    "requireVision": true,
+    "maxSeverity": "minor",
+    "maxRegression": 0.002,
+    "geometryTolerance": 0.5
+  }
 }

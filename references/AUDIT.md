@@ -1,23 +1,14 @@
-# Native Reference Audit
+# Native reference audit
 
-Generated: 2026-07-15T23:13:04.375Z
+Ready means valid native capture evidence, not accepted HTML fidelity.
 
-This report is the capture backlog. Only `ready` states are eligible for a native-fidelity claim.
+- **notice-card.rest.light.canvas-a: non-authoritative** (demo-seed)
+- **notice-card.hover.light.canvas-a: non-authoritative** (demo-seed)
+- **notice-card.editing.light.canvas-a: non-authoritative** (demo-seed)
+- **notice-card.saved.light.canvas-a: non-authoritative** (demo-seed)
+- **notice-card.error.light.canvas-a: non-authoritative** (demo-seed)
+- **notice-card.rest.dark.canvas-b: non-authoritative** (demo-seed)
+- **notice-card.rest.light.canvas-b: non-authoritative** (demo-seed)
+- **notice-card.rest.light.canvas-c: non-authoritative** (demo-seed)
 
-## Summary
-
-- demo seed: 3
-
-## States
-
-| State ID | Family | Level | Theme | Interaction | Backdrop | Reference kind | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `notice-card.rest.light.canvas-a` | notice-card | component | light | rest | canvas-a | demo-seed | **demo seed** |
-| `notice-card.hover.light.canvas-a` | notice-card | component | light | hover | canvas-a | demo-seed | **demo seed** |
-| `notice-card.rest.dark.canvas-b` | notice-card | component | dark | rest | canvas-b | demo-seed | **demo seed** |
-
-## Agent next actions
-
-- Replace the demo-seed reference for `notice-card.rest.light.canvas-a` with a native capture.
-- Replace the demo-seed reference for `notice-card.hover.light.canvas-a` with a native capture.
-- Replace the demo-seed reference for `notice-card.rest.dark.canvas-b` with a native capture.
+Native references ready: 0/8

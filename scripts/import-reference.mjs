@@ -1,42 +1,17 @@
 #!/usr/bin/env node
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
-import { loadConfig, parseArgs, readPng, repoRoot, writeJson } from "./lib.mjs";
-
-const args = parseArgs();
-if (!args.state || !args.image) {
-  throw new Error("Usage: npm run reference:import -- --state <state-id> --image <native.png> [--force]");
-}
-
-const { config } = loadConfig(args.config || "ui-research.config.json");
-const state = config.states.find((candidate) => candidate.id === args.state);
-if (!state) throw new Error(`Unknown state: ${args.state}`);
-
-const sourcePath = resolve(args.image);
-if (!existsSync(sourcePath)) throw new Error(`Input image does not exist: ${sourcePath}`);
-const sourcePng = readPng(sourcePath);
-const destinationPath = resolve(repoRoot, state.reference.image);
-if (existsSync(destinationPath) && !args.force) {
-  throw new Error(`Reference already exists: ${state.reference.image}. Pass --force only after confirming this is an intentional recapture.`);
-}
-
-mkdirSync(dirname(destinationPath), { recursive: true });
-copyFileSync(sourcePath, destinationPath);
-writeJson(`${destinationPath}.json`, {
-  stateId: state.id,
-  kind: args.kind || "native",
-  capturedAt: args.capturedAt || new Date().toISOString(),
-  nativeCommit: args.nativeCommit || null,
-  sourceFile: basename(sourcePath),
-  theme: state.theme,
-  interaction: state.interaction,
-  backdrop: state.backdrop,
-  fixture: args.fixture || null,
-  selectorEquivalent: state.selector,
-  captureBounds: { width: sourcePng.width, height: sourcePng.height },
-  displayScale: args.scale ? Number(args.scale) : null,
-  notes: args.notes || state.reference.notes || ""
-});
-
-console.log(`Imported ${state.id} -> ${state.reference.image} (${sourcePng.width}x${sourcePng.height})`);
-
+import { readFileSync } from 'node:fs';
+import { dirname,resolve } from 'node:path';
+import { loadConfig,parseArgs,writeJson,isMain,readPng } from './core.mjs';
+import { importReference } from './evidence.mjs';
+if(isMain(import.meta.url))try{
+ const args=parseArgs(process.argv.slice(2),['config','state','image','metadata','force','native-commit','native-build','fixture','scale','kind','captured-at','os','platform','locale','notes','attested-by']);
+ if(!args.state||!args.image)throw new Error('Required: --state ID --image PATH --metadata CAPTURE.json. Manual native imports require complete capture metadata.');
+ const {config,configPath,projectRoot}=loadConfig(args.config),state=config.states.find(s=>s.id===args.state);if(!state)throw new Error(`Unknown state ${args.state}`);
+ if(!args.metadata)throw new Error('A versioned --metadata capture manifest is required. Use templates/reference-metadata.template.json; build, fixture, scale and capture provenance must be explicit.');
+ const metadataPath=resolve(args.metadata),metadata=JSON.parse(readFileSync(metadataPath,'utf8'));
+ if(args.nativeCommit)metadata.nativeCommit=args.nativeCommit;if(args.nativeBuild)metadata.nativeBuild=args.nativeBuild;if(args.fixture)metadata.fixture=args.fixture;if(args.capturedAt)metadata.capturedAt=args.capturedAt;if(args.notes)metadata.notes=args.notes;
+ if(args.scale)metadata.environment.displayScale=Number(args.scale);
+ if(args.kind&&args.kind!==metadata.kind)throw new Error('--kind cannot change a capture manifest provenance classification.');
+ const result=importReference({config,state,projectRoot,imagePath:resolve(args.image),metadata,metadataRoot:dirname(metadataPath),force:args.force===true});
+ config.states[config.states.indexOf(state)]=result.state;writeJson(configPath,config);console.log(`Imported ${state.id}; kind=${result.metadata.kind}; revision=${result.metadata.revision}`);
+}catch(e){console.error(e.message);process.exitCode=1;}

@@ -1,0 +1,10 @@
+{
+  "hypothesis": "The component title baseline is two CSS pixels too low in both resting and hover states. Adjust only the shared title alignment and retain the parent layout guard.",
+  "changedIds": ["component-title"],
+  "changes": [
+    {
+      "path": "web/title.css",
+      "content": "/* Replace this example with the complete proposed file. */\n.component-title { transform: translateY(-2px); }\n"
+    }
+  ]
+}

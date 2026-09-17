@@ -1,0 +1,2005 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "1.0.0",
+  "createdAt": "2026-09-17T13:55:40.174Z",
+  "platform": "unknown",
+  "discoveryMethod": "heuristic-source-scan",
+  "exhaustive": false,
+  "limitations": [
+    "Source parsing identifies declarations and literal expressions; it does not execute native code.",
+    "Conditional compilation, generated UI, custom drawing, runtime content, accessibility merging and external/system-hosted surfaces require native discovery.",
+    "Inferred state declarations are not proof that a renderable combination exists."
+  ],
+  "provenance": [
+    {
+      "sourceRoot": "examples/native/Shared",
+      "commit": "c247b1bd81e2203666c1431f195e49a575891907",
+      "dirty": true
+    }
+  ],
+  "sourceFingerprint": "995e6a71f84b91664d382f6fbc3f941672fb370894148b26fe0f59d54bee0890",
+  "sources": [
+    {
+      "file": "examples/native/Shared/NoticeFixtureApp.swift",
+      "sha256": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a",
+      "bytes": 9227,
+      "language": "swift"
+    }
+  ],
+  "nodes": [
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#width",
+      "type": "token",
+      "name": "width",
+      "value": "420",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 22
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#minimumHeight",
+      "type": "token",
+      "name": "minimumHeight",
+      "value": "154",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 23
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#radius",
+      "type": "token",
+      "name": "radius",
+      "value": "18",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 24
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#padding",
+      "type": "token",
+      "name": "padding",
+      "value": "24",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 25
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#primary",
+      "type": "token",
+      "name": "primary",
+      "value": "Color(red: 0.361, green: 0.294, blue: 0.847)",
+      "valueType": null,
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 27
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp",
+      "type": "surface",
+      "name": "NoticeFixtureApp",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 30
+      },
+      "framework": "App",
+      "evidence": [
+        {
+          "kind": "source-declaration",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 30,
+          "sha256": "a281875df93304ba9ddef68eafda15d461674019849a6e58d018d05af0ac02c7"
+        }
+      ]
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp:WindowGroup:1",
+      "type": "surface",
+      "kind": "WindowGroup",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 33
+      },
+      "reachability": "unknown"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp:layout-frame:1",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "minWidth: 640, idealWidth: 900, minHeight: 460, idealHeight: 700",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 37
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "type": "component",
+      "name": "FixtureSurface",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 47
+      },
+      "framework": "View",
+      "evidence": [
+        {
+          "kind": "source-declaration",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 47,
+          "sha256": "b1a885ae619f8e1d9b8b6eaca045b76c36223273d246f88d3d3807acd9471d77"
+        }
+      ]
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:binding:state",
+      "type": "state",
+      "name": "state",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 49
+      },
+      "declarationOnly": true,
+      "valueType": "String",
+      "initialExpression": null,
+      "reachability": "unknown",
+      "notes": "State variable, not a verified renderable state or an exhaustive combination list."
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:binding:message",
+      "type": "state",
+      "name": "message",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 50
+      },
+      "declarationOnly": true,
+      "valueType": null,
+      "initialExpression": "\"Compare the same component across real states before changing shared tokens.\"",
+      "reachability": "unknown",
+      "notes": "State variable, not a verified renderable state or an exhaustive combination list."
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:binding:sheetPresented",
+      "type": "state",
+      "name": "sheetPresented",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 51
+      },
+      "declarationOnly": true,
+      "valueType": null,
+      "initialExpression": "false",
+      "reachability": "unknown",
+      "notes": "State variable, not a verified renderable state or an exhaustive combination list."
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:1",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: min(NativeTokens.width, geometry.size.width - 48",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 59
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:contextMenu:1",
+      "type": "surface",
+      "kind": "contextMenu",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 61
+      },
+      "reachability": "unknown"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:1",
+      "type": "element",
+      "role": "Button",
+      "label": "Edit",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 62
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:2",
+      "type": "element",
+      "role": "Button",
+      "label": "Simulate error",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 63
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:3",
+      "type": "element",
+      "role": "Button",
+      "label": "Show details",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 64
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:2",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: geometry.size.width, height: geometry.size.height",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 68
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:sheet:1",
+      "type": "surface",
+      "kind": "sheet",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 72
+      },
+      "reachability": "unknown"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Text:1",
+      "type": "element",
+      "role": "Text",
+      "label": "Notice details",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 74
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-font:1",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".title2",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 74
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Text:2",
+      "type": "element",
+      "role": "Text",
+      "label": "A secondary native surface with its own capture journey.",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 75
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:4",
+      "type": "element",
+      "role": "Button",
+      "label": "Done",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 76
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-padding:1",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": "32",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 77
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:3",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "minWidth: 320, minHeight: 220",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 77
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop",
+      "type": "component",
+      "name": "FixtureBackdrop",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 82
+      },
+      "framework": "View",
+      "evidence": [
+        {
+          "kind": "source-declaration",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 82,
+          "sha256": "8b2b79166b48c7cd16f22c308211919812dead00be36aabbcba57fa185cf8577"
+        }
+      ]
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop:layout-opacity:1",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.35",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 96
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop:layout-opacity:2",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "name == \"canvas-b\" ? 0.12 : 0.7",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 101
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "type": "component",
+      "name": "NoticeCard",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 107
+      },
+      "framework": "View",
+      "evidence": [
+        {
+          "kind": "source-declaration",
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "line": 107,
+          "sha256": "d51e9f68221887df283412567262493119417cab4cc6074b434ea3e8cfdca3a7"
+        }
+      ]
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:binding:state",
+      "type": "state",
+      "name": "state",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 108
+      },
+      "declarationOnly": true,
+      "valueType": "String",
+      "initialExpression": null,
+      "reachability": "unknown",
+      "notes": "State variable, not a verified renderable state or an exhaustive combination list."
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:binding:message",
+      "type": "state",
+      "name": "message",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 109
+      },
+      "declarationOnly": true,
+      "valueType": "String",
+      "initialExpression": null,
+      "reachability": "unknown",
+      "notes": "State variable, not a verified renderable state or an exhaustive combination list."
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:binding:hovered",
+      "type": "state",
+      "name": "hovered",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 112
+      },
+      "declarationOnly": true,
+      "valueType": null,
+      "initialExpression": "false",
+      "reachability": "unknown",
+      "notes": "State variable, not a verified renderable state or an exhaustive combination list."
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:1",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 10, height: 10",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 119
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:1",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 7",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 119
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:2",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 12",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 119
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:1",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.72",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 120
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:3",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 10, height: 10",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 120
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-shadow:1",
+      "type": "token",
+      "name": "shadow",
+      "kind": "layout-expression",
+      "value": "color: NativeTokens.primary.opacity(0.34",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 121
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:1",
+      "type": "element",
+      "role": "Text",
+      "label": "Design review",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 124
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:1",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 12, weight: .semibold",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 124
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:2",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".bottom, 7",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 125
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:2",
+      "type": "element",
+      "role": "Text",
+      "label": null,
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 127
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:2",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 20, weight: .semibold",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 127
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:TextField:1",
+      "type": "element",
+      "role": "TextField",
+      "label": "Message",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 131
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:3",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 14",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 131
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:3",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": "6",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 132
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:2",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.5",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 132
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:4",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 133
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Button:1",
+      "type": "element",
+      "role": "Button",
+      "label": "Save",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 134
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:5",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 135
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:3",
+      "type": "element",
+      "role": "Text",
+      "label": null,
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 137
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:4",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 14, weight: .regular",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 137
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:3",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.68",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 138
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:4",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.72",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 138
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:6",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 139
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:4",
+      "type": "element",
+      "role": "Text",
+      "label": "Could not save changes.",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 142
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:5",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 12",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 142
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:7",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 142
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Button:2",
+      "type": "element",
+      "role": "Button",
+      "label": "Retry",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 143
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:8",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 6",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 143
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:4",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "maxWidth: .infinity, alignment: .leading",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 145
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:5",
+      "type": "element",
+      "role": "Text",
+      "label": "×",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 147
+      }
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:6",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 24",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 147
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:5",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 34, height: 34",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 147
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:5",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.5",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 148
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:6",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.52",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 148
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:7",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.1",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 149
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:9",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": "NativeTokens.padding",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 152
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:6",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "minHeight: NativeTokens.minimumHeight, alignment: .topLeading",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 152
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:8",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.45",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 154
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:9",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "isDark ? 0.19 : 0.54",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 154
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "required": true,
+      "status": "inferred",
+      "confidence": "heuristic",
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-shadow:2",
+      "type": "token",
+      "name": "shadow",
+      "kind": "layout-expression",
+      "value": "color: .black.opacity(isDark ? 0.42 : 0.2",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 155
+      },
+      "translation": "requires-native-render-validation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp:WindowGroup:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp:layout-frame:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:binding:state",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:binding:message",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:binding:sheetPresented",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:contextMenu:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:2",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:3",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:2",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:sheet:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Text:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-font:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Text:2",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:Button:4",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-padding:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:3",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop:layout-opacity:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop:layout-opacity:2",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:binding:state",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:binding:message",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:binding:hovered",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:2",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:3",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-shadow:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:1",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:2",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:2",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:2",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:TextField:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:3",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:3",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:2",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:4",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Button:1",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:5",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:3",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:4",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:3",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:4",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:6",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:4",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:5",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:7",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Button:2",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:8",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:4",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:Text:5",
+      "relation": "contains",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:6",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:5",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:5",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:6",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:7",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:9",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:6",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:8",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:9",
+      "relation": "dependsOn"
+    },
+    {
+      "from": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard",
+      "to": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-shadow:2",
+      "relation": "dependsOn"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#width",
+      "type": "token",
+      "name": "width",
+      "value": "420",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 22
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#minimumHeight",
+      "type": "token",
+      "name": "minimumHeight",
+      "value": "154",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 23
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#radius",
+      "type": "token",
+      "name": "radius",
+      "value": "18",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 24
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#padding",
+      "type": "token",
+      "name": "padding",
+      "value": "24",
+      "valueType": "CGFloat",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 25
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "token:examples/native/Shared/NoticeFixtureApp.swift#primary",
+      "type": "token",
+      "name": "primary",
+      "value": "Color(red: 0.361, green: 0.294, blue: 0.847)",
+      "valueType": null,
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 27
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeFixtureApp:layout-frame:1",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "minWidth: 640, idealWidth: 900, minHeight: 460, idealHeight: 700",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 37
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:1",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: min(NativeTokens.width, geometry.size.width - 48",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 59
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:2",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: geometry.size.width, height: geometry.size.height",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 68
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-font:1",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".title2",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 74
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-padding:1",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": "32",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 77
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureSurface:layout-frame:3",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "minWidth: 320, minHeight: 220",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 77
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop:layout-opacity:1",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.35",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 96
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#FixtureBackdrop:layout-opacity:2",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "name == \"canvas-b\" ? 0.12 : 0.7",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 101
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:1",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 10, height: 10",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 119
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:1",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 7",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 119
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:2",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 12",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 119
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:1",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.72",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 120
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:3",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 10, height: 10",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 120
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-shadow:1",
+      "type": "token",
+      "name": "shadow",
+      "kind": "layout-expression",
+      "value": "color: NativeTokens.primary.opacity(0.34",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 121
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:1",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 12, weight: .semibold",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 124
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:2",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".bottom, 7",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 125
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:2",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 20, weight: .semibold",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 127
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:3",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 14",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 131
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:3",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": "6",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 132
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:2",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.5",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 132
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:4",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 133
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:5",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 135
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:4",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 14, weight: .regular",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 137
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:3",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.68",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 138
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:4",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.72",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 138
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:6",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 139
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:5",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 12",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 142
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:7",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 9",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 142
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:8",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": ".top, 6",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 143
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:4",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "maxWidth: .infinity, alignment: .leading",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 145
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-font:6",
+      "type": "token",
+      "name": "font",
+      "kind": "layout-expression",
+      "value": ".system(size: 24",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 147
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:5",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "width: 34, height: 34",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 147
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:5",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.5",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 148
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:6",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.52",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 148
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:7",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.1",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 149
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-padding:9",
+      "type": "token",
+      "name": "padding",
+      "kind": "layout-expression",
+      "value": "NativeTokens.padding",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 152
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-frame:6",
+      "type": "token",
+      "name": "frame",
+      "kind": "layout-expression",
+      "value": "minHeight: NativeTokens.minimumHeight, alignment: .topLeading",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 152
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:8",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "0.45",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 154
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-opacity:9",
+      "type": "token",
+      "name": "opacity",
+      "kind": "layout-expression",
+      "value": "isDark ? 0.19 : 0.54",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 154
+      },
+      "translation": "requires-native-render-validation"
+    },
+    {
+      "id": "source:examples/native/Shared/NoticeFixtureApp.swift#NoticeCard:layout-shadow:2",
+      "type": "token",
+      "name": "shadow",
+      "kind": "layout-expression",
+      "value": "color: .black.opacity(isDark ? 0.42 : 0.2",
+      "source": {
+        "file": "examples/native/Shared/NoticeFixtureApp.swift",
+        "line": 155
+      },
+      "translation": "requires-native-render-validation"
+    }
+  ],
+  "icons": [],
+  "assets": [],
+  "diagnostics": [],
+  "unknowns": [
+    {
+      "id": "native-reachability",
+      "description": "Observe and replay source discoveries in the native app; classify unreachable and system-hosted surfaces.",
+      "reason": "A heuristic source inventory is not an exhaustive native surface census."
+    }
+  ]
+}

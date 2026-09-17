@@ -1,215 +1,143 @@
 # Native UI Autoresearch
 
-A small, auditable framework for taking a native app's UI, capturing its real visual states, and recreating those states in HTML/CSS/JS through repeated screenshot comparison.
+Turn a native iOS or macOS interface into editable HTML components, verify them against original native captures, and use the same components on a website or in a video.
 
-The central idea is simple: treat UI replication like an experiment loop, not a one-shot screenshot-to-code prompt.
+This toolkit connects discovery, computer use, repeatable native journeys, visual evaluation, a bounded repair loop, and asset export. Native source explains the interface; native screenshots establish its rendered appearance. Every fidelity claim belongs to a specific implementation, native build, fixture, state set and rendering environment.
 
-1. Map the real states that exist in the native app.
-2. Capture trustworthy native references with stable fixtures.
-3. Recreate one atomic element across its states.
-4. Render the matching web state deterministically.
-5. Evaluate it with both image metrics and an LLM vision reviewer.
-6. Make the smallest useful change, rerun related states, and keep every result.
-7. Zoom out from atoms to components, stacks, and full windows.
+It grew out of a practical prerequisite for making a launch video: first, the app's interface needed to exist as individually controllable pieces in HTML. The video could then animate those pieces without changing their internal layout.
 
-The framework is intentionally app-agnostic. Native source code remains a source of implementation intent; native screenshots remain the source of rendered truth.
+## The workflow
 
-## What is included
-
-- A state-map format with stable state IDs and valid-combination rules.
-- Playwright capture for HTML states and element-level crops.
-- Apples-to-apples validation before anything receives a score.
-- Pixel, SSIM, edge, dimensions, and low-frequency material/color-field metrics.
-- Optional LLM vision review through a logged-in Codex CLI or the OpenAI Responses API.
-- Immutable run folders containing native, HTML, diff, metrics, source context, and reviewer feedback.
-- A static monitor at `runs/index.html` that indexes the entire experiment history.
-- A generic glass notification-card demo so the pipeline works immediately.
-- Agent context and methodology documents that can be copied into a real project.
-
-No native app code or screenshots from the project that inspired this template are included.
-
-## Quick start
-
-Requirements: Node.js 20+ and a locally installed stable Chrome by default.
-
-```bash
-npm install
-npm run setup
-npm run validate
-npm run audit
-npm run demo:references
-npm run experiment -- --all --no-vision --label first-run
+```text
+native source + computer use
+            ↓
+surfaces, elements, states and replayable journeys
+            ↓
+original native captures + immutable evidence
+            ↓
+editable HTML/SVG components with explicit state and time
+            ↓
+visual, semantic, motion and coverage verification
+            ↓
+versioned website/video bundle
 ```
 
-Open `runs/index.html` to inspect the history. The demo references are generated from the demo page only to prove that the harness works; replace them with real native captures for actual research.
+A coding agent can propose a scoped implementation change. The controller evaluates it against fixed evidence, retains an improvement or reverts it, and records the decision. Export requires a complete accepted batch; draft exports remain visibly unverified.
 
-The sample config uses Playwright to automate the already-installed system Chrome (`browserChannel: "chrome"`). It does not download a separate browser binary. Set another installed Playwright channel if needed. Removing `browserChannel` opts into Playwright's bundled browser workflow, which may require a separate `playwright install` and should be an explicit local decision.
+## Start with the browser demo
 
-Run one state with vision review:
+Requirements: Node.js 20+ and stable Chrome. The dependency lock pins the evaluated toolkit. macOS native capture additionally needs Xcode, Accessibility and Screen Recording access. iOS journeys use a dedicated simulator and XCTest.
 
-```bash
-npm run experiment -- --state notice-card.rest.light.canvas-a --vision
+```sh
+npm ci
+npm run doctor
+npm run validate -- --strict
+npm run experiment -- --all --no-vision --label first-smoke
+npm run report
 ```
 
-Run every state related to one component after changing a shared token:
+Open `runs/index.html`. The included browser references are marked `demo-seed`: high scores prove the comparison pipeline works, and **cannot establish native fidelity**. A successful experiment exit means capture/evaluation completed. `npm run verify -- --batch BATCH_ID` is the separate fidelity gate and exits nonzero unless the full batch is accepted.
 
-```bash
-npm run experiment -- --family notice-card --vision --label radius-pass
+The default browser is installed Chrome. To use Playwright's pinned Chromium, install it explicitly with `npx playwright install chromium`, then set `NATIVE_UI_BROWSER_CHANNEL=chromium`. Firefox/WebKit and separate video/web environments use [validation profiles](docs/PROFILES.md). Results record browser version, operating system, scale, fonts, locale, color space and fixture inputs; matching one environment does not validate another.
+
+`npm run demo:references` explicitly regenerates browser-only seeds and archives previous revisions. It refuses to overwrite a native reference, even with `--force`. CI evaluates versioned references without regenerating them first.
+
+## Try the real native examples
+
+[The native examples](examples/native/README.md) contain a shared SwiftUI fixture, separate macOS/iOS targets, original native screenshots, captured accessibility observations and repeatable edit/save journeys. They include translucent material, text entry, a context menu and a details sheet. Capture evidence does not imply that every branch or the HTML recreation already passes.
+
+```sh
+npm run validate -- --config native-macos.config.json --strict
+npm run experiment -- --config native-macos.config.json --all --no-vision --label native-mac
+npm run validate -- --config native-ios.config.json --strict
+npm run experiment -- --config native-ios.config.json --all --no-vision --label native-ios
 ```
+
+To rebuild, explore and recapture the apps, follow [Native workflow](docs/NATIVE_WORKFLOW.md). The macOS adapter uses Accessibility and ScreenCaptureKit; iOS uses original device-resolution XCTest screenshots. The [computer-use operator](docs/NATIVE_COMPUTER_USE.md) connects a running agent's actual UI tools through an explicit request/response protocol. It does not pretend that a standalone Node process can access Codex's in-session tools.
 
 ## Bring your own app
 
-1. Fill in [CONTEXT.md](CONTEXT.md) with the app, platforms, native source locations, and fidelity requirements.
-2. Replace the demo states in [ui-research.config.json](ui-research.config.json).
-3. Put native reference PNGs in `references/` and record their exact state, theme, background, scale, and capture bounds.
-4. Point each state at a deterministic web URL and capture selector.
-5. Implement the same states in `web/`, your existing web app, Storybook, or another local target.
-6. Start with one atom across all relevant states. Only then expand the crop to its parent component and full window.
+```sh
+npm run init -- --directory /absolute/path/to/my-ui-project
+npm run doctor -- --config /absolute/path/to/my-ui-project/ui-research.config.json
+```
 
-Import a native capture without losing provenance:
+Start in discovery mode with an empty state inventory. Fill in `CONTEXT.md`, declare native source roots, inspect the actual app, and preserve source-only or inaccessible branches as unknowns. Add fixture controls in an app-owned test build where source is available. In binary-only mode, document the reachable scope and limits instead.
 
-```bash
+Record semantic interaction routes, reset a disposable fixture, and replay those routes independently. Import original captures with their complete version-2 sidecars:
+
+```sh
 npm run reference:import -- \
-  --state comment-card.hover.dark.wallpaper-a \
-  --image /absolute/path/to/native-crop.png \
-  --native-commit <sha> \
-  --fixture design-system-v3 \
-  --scale 2
+  --config /absolute/path/to/my-ui-project/ui-research.config.json \
+  --state component.rest.light.canvas-a \
+  --image /absolute/path/to/original-native.png \
+  --metadata /absolute/path/to/original-native.metadata.json \
+  --native-commit COMMIT_SHA
 ```
 
-Then run `npm run audit`. The generated `references/AUDIT.md` is the coding agent's capture backlog and prevents demo, context-only, or missing references from being treated as finished evidence.
+Use [the metadata template](templates/reference-metadata.template.json) as a field guide; its placeholder hashes are deliberately not valid evidence. Relative paths resolve from the configuration directory. Import checks image hashes, state/fixture/environment identity, capture geometry, source provenance and attachments, then preserves immutable revisions.
 
-A state should describe a real, reproducible native condition, for example:
+Declare coverage over meaningful states and boundary fixtures rather than an unlimited Cartesian product. Surfaces, components, elements, transitions, tokens, assets and environments have separate denominators. Missing, blocked, optional and explicitly excluded items remain visible. See [Coverage](docs/COVERAGE.md) and [Onboarding](docs/ONBOARDING.md).
 
-```text
-comment-card.hover.dark.blue-backdrop
-comment-writer.recording.light.desktop
-popover.empty.dark.wallpaper-a
+## Verify and improve
+
+The evaluator measures pixel/structural/edge/material differences, transparency and composites, element position, text/icon identity, assertions, localized regions, parent/full context and paired temporal frames. The aggregate score orders work; required dimensions, parent guards, regressions, coverage and vision have independent gates.
+
+```sh
+npm run experiment -- --state STATE_ID --vision --label specific-hypothesis
+npm run experiment -- --all --vision --label candidate
+npm run verify -- --batch BATCH_ID
+npm run coverage -- --batch BATCH_ID --strict
 ```
 
-Do not create a Cartesian product of every possible dimension. Record only combinations that exist and matter in the native app.
+Choose the reviewer model explicitly through `vision.model` or `VISION_MODEL`; no unrecorded account default is used. Providers are `codex-cli`, `openai`, and a structured local `command`. The OpenAI provider reads `OPENAI_API_KEY` from the environment. Prompts, image hashes, model identity, structured verdicts, usage where available, deadlines, bounded retries and cache identity are retained. `--no-vision` is useful for smoke tests, but cannot satisfy a policy requiring vision.
 
-## Native references
+For automatic implementation experiments:
 
-High-quality source material is a prerequisite, not cleanup work for later. Each reference should have:
-
-- A stable state ID.
-- The native build/commit and fixture used.
-- Light/dark appearance and accessibility settings.
-- Window scale, display scale, and crop bounds.
-- Interaction state: rest, hover, focused, pressed, editing, recording, processing, empty, error, and so on.
-- The backdrop behind translucent or blurred material.
-- A full-context screenshot plus atomic crops when possible.
-
-For glass, blur, vibrancy, or translucent surfaces, capture the same element over at least three materially different backdrops. A single screenshot cannot reveal a material model.
-
-See [docs/STATE_CAPTURE_PLAYBOOK.md](docs/STATE_CAPTURE_PLAYBOOK.md).
-
-## The experiment contract
-
-The harness refuses to treat a comparison as valid when the reference and HTML capture have different dimensions. It also stores the selected state definition in every run. This prevents a surprisingly common failure mode: comparing two different elements, crops, or states and then optimizing against a meaningless score.
-
-Each run contains:
-
-```text
-runs/<timestamp>-<state-id>/
-  native.png
-  html.png
-  diff.png
-  metrics.json
-  vision.json
-  run.json
-  review.md
-  source.json
+```sh
+npm run research -- --proposals /absolute/path/to/proposals.json
+npm run research -- --session SESSION_ID --resume --proposals /absolute/path/to/proposals.json
 ```
 
-The run is immutable. A new attempt creates a new folder, even when it is worse. Failed experiments are evidence about both the UI and the methodology.
+An external coding-agent provider is an explicit opt-in. It returns a structured patch limited to implementation roots; the controller preserves references, evaluator and fixtures, runs the declared regression batch and keeps checkpoints. `--promote` applies an accepted candidate to the original project. See [Research](docs/RESEARCH.md).
 
-## Scores
+## Use the components
 
-The aggregate score is useful for ordering work, but it is not the sole judge. The report keeps separate dimensions visible:
+```js
+import { mountSurface } from './runtime/surface.js';
 
-- Dimensions: exact capture geometry.
-- Pixel similarity: perceptual pixel mismatch with anti-alias handling.
-- SSIM: structural similarity.
-- Edge similarity: alignment, borders, glyph shape, and icon geometry.
-- Material field: low-frequency color and brightness behavior.
-- Vision: concrete visible differences and state-to-state consistency.
-
-Do not declare success because one average exceeds a threshold. A component is ready when every required state passes its minimum, the vision reviewer finds no material issue, and broader composition states have not regressed.
-
-## Vision providers
-
-Vision is enabled by default in the sample config because deterministic metrics routinely miss typography weight, incorrect glyph identity, subtle glass tint, edge refraction, and implausible hover behavior.
-
-### Codex CLI
-
-If the user is already logged into Codex, the harness can call `codex exec` with the three images and a strict JSON schema. It does not read or copy OAuth credentials.
-
-```json
-{
-  "vision": {
-    "enabled": true,
-    "provider": "codex-cli",
-    "command": "codex",
-    "model": null
-  }
-}
+const surface = await mountSurface(container, {
+  surface: 'notice-card', state: 'editing', fixture: 'launch-demo', theme: 'light'
+});
+await surface.ready();
+surface.setState('saved');
+surface.seek(0.35);
+const saveButton = surface.element('save-button');
 ```
 
-### OpenAI API
+The runtime offers explicit props, states, semantic element handles, readiness, reset, snapshots and history-independent seeking. Native UI layout lives in the shared component. Website interactions and video choreography consume that same implementation.
 
-Set `OPENAI_API_KEY` and explicitly choose a vision-capable model through `VISION_MODEL` or the config. The template intentionally does not hardcode a supposedly current model.
-
-```json
-{
-  "vision": {
-    "enabled": true,
-    "provider": "openai",
-    "apiKeyEnv": "OPENAI_API_KEY",
-    "modelEnv": "VISION_MODEL"
-  }
-}
+```sh
+npm run export -- --run RUN_ID_1,RUN_ID_2 --output exports/accepted-v1
+npm run export -- --draft --output exports/draft-v1
 ```
 
-Use `--no-vision` only for pipeline smoke tests or while references are incomplete. It should not be used for a fidelity claim.
+A verified export checks the full historical batch and its immutable source/evaluation bundles. It includes editable code, a manifest, fixture/state presets, asset/font provenance, bounds/padding, validated environments and known limitations. The website embed and deterministic video/frame renderer are packaged together. See [Assets](docs/ASSETS.md), [Export](docs/EXPORT.md) and [Video](docs/VIDEO.md).
 
-## Suggested working rhythm
+## Evidence and limits
 
-```text
-tokens and glyphs
-  -> atomic element across states
-  -> component across states
-  -> local stack / parent layout
-  -> full window
-  -> cross-theme and cross-backdrop regression
-```
+“Accepted” means the declared native state set passes the configured gates on one candidate. It does not prove every theoretically possible state, distribution of proprietary fonts/assets, arbitrary Apple material behavior, or fidelity across untested operating systems and browsers. The sample manifest records material and motion approximations explicitly. Unknowns and rejected samples are useful outputs of the toolkit.
 
-After each run, review two things independently:
+Historical runs preserve exact dirty source, input hashes, reference revisions, full context, native traces, metrics, reviewer results and separate human decisions. The gallery offers overlays, blink/wipe comparison, full-size inspection and missing-state visibility. Human approval records a review decision; it does not execute a patch, publish an export or release an app.
 
-1. What should change in the web recreation?
-2. What did this run reveal about the quality of the reference, crop, metric, prompt, or state map?
+## Documentation
 
-That second question is what turns the loop into autoresearch rather than repeated screenshot tweaking.
-
-## Repository map
-
-```text
-AGENTS.md                       instructions for a coding agent
-CONTEXT.md                      project-specific source-of-truth template
-ui-research.config.json         executable state map and evaluator config
-state-map.schema.json           editor/validation schema
-web/                            replaceable demo web target
-references/                     native reference PNGs and capture notes
-native-source/                  source-code anchors or exported tokens/assets
-scripts/                        capture, compare, vision, report, validation
-docs/                           methodology and capture playbook
-runs/                           generated experiment history and monitor
-```
-
-## Further reading
-
+- [Implementation and validation record](docs/IMPLEMENTATION.md)
 - [Methodology](docs/METHODOLOGY.md)
 - [State capture playbook](docs/STATE_CAPTURE_PLAYBOOK.md)
-- [Run and audit format](docs/RUN_ARTIFACTS.md)
+- [Run artifacts and acceptance](docs/RUN_ARTIFACTS.md)
+- [Native workflow](docs/NATIVE_WORKFLOW.md) and [computer use](docs/NATIVE_COMPUTER_USE.md)
+- [Coverage](docs/COVERAGE.md), [Research](docs/RESEARCH.md), [Validation profiles](docs/PROFILES.md)
 - [Project context template](CONTEXT.md)
+
+Run `npm test` for contract, mutation, controller, native-protocol and actual browser-consumer tests. CI also compiles the native macOS helper/app; the manually dispatched native capture lane records a real iOS journey without rewriting tracked references.

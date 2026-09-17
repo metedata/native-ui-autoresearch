@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "stateId": "notice-card.saved.light.canvas-a",
+  "kind": "native",
+  "revision": "ios-saved-1789652990074",
+  "capturedAt": "2026-09-17T13:42:14.308Z",
+  "imageSha256": "c9bc80e3ecacd332e45546fc8dfb5150b3138e24354d338467365a787f19f41f",
+  "nativeBuild": "notice-fixture-v1-binary-df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+  "nativeCommit": null,
+  "fixture": "launch-demo",
+  "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+  "environment": {
+    "platform": "ios",
+    "os": "iOS 26.5 simulator (Xcode 27.0)",
+    "theme": "light",
+    "interaction": "saved",
+    "backdrop": "canvas-a",
+    "displayScale": 3,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "observation": "not captured by initial XCTest runner"
+    },
+    "focus": "active app",
+    "device": "iPhone 17 Pro Simulator"
+  },
+  "capture": {
+    "logicalBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "cropBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "pixelWidth": 1206,
+    "pixelHeight": 2622,
+    "cursor": "hidden",
+    "padding": 0,
+    "phase": 0,
+    "contextImage": "contextImage.png",
+    "contextSha256": "2a48736be95e1554fe79fac673c002dc478c1ee1410111585b6d65fd055f35df",
+    "parentBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "stabilization": {
+      "frames": 3,
+      "interval": 150,
+      "method": "original screenshot byte hashes",
+      "samples": [
+        {
+          "elapsedMs": 119.45688724517822,
+          "sha256": "2a48736be95e1554fe79fac673c002dc478c1ee1410111585b6d65fd055f35df"
+        },
+        {
+          "elapsedMs": 408.44500064849854,
+          "sha256": "2a48736be95e1554fe79fac673c002dc478c1ee1410111585b6d65fd055f35df"
+        },
+        {
+          "elapsedMs": 691.7339563369751,
+          "sha256": "2a48736be95e1554fe79fac673c002dc478c1ee1410111585b6d65fd055f35df"
+        }
+      ],
+      "stable": true
+    },
+    "elements": {
+      "status-dot": {
+        "height": 11,
+        "width": 11,
+        "x": 48.5,
+        "y": 402.1666666666667,
+        "source": "native-accessibility"
+      },
+      "notice-label": {
+        "height": 14.333333333333314,
+        "width": 82.66666666666666,
+        "x": 76,
+        "y": 395.6666666666667,
+        "source": "native-accessibility"
+      },
+      "edit-notice": {
+        "height": 24,
+        "width": 146,
+        "x": 76,
+        "y": 417,
+        "source": "native-accessibility"
+      },
+      "notice-message": {
+        "height": 56.333333333333314,
+        "width": 226.33333333333331,
+        "x": 76,
+        "y": 450,
+        "source": "native-accessibility"
+      },
+      "dismiss-notice": {
+        "height": 28.666666666666742,
+        "width": 15,
+        "x": 329.5,
+        "y": 398.3333333333333,
+        "source": "native-accessibility"
+      }
+    },
+    "geometryProvenance": "Full device frame; native status bar and safe areas included."
+  },
+  "provenance": {
+    "origin": "native",
+    "adapter": "XCTest",
+    "version": "1.0.0",
+    "journeyId": "ios-edit-save",
+    "trace": "examples/native/evidence/ios/ios-stable-run/journey.json",
+    "sourceImage": "Original device/window image preserved as contextImage in this immutable revision",
+    "attestedBy": "native fixture replay with semantic assertions",
+    "binarySha256": "df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+    "sdk": "Xcode 27.0"
+  },
+  "sourceHashes": {
+    "examples/native/Shared/NoticeFixtureApp.swift": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a"
+  },
+  "notes": "Real native evidence. HTML fidelity is unevaluated until the comparison and review gates pass. No native capture is generated from browser output."
+}

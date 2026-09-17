@@ -2,6 +2,14 @@ node_modules/
 .DS_Store
 playwright-report/
 test-results/
-runs/*/
-runs/index.html
+.worktrees/
+**/.build/
+**/DerivedData/
+**/xcuserdata/
+*.xcresult/
+examples/native/captures/
+runs/**
 !runs/.gitkeep
+exports/
+artifacts/
+computer-use-session/

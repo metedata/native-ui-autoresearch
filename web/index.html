@@ -1,26 +1,10 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Native UI Autoresearch Demo</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="stage">
-      <article class="notice-card" data-capture-id="notice-card">
-        <div class="status-dot" aria-hidden="true"></div>
-        <div class="notice-copy">
-          <div class="notice-label">Design review</div>
-          <h1>Native UI, measured carefully.</h1>
-          <p>Compare the same component across real states before changing shared tokens.</p>
-        </div>
-        <button class="dismiss" type="button" aria-label="Dismiss">
-          <span aria-hidden="true">×</span>
-        </button>
-      </article>
-    </main>
-    <script src="app.js"></script>
-  </body>
-</html>
-
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Native UI — state gallery</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../runtime/surface.css"></head>
+<body><header class="gallery-header"><div><strong>Native UI Autoresearch</strong><span class="evidence">Browser demo · native fidelity unverified</span></div><a href="../runs/index.html">Evidence &amp; comparisons →</a></header>
+<aside class="controls" aria-label="State controls">
+<label>State <select id="state"><option>rest</option><option>hover</option><option>editing</option><option>error</option><option>saved</option></select></label>
+<label>Appearance <select id="theme"><option>light</option><option>dark</option></select></label>
+<label>Backdrop <select id="backdrop"><option>canvas-a</option><option>canvas-b</option><option>canvas-c</option><option>transparent</option></select></label>
+<button id="reset" type="button">Reset fixture</button></aside>
+<main class="stage" id="stage" aria-label="Notice card surface"></main>
+<footer class="gallery-footer">Editable HTML · shared website/video runtime · <a href="../examples/website/index.html">Website consumer</a> · <a href="../examples/video/index.html">Video consumer</a></footer><script type="module" src="app.js"></script></body></html>

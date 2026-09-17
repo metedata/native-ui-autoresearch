@@ -22,7 +22,7 @@ The most damaging evaluation error is comparing different things. Before scoring
 - Same capture bounds and scale
 - Same dynamic asset and rendering policy
 
-The harness rejects dimension mismatches. Agents should also reject semantic mismatches even when dimensions happen to match.
+The harness rejects dimension, fixture, environment, phase and semantic mismatches before accepting a score. Parent-relative bounds and padded context preserve placement and painted edges.
 
 ## Atomic to composite
 
@@ -61,7 +61,7 @@ Deterministic metrics are repeatable but incomplete. Vision review is perceptive
 
 ### Vision
 
-The vision reviewer receives native, HTML, and diff images plus state metadata, native source anchors, metric diagnostics, and a strict schema. It should identify visible deltas in geometry, typography, color, iconography, material, and state behavior.
+The vision reviewer receives native, HTML, and diff images plus state metadata, native source anchors, a strict schema, and optional metric diagnostics (the default first pass is blind to the aggregate score). It should identify visible deltas in geometry, typography, color, iconography, material, and visible state differences. Behavior and motion require separate replay/sequence evidence.
 
 Vision must also review the experiment itself. A suspicious crop, stale reference, wrong backdrop, or uncontrolled content fixture belongs in `methodologyNotes`, not in a CSS patch.
 
@@ -113,3 +113,7 @@ After every experiment, ask:
 
 Improving the evaluator and source material is part of the work, not an interruption to it.
 
+
+## Executable contracts
+
+The principles above are enforced by schema/reference validation, `verify --batch`, coverage graphs, immutable source/evaluation bundles, the bounded research controller and accepted export. Read [Run artifacts](RUN_ARTIFACTS.md), [Coverage](COVERAGE.md) and [Research](RESEARCH.md). Approved masks retain original images and declare excluded area; they require an explicit acceptance policy and never expand a claim. `calibrate` compares repeated independent native captures and records noise without lowering thresholds automatically.

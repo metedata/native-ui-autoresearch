@@ -1,6 +1,6 @@
 {
   "name": "My Native UI Project",
-  "goal": 0.9,
+  "goal": 0.97,
   "outputDir": "runs",
   "target": {
     "baseUrl": "http://127.0.0.1:3000",
@@ -20,12 +20,36 @@
     "maxFindings": 8
   },
   "dimensions": [
-    { "id": "geometry", "label": "Geometry", "question": "Do size, spacing, position, and alignment match?" },
-    { "id": "typography", "label": "Typography", "question": "Do font, weight, line height, wrapping, and baseline match?" },
-    { "id": "color", "label": "Color", "question": "Do semantic colors and state tints match?" },
-    { "id": "iconography", "label": "Iconography", "question": "Do glyph identity, size, weight, and tint match?" },
-    { "id": "material", "label": "Material", "question": "Do blur, backdrop influence, wash, border, shadow, and refraction match?" },
-    { "id": "state", "label": "State", "question": "Does the interaction state exist and behave consistently with native?" }
+    {
+      "id": "geometry",
+      "label": "Geometry",
+      "question": "Do size, spacing, position, and alignment match?"
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "question": "Do font, weight, line height, wrapping, and baseline match?"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "question": "Do semantic colors and state tints match?"
+    },
+    {
+      "id": "iconography",
+      "label": "Iconography",
+      "question": "Do glyph identity, size, weight, and tint match?"
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "question": "Do blur, backdrop influence, wash, border, shadow, and refraction match?"
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "question": "Does the interaction state exist and behave consistently with native?"
+    }
   ],
   "states": [
     {
@@ -48,7 +72,25 @@
           "symbol": "ComponentView",
           "decides": "state semantics, icon identity, tokens, and layout constants"
         }
-      ]
+      ],
+      "fixture": "fixture-v1",
+      "capture": {
+        "padding": 20,
+        "fullContext": true
+      }
     }
-  ]
+  ],
+  "schemaVersion": 2,
+  "mode": "research",
+  "sourceRoots": [
+    "web"
+  ],
+  "acceptance": {
+    "requireVision": true,
+    "requireCoverage": true,
+    "thresholds": {
+      "score": 0.97,
+      "alpha": 0.999
+    }
+  }
 }

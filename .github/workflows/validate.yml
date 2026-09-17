@@ -1,12 +1,15 @@
-name: Validate template
+name: Validate native UI toolkit
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  validate:
+  browser-and-contracts:
     runs-on: ubuntu-latest
+    env:
+      NATIVE_UI_BROWSER_CHANNEL: chromium
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,5 +17,46 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run validate
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run validate -- --strict
+      - run: npm run validate -- --config native-macos.config.json --strict
+      - run: npm run validate -- --config native-ios.config.json --strict
+      - run: npm run experiment -- --all --no-vision --label ci-browser-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: runs/
+          retention-days: 14
 
+  native-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/native.mjs build-helper
+      - run: xcodebuild build -project examples/native/NativeFixtures.xcodeproj -scheme NativeFixtureMac -configuration Debug -derivedDataPath "$RUNNER_TEMP/native-ui-build" CODE_SIGNING_ALLOWED=NO
+
+  native-capture:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/ci-native.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-ios-captures
+          path: examples/native/captures/ci-ios/
+          retention-days: 14

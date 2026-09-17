@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "references": [
+    {
+      "stateId": "notice-card.rest.light.canvas-a",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-21-649Z-5cf1ab09"
+    },
+    {
+      "stateId": "notice-card.hover.light.canvas-a",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-22-122Z-260c9904"
+    },
+    {
+      "stateId": "notice-card.editing.light.canvas-a",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-22-648Z-ae39b0df"
+    },
+    {
+      "stateId": "notice-card.saved.light.canvas-a",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-23-121Z-bab5c15f"
+    },
+    {
+      "stateId": "notice-card.error.light.canvas-a",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-23-605Z-56f56d2c"
+    },
+    {
+      "stateId": "notice-card.rest.dark.canvas-b",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-24-045Z-7281e4a2"
+    },
+    {
+      "stateId": "notice-card.rest.light.canvas-b",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-24-489Z-66bd2142"
+    },
+    {
+      "stateId": "notice-card.rest.light.canvas-c",
+      "kind": "demo-seed",
+      "status": "non-authoritative",
+      "reasons": [],
+      "revision": "2026-09-17T13-54-25-066Z-b340fbee"
+    }
+  ],
+  "coverage": {
+    "schemaVersion": 1,
+    "mode": "source-assisted",
+    "batchId": "2026-09-17T14-01-24-294Z-099cca6c",
+    "candidateFingerprint": "a83cc94bf8c7e16e0a832c7cef8628eef2284b16a29c167b4fb85b843e386571",
+    "nodes": [
+      {
+        "id": "notice-card.rest.light.canvas-a",
+        "type": "state",
+        "stateId": "notice-card.rest.light.canvas-a",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.rest.light.canvas-a.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-001-notice-card.rest.light.canvas-a",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.hover.light.canvas-a",
+        "type": "state",
+        "stateId": "notice-card.hover.light.canvas-a",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.hover.light.canvas-a.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-002-notice-card.hover.light.canvas-a",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.editing.light.canvas-a",
+        "type": "state",
+        "stateId": "notice-card.editing.light.canvas-a",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.editing.light.canvas-a.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-003-notice-card.editing.light.canvas-a",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.saved.light.canvas-a",
+        "type": "state",
+        "stateId": "notice-card.saved.light.canvas-a",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.saved.light.canvas-a.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-004-notice-card.saved.light.canvas-a",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.error.light.canvas-a",
+        "type": "state",
+        "stateId": "notice-card.error.light.canvas-a",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.error.light.canvas-a.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-005-notice-card.error.light.canvas-a",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.rest.dark.canvas-b",
+        "type": "state",
+        "stateId": "notice-card.rest.dark.canvas-b",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.rest.dark.canvas-b.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-006-notice-card.rest.dark.canvas-b",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.rest.light.canvas-b",
+        "type": "state",
+        "stateId": "notice-card.rest.light.canvas-b",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.rest.light.canvas-b.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-007-notice-card.rest.light.canvas-b",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 1
+      },
+      {
+        "id": "notice-card.rest.light.canvas-c",
+        "type": "state",
+        "stateId": "notice-card.rest.light.canvas-c",
+        "family": "notice-card",
+        "required": true,
+        "status": "reconstructed",
+        "fixtureId": "launch-demo",
+        "reference": {
+          "image": "references/notice-card.rest.light.canvas-c.png",
+          "kind": "demo-seed",
+          "notes": "Generated from the demo only to verify the pipeline. Replace with a native capture."
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T14-01-24-294Z-099cca6c-008-notice-card.rest.light.canvas-c",
+        "acceptanceStatus": "unverified",
+        "executionStatus": "complete",
+        "score": 0.9999363853649481
+      }
+    ],
+    "edges": [],
+    "unknowns": [],
+    "resolvedUnknowns": [],
+    "dimensions": {
+      "surface": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "component": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "element": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "state": {
+        "total": 8,
+        "required": 8,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 8,
+        "ratio": 0
+      },
+      "transition": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "context": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "token": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "asset": {
+        "total": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      }
+    },
+    "errors": [],
+    "policy": {},
+    "scopeFingerprint": "78245d4fb0bbc939daf375db4b81b11c661006e185b68acbdc5f74329e275176",
+    "acceptance": {
+      "accepted": false,
+      "status": "unverified",
+      "reasons": [
+        "8 required coverage item(s) lack verification."
+      ],
+      "unresolved": [
+        {
+          "id": "notice-card.rest.light.canvas-a",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.hover.light.canvas-a",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.editing.light.canvas-a",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.saved.light.canvas-a",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.error.light.canvas-a",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.rest.dark.canvas-b",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.rest.light.canvas-b",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        },
+        {
+          "id": "notice-card.rest.light.canvas-c",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        }
+      ],
+      "unknownCount": 0
+    }
+  },
+  "ready": 0,
+  "eligible": false
+}

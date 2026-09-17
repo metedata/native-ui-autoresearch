@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "stateId": "notice-card.editing.light.canvas-a",
+  "kind": "native",
+  "revision": "ios-editing-1789653360295",
+  "capturedAt": "2026-09-17T13:55:01.531Z",
+  "imageSha256": "1666c127f8d01729baa1103aacf9070bbc0609cefb92b0f19db2da8940cf6d08",
+  "nativeBuild": "notice-fixture-v1-binary-df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+  "nativeCommit": null,
+  "fixture": "launch-demo",
+  "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+  "environment": {
+    "platform": "ios",
+    "os": "iOS 26.5 (23F77) Simulator",
+    "theme": "light",
+    "interaction": "editing",
+    "backdrop": "canvas-a",
+    "displayScale": 3,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "observation": "not captured by XCTest runner"
+    },
+    "focus": "active app",
+    "device": "Native UI Autoresearch Fixture"
+  },
+  "capture": {
+    "logicalBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "cropBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "pixelWidth": 1206,
+    "pixelHeight": 2622,
+    "cursor": "hidden",
+    "padding": 0,
+    "phase": 0,
+    "contextImage": ".revisions/notice-card.editing.light.canvas-a/ios-editing-1789653360295/contextImage.png",
+    "contextSha256": "fe8f81e407ac41935b99796f0b2359f16e838efc9ed34384b7e992e51335c482",
+    "parentImage": ".revisions/notice-card.editing.light.canvas-a/ios-editing-1789653360295/parentImage.png",
+    "parentSha256": "fe8f81e407ac41935b99796f0b2359f16e838efc9ed34384b7e992e51335c482",
+    "parentBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "stabilization": {
+      "frames": 3,
+      "interval": 150,
+      "method": "original screenshot byte hashes",
+      "samples": [
+        {
+          "elapsedMs": 122.69997596740723,
+          "sha256": "fe8f81e407ac41935b99796f0b2359f16e838efc9ed34384b7e992e51335c482"
+        },
+        {
+          "elapsedMs": 399.135947227478,
+          "sha256": "fe8f81e407ac41935b99796f0b2359f16e838efc9ed34384b7e992e51335c482"
+        },
+        {
+          "elapsedMs": 681.2989711761475,
+          "sha256": "fe8f81e407ac41935b99796f0b2359f16e838efc9ed34384b7e992e51335c482"
+        }
+      ],
+      "stable": true
+    },
+    "elements": {
+      "status-dot": {
+        "height": 11,
+        "width": 11,
+        "x": 48.5,
+        "y": 365.5,
+        "source": "native-accessibility"
+      },
+      "notice-label": {
+        "height": 14.333333333333314,
+        "width": 82.66666666666666,
+        "x": 76,
+        "y": 359,
+        "source": "native-accessibility"
+      },
+      "edit-notice": {
+        "height": 48,
+        "width": 189,
+        "x": 76,
+        "y": 380.3333333333333,
+        "source": "native-accessibility"
+      },
+      "notice-input": {
+        "height": 50.33333333333337,
+        "width": 216,
+        "x": 82,
+        "y": 443.3333333333333,
+        "source": "native-accessibility"
+      },
+      "save-notice": {
+        "height": 34.333333333333314,
+        "width": 61,
+        "x": 76,
+        "y": 508.6666666666667,
+        "source": "native-accessibility"
+      },
+      "dismiss-notice": {
+        "height": 28.66666666666663,
+        "width": 15,
+        "x": 329.5,
+        "y": 361.6666666666667,
+        "source": "native-accessibility"
+      }
+    },
+    "geometryProvenance": "Full device frame; native status bar and safe areas included."
+  },
+  "provenance": {
+    "origin": "native",
+    "adapter": "XCTest",
+    "version": "1.0.0",
+    "journeyId": "ios-edit-save",
+    "trace": "examples/native/evidence/ios/ios-portable-environment/journey.json",
+    "sourceImage": "Original device/window image preserved as contextImage in this immutable revision",
+    "attestedBy": "native fixture replay with semantic assertions",
+    "binarySha256": "df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+    "sdk": "Xcode 27.0\nBuild version 27A266a",
+    "nativeEnvironment": "examples/native/evidence/ios/ios-portable-environment/native-environment.json"
+  },
+  "sourceHashes": {
+    "examples/native/Shared/NoticeFixtureApp.swift": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a"
+  },
+  "notes": "Real native evidence. HTML fidelity is unevaluated until the comparison and review gates pass. No native capture is generated from browser output."
+}

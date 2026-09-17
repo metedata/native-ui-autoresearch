@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "os": "iOS 26.5 (23F77) Simulator",
+  "device": {
+    "id": "BD19738E-C8B6-4F19-B8AE-12DC7CEDDC2E",
+    "name": "Native UI Autoresearch Fixture",
+    "type": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro"
+  },
+  "runtime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+    "version": "26.5",
+    "build": "23F77"
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "locale": "en-US",
+  "recordedAt": "2026-09-17T13:54:52.622Z",
+  "source": "xcrun simctl list devices/runtimes, simulator AppleLocale and xcodebuild -version",
+  "binarySha256": "df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+  "nativeBuild": "org.nativeuiautoresearch.fixture.ios-df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d"
+}

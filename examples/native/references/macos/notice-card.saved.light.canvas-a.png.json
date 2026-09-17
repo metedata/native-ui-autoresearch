@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "stateId": "notice-card.saved.light.canvas-a",
+  "kind": "native",
+  "revision": "macos-saved-1789653294237",
+  "capturedAt": "2026-09-17T13:35:17.683Z",
+  "imageSha256": "0dc4fac46029202783ace47a621e1c67dadbc6e824f63b7d92fde48acebf1fdb",
+  "nativeBuild": "notice-fixture-v1-binary-c5fc2895cf3f40940708e28f5fde38025c2db8e0cbe8ea21f3f463accce05a97",
+  "nativeCommit": null,
+  "fixture": "launch-demo",
+  "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+  "environment": {
+    "platform": "macos",
+    "os": "Version 27.0 (Build 26A428)",
+    "theme": "light",
+    "interaction": "saved",
+    "backdrop": "canvas-a",
+    "displayScale": 2,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false
+    },
+    "focus": "active",
+    "device": "Mac native window"
+  },
+  "capture": {
+    "logicalBounds": {
+      "x": 240,
+      "y": 289,
+      "width": 420,
+      "height": 154
+    },
+    "cropBounds": {
+      "x": 160,
+      "y": 257,
+      "width": 580,
+      "height": 274
+    },
+    "pixelWidth": 1160,
+    "pixelHeight": 548,
+    "cursor": "hidden",
+    "padding": {
+      "top": 32,
+      "right": 80,
+      "bottom": 88,
+      "left": 80
+    },
+    "phase": 0,
+    "contextImage": ".revisions/notice-card.saved.light.canvas-a/macos-saved-1789653294237/contextImage.png",
+    "contextSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+    "parentImage": ".revisions/notice-card.saved.light.canvas-a/macos-saved-1789653294237/parentImage.png",
+    "parentSha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+    "parentBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 900,
+      "height": 700
+    },
+    "stabilization": {
+      "stable": true,
+      "frames": 3,
+      "interval": 150,
+      "elapsedMs": 1047,
+      "animationTime": null,
+      "observations": [
+        {
+          "sha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "pixelHash": null,
+          "capturedAt": "2026-09-17T13:35:16.880Z",
+          "path": "/Users/mete/Developer/native-ui-autoresearch/.worktrees/full-pipeline/examples/native/captures/macos-replay-001/saved/frame-0.png"
+        },
+        {
+          "sha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "pixelHash": null,
+          "capturedAt": "2026-09-17T13:35:17.283Z",
+          "path": "/Users/mete/Developer/native-ui-autoresearch/.worktrees/full-pipeline/examples/native/captures/macos-replay-001/saved/frame-1.png"
+        },
+        {
+          "sha256": "4d816c717984f9bf64f3b0503c7e95c0267529015ef6dacc176c2f48aa9b07e6",
+          "pixelHash": null,
+          "capturedAt": "2026-09-17T13:35:17.683Z",
+          "path": "/Users/mete/Developer/native-ui-autoresearch/.worktrees/full-pipeline/examples/native/captures/macos-replay-001/saved/frame-2.png"
+        }
+      ]
+    },
+    "elements": {
+      "status-dot": {
+        "height": 11,
+        "width": 11,
+        "x": 264.5,
+        "y": 319.5,
+        "source": "native-accessibility"
+      },
+      "notice-label": {
+        "height": 15,
+        "width": 83,
+        "x": 292,
+        "y": 313,
+        "source": "native-accessibility"
+      },
+      "edit-notice": {
+        "height": 24,
+        "width": 146,
+        "x": 292,
+        "y": 335,
+        "source": "native-accessibility"
+      },
+      "notice-message": {
+        "height": 37,
+        "width": 277,
+        "x": 292,
+        "y": 368,
+        "source": "native-accessibility"
+      },
+      "dismiss-notice": {
+        "height": 28,
+        "width": 15,
+        "x": 611.5,
+        "y": 316,
+        "source": "native-accessibility"
+      }
+    },
+    "geometryProvenance": "Source width/padding/minimumHeight combined with actual AX label/content bounds; full native context retained."
+  },
+  "provenance": {
+    "origin": "native",
+    "adapter": "ScreenCaptureKit",
+    "version": "1.0.0",
+    "journeyId": "macos-edit-save",
+    "trace": "examples/native/evidence/macos/macos-replay-001/trace.jsonl",
+    "sourceImage": "Original device/window image preserved as contextImage in this immutable revision",
+    "attestedBy": "native fixture replay with semantic assertions",
+    "binarySha256": "c5fc2895cf3f40940708e28f5fde38025c2db8e0cbe8ea21f3f463accce05a97"
+  },
+  "sourceHashes": {
+    "examples/native/Shared/NoticeFixtureApp.swift": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a"
+  },
+  "notes": "Real native evidence. HTML fidelity is unevaluated until the comparison and review gates pass. No native capture is generated from browser output."
+}

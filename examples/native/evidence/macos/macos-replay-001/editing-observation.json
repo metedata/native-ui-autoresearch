@@ -1,0 +1,213 @@
+{
+  "active": true,
+  "bundleId": "org.nativeuiautoresearch.fixture.macos",
+  "coordinateSpace": "macos-global-screen-points-top-left",
+  "elements": [
+    {
+      "bounds": {
+        "height": 700,
+        "width": 900,
+        "x": 450,
+        "y": 254
+      },
+      "children": [
+        {
+          "bounds": {
+            "height": 700,
+            "width": 900,
+            "x": 450,
+            "y": 254
+          },
+          "children": [
+            {
+              "bounds": {
+                "height": 700,
+                "width": 900,
+                "x": 450,
+                "y": 254
+              },
+              "children": [
+                {
+                  "bounds": {
+                    "height": 11,
+                    "width": 11,
+                    "x": 714.5,
+                    "y": 559.5
+                  },
+                  "children": [],
+                  "enabled": true,
+                  "identifier": "status-dot",
+                  "label": "Ready",
+                  "role": "AXUnknown",
+                  "value": ""
+                },
+                {
+                  "bounds": {
+                    "height": 15,
+                    "width": 83,
+                    "x": 742,
+                    "y": 553
+                  },
+                  "children": [],
+                  "enabled": true,
+                  "identifier": "notice-label",
+                  "label": "",
+                  "role": "AXStaticText",
+                  "value": "Design review"
+                },
+                {
+                  "bounds": {
+                    "height": 24,
+                    "width": 273,
+                    "x": 742,
+                    "y": 575
+                  },
+                  "children": [],
+                  "enabled": true,
+                  "identifier": "edit-notice",
+                  "label": "Edit notice",
+                  "role": "AXButton",
+                  "value": ""
+                },
+                {
+                  "bounds": {
+                    "height": 46,
+                    "width": 294,
+                    "x": 742,
+                    "y": 608
+                  },
+                  "children": [],
+                  "enabled": true,
+                  "identifier": "notice-input",
+                  "label": "",
+                  "role": "AXTextField",
+                  "value": "Compare the same component across real states before changing shared tokens."
+                },
+                {
+                  "bounds": {
+                    "height": 24,
+                    "width": 53.5,
+                    "x": 742,
+                    "y": 663
+                  },
+                  "children": [],
+                  "enabled": true,
+                  "identifier": "save-notice",
+                  "label": "Save",
+                  "role": "AXButton",
+                  "value": ""
+                },
+                {
+                  "bounds": {
+                    "height": 28,
+                    "width": 15,
+                    "x": 1061.5,
+                    "y": 556
+                  },
+                  "children": [],
+                  "enabled": true,
+                  "identifier": "dismiss-notice",
+                  "label": "Dismiss",
+                  "role": "AXButton",
+                  "value": ""
+                }
+              ],
+              "enabled": true,
+              "identifier": "fixture-surface",
+              "label": "",
+              "role": "AXGroup",
+              "value": ""
+            }
+          ],
+          "enabled": false,
+          "identifier": "",
+          "label": "",
+          "role": "AXGroup",
+          "value": ""
+        },
+        {
+          "bounds": {
+            "height": 16,
+            "width": 16,
+            "x": 458,
+            "y": 262
+          },
+          "children": [],
+          "enabled": true,
+          "identifier": "",
+          "label": "",
+          "role": "AXButton",
+          "value": ""
+        },
+        {
+          "bounds": {
+            "height": 16,
+            "width": 16,
+            "x": 504,
+            "y": 262
+          },
+          "children": [
+            {
+              "bounds": {
+                "height": 14,
+                "width": 14,
+                "x": 505,
+                "y": 263
+              },
+              "children": [
+                {
+                  "bounds": {
+                    "height": 14,
+                    "width": 14,
+                    "x": 505,
+                    "y": 263
+                  },
+                  "children": [],
+                  "enabled": false,
+                  "identifier": "",
+                  "label": "",
+                  "role": "AXGroup",
+                  "value": ""
+                }
+              ],
+              "enabled": false,
+              "identifier": "",
+              "label": "",
+              "role": "AXGroup",
+              "value": ""
+            }
+          ],
+          "enabled": true,
+          "identifier": "",
+          "label": "",
+          "role": "AXButton",
+          "value": ""
+        },
+        {
+          "bounds": {
+            "height": 16,
+            "width": 16,
+            "x": 481,
+            "y": 262
+          },
+          "children": [],
+          "enabled": true,
+          "identifier": "",
+          "label": "",
+          "role": "AXButton",
+          "value": ""
+        }
+      ],
+      "enabled": false,
+      "identifier": "SwiftUI.WindowGroup<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<NativeFixtureMac.FixtureSurface, SwiftUI._PreferenceWritingModifier<SwiftUI.PreferredColorSchemeKey>>, SwiftUI._FlexFrameLayout>>-1-AppWindow-1",
+      "label": "Native UI Fixture",
+      "role": "AXWindow",
+      "value": ""
+    }
+  ],
+  "id": "C22E7CBA-CD55-4674-9018-7A755BD37B22",
+  "scope": "target windows; opt-in app menus; Apple menu excluded",
+  "sensor": "accessibility",
+  "timestamp": "2026-09-17T13:35:15Z",
+  "truncated": false
+}

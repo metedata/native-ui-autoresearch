@@ -1,60 +1,12 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { loadConfig, parseArgs, repoRoot } from "./lib.mjs";
-
-const args = parseArgs();
-const { config } = loadConfig(args.config || "ui-research.config.json");
-const outputPath = resolve(repoRoot, args.output || "references/AUDIT.md");
-const rows = [];
-const counts = {};
-
-for (const state of config.states) {
-  const referencePath = resolve(repoRoot, state.reference.image);
-  const referenceExists = existsSync(referencePath);
-  const metadataExists = existsSync(`${referencePath}.json`);
-  const anchorsReady = (state.nativeSource || []).every((anchor) => existsSync(resolve(repoRoot, anchor.file)));
-  let status = "ready";
-  if (!referenceExists) status = "missing reference";
-  else if (!metadataExists) status = "missing metadata";
-  else if (state.reference.kind === "context-only") status = "context only";
-  else if (state.reference.kind === "demo-seed") status = "demo seed";
-  else if (!anchorsReady) status = "missing source anchor";
-  counts[status] = (counts[status] || 0) + 1;
-  rows.push({ state, status });
+import { resolve } from 'node:path';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { loadConfig,parseArgs,isMain,writeJson } from './core.mjs';
+import { inspectReference } from './evidence.mjs';
+import { buildCoverage,loadRunRecords } from './coverage.mjs';
+export function auditProject({config,projectRoot}){
+ const references=config.states.map(state=>{const evidence=inspectReference({config,state,projectRoot});return {stateId:state.id,kind:evidence.kind,status:!evidence.valid?'invalid':evidence.eligible?'ready':'non-authoritative',reasons:evidence.reasons,revision:evidence.metadata?.revision};});
+ return {schemaVersion:2,references,coverage:buildCoverage({config,projectRoot,runs:loadRunRecords(resolve(projectRoot,config.outputDir))}),ready:references.filter(r=>r.status==='ready').length,eligible:references.length>0&&references.every(r=>r.status==='ready')};
 }
-
-const lines = [
-  "# Native Reference Audit",
-  "",
-  `Generated: ${new Date().toISOString()}`,
-  "",
-  "This report is the capture backlog. Only `ready` states are eligible for a native-fidelity claim.",
-  "",
-  "## Summary",
-  ""
-];
-for (const [status, count] of Object.entries(counts).sort()) lines.push(`- ${status}: ${count}`);
-lines.push("", "## States", "", "| State ID | Family | Level | Theme | Interaction | Backdrop | Reference kind | Status |", "| --- | --- | --- | --- | --- | --- | --- | --- |");
-for (const { state, status } of rows) {
-  lines.push(`| \`${state.id}\` | ${state.family} | ${state.level} | ${state.theme} | ${state.interaction} | ${state.backdrop} | ${state.reference.kind} | **${status}** |`);
-}
-lines.push("", "## Agent next actions", "");
-for (const { state, status } of rows.filter((row) => row.status !== "ready")) {
-  const action = status === "missing reference"
-    ? `Capture and import a native PNG for \`${state.id}\`.`
-    : status === "missing metadata"
-      ? `Add provenance metadata beside \`${state.reference.image}\`.`
-      : status === "demo seed"
-        ? `Replace the demo-seed reference for \`${state.id}\` with a native capture.`
-        : status === "context only"
-          ? `Add a controlled scoring crop for \`${state.id}\`; keep this image as context.`
-          : `Repair the configured native source anchor for \`${state.id}\`.`;
-  lines.push(`- ${action}`);
-}
-lines.push("");
-
-mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, lines.join("\n"));
-console.log(`Audit: ${outputPath}`);
-
+if(isMain(import.meta.url))try{const args=parseArgs(process.argv.slice(2),['config','profile','output','strict']);const {config,projectRoot}=loadConfig(args.config,{profile:args.profile});const audit=auditProject({config,projectRoot});const output=resolve(projectRoot,args.output||'references/AUDIT.md');mkdirSync(dirname(output),{recursive:true});writeFileSync(output,['# Native reference audit','','Ready means valid native capture evidence, not accepted HTML fidelity.','',...audit.references.map(r=>`- **${r.stateId}: ${r.status}** (${r.kind})${r.reasons.length?' — '+r.reasons.join('; '):''}`),'',`Native references ready: ${audit.ready}/${audit.references.length}`,''].join('\n'));writeJson(output.replace(/\.md$/i,'')+'.json',audit);console.log(`Audit: ${output}`);if(args.strict&&!audit.eligible)process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "stateId": "notice-card.editing.light.canvas-a",
+  "kind": "native",
+  "revision": "ios-editing-1789652989596",
+  "capturedAt": "2026-09-17T13:42:11.818Z",
+  "imageSha256": "00e23c339d8faa2c6d54b5e33ebfc9c4aa4edd356c89127334f7cd01f3254809",
+  "nativeBuild": "notice-fixture-v1-binary-df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+  "nativeCommit": null,
+  "fixture": "launch-demo",
+  "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+  "environment": {
+    "platform": "ios",
+    "os": "iOS 26.5 simulator (Xcode 27.0)",
+    "theme": "light",
+    "interaction": "editing",
+    "backdrop": "canvas-a",
+    "displayScale": 3,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "observation": "not captured by initial XCTest runner"
+    },
+    "focus": "active app",
+    "device": "iPhone 17 Pro Simulator"
+  },
+  "capture": {
+    "logicalBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "cropBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "pixelWidth": 1206,
+    "pixelHeight": 2622,
+    "cursor": "hidden",
+    "padding": 0,
+    "phase": 0,
+    "contextImage": "contextImage.png",
+    "contextSha256": "61b72d19c01e0fc45ae67cdd087dd888a1e77ba785d325c0758c92147b6e8b85",
+    "parentBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "stabilization": {
+      "frames": 3,
+      "interval": 150,
+      "method": "original screenshot byte hashes",
+      "samples": [
+        {
+          "elapsedMs": 118.0340051651001,
+          "sha256": "61b72d19c01e0fc45ae67cdd087dd888a1e77ba785d325c0758c92147b6e8b85"
+        },
+        {
+          "elapsedMs": 397.91691303253174,
+          "sha256": "61b72d19c01e0fc45ae67cdd087dd888a1e77ba785d325c0758c92147b6e8b85"
+        },
+        {
+          "elapsedMs": 687.2009038925171,
+          "sha256": "61b72d19c01e0fc45ae67cdd087dd888a1e77ba785d325c0758c92147b6e8b85"
+        }
+      ],
+      "stable": true
+    },
+    "elements": {
+      "status-dot": {
+        "height": 11,
+        "width": 11,
+        "x": 48.5,
+        "y": 365.5,
+        "source": "native-accessibility"
+      },
+      "notice-label": {
+        "height": 14.333333333333314,
+        "width": 82.66666666666666,
+        "x": 76,
+        "y": 359,
+        "source": "native-accessibility"
+      },
+      "edit-notice": {
+        "height": 48,
+        "width": 189,
+        "x": 76,
+        "y": 380.3333333333333,
+        "source": "native-accessibility"
+      },
+      "notice-input": {
+        "height": 50.33333333333337,
+        "width": 216,
+        "x": 82,
+        "y": 443.3333333333333,
+        "source": "native-accessibility"
+      },
+      "save-notice": {
+        "height": 34.333333333333314,
+        "width": 61,
+        "x": 76,
+        "y": 508.6666666666667,
+        "source": "native-accessibility"
+      },
+      "dismiss-notice": {
+        "height": 28.66666666666663,
+        "width": 15,
+        "x": 329.5,
+        "y": 361.6666666666667,
+        "source": "native-accessibility"
+      }
+    },
+    "geometryProvenance": "Full device frame; native status bar and safe areas included."
+  },
+  "provenance": {
+    "origin": "native",
+    "adapter": "XCTest",
+    "version": "1.0.0",
+    "journeyId": "ios-edit-save",
+    "trace": "examples/native/evidence/ios/ios-stable-run/journey.json",
+    "sourceImage": "Original device/window image preserved as contextImage in this immutable revision",
+    "attestedBy": "native fixture replay with semantic assertions",
+    "binarySha256": "df16fbc6e4f4810ae702a32d4c487aff44b16841acb406ffe6867cadcf134d5d",
+    "sdk": "Xcode 27.0"
+  },
+  "sourceHashes": {
+    "examples/native/Shared/NoticeFixtureApp.swift": "0cc141dbdb59c869deaff877a36e35c4b3b8d329f38836087ec37deeca55469a"
+  },
+  "notes": "Real native evidence. HTML fidelity is unevaluated until the comparison and review gates pass. No native capture is generated from browser output."
+}

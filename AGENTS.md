@@ -27,7 +27,7 @@ Do not tune a whole screen to one screenshot while the component behaves incorre
 
 ## Before an experiment
 
-- Confirm the state exists in native source.
+- Confirm the state is observed in the native app; reconcile source when available and retain unknowns in binary-only mode.
 - Confirm the reference is a full, trustworthy capture of the intended target.
 - Confirm the reference metadata describes theme, interaction, backdrop, fixture, scale, and bounds.
 - Confirm the web route deterministically renders the same state.
@@ -68,5 +68,15 @@ npm run validate
 npm run audit
 npm run experiment -- --state <state-id> --vision --label <hypothesis>
 npm run experiment -- --family <family-id> --vision --label <shared-change>
+npm run verify -- --batch <batch-id>
+npm run coverage -- --batch <batch-id> --strict
 npm run report
 ```
+
+## Evidence and reusable output
+
+Use the native operator and replay contracts in `docs/NATIVE_COMPUTER_USE.md`; never fabricate a tool capability or observation. Keep computer-use actions grounded in fresh state. Use a disposable fixture for resets and explicit effect authorization for external actions.
+
+Treat `executionStatus` and `acceptanceStatus` separately. A missing state or demo seed cannot pass native fidelity. Export one verified source revision with its original evaluation inputs. Human review records a decision; it does not authorize source edits or publishing.
+
+Keep semantic element handles, deterministic fixtures and history-independent seeking stable. Website/video consumers use the same runtime; presentation choreography must not rewrite native internal layout. Record all material/font/asset limitations in the component manifest.

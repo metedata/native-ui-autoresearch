@@ -1,0 +1,4 @@
+.nui-backdrop[data-nui-backdrop="canvas-a"] {background:radial-gradient(circle 300px at 24% 22%,rgba(255,255,255,.7),rgba(255,255,255,0)),linear-gradient(127.875deg,rgb(157.08,198.9,232.05) 0%,rgb(143.055,164.985,223.125) 50%,rgb(207.06,145.095,188.955) 100%)}
+.nui-backdrop[data-nui-backdrop="canvas-b"] {background:radial-gradient(circle 300px at 24% 22%,rgba(255,255,255,.12),rgba(255,255,255,0)),linear-gradient(127.875deg,rgb(19.125,37.995,48.96),rgb(37.995,49.98,69.105),rgb(75.99,52.02,72.93))}
+.nui-backdrop[data-nui-backdrop="canvas-c"] {background:repeating-conic-gradient(rgba(255,255,255,.35) 0% 25%,transparent 0% 50%) 0 0 / 48px 48px,linear-gradient(127.875deg,rgb(157.08,198.9,232.05),rgb(143.055,164.985,223.125),rgb(207.06,145.095,188.955))}
+.nui-backdrop[data-nui-backdrop="transparent"] {background:transparent}

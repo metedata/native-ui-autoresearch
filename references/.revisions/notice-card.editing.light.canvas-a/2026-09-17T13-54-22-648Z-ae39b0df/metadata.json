@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 2,
+  "stateId": "notice-card.editing.light.canvas-a",
+  "kind": "demo-seed",
+  "revision": "2026-09-17T13-54-22-648Z-ae39b0df",
+  "capturedAt": "2026-09-17T13:54:22.648Z",
+  "imageSha256": "aad5b8224897d9afd05e9b5c440d6e8f117227677d284a2d13ebb3f780daf6e7",
+  "fixture": "launch-demo",
+  "environment": {
+    "platform": "web",
+    "os": "darwin 27.0.0",
+    "browser": "chromium 152.0.7977.83",
+    "theme": "light",
+    "interaction": "editing",
+    "backdrop": "canvas-a",
+    "displayScale": 1,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "increaseContrast": false
+    },
+    "fontInventory": []
+  },
+  "capture": {
+    "logicalBounds": {
+      "x": 240,
+      "y": 275,
+      "width": 420,
+      "height": 182
+    },
+    "cropBounds": {
+      "x": 160,
+      "y": 243,
+      "width": 580,
+      "height": 302
+    },
+    "pixelWidth": 580,
+    "pixelHeight": 302,
+    "padding": {
+      "top": 32,
+      "right": 80,
+      "bottom": 88,
+      "left": 80
+    },
+    "cursor": "hidden",
+    "phase": 0,
+    "stabilization": {
+      "stable": true,
+      "samples": 2,
+      "consecutive": 2,
+      "maxDifference": 0
+    },
+    "elements": {
+      "notice-card": {
+        "bounds": {
+          "x": 240,
+          "y": 275,
+          "width": 420,
+          "height": 182
+        },
+        "text": "Design reviewNative UI, measured carefully.Compare the same component across real states before changing shared tokens.Could not save changes.SaveRetryEdit review×",
+        "role": "article",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "normal"
+        },
+        "icon": null
+      },
+      "status-dot": {
+        "bounds": {
+          "x": 265,
+          "y": 306,
+          "width": 10,
+          "height": 10
+        },
+        "text": "",
+        "role": "div",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "normal"
+        },
+        "icon": null
+      },
+      "notice-copy": {
+        "bounds": {
+          "x": 292,
+          "y": 299,
+          "width": 294,
+          "height": 134
+        },
+        "text": "Design reviewNative UI, measured carefully.Compare the same component across real states before changing shared tokens.Could not save changes.SaveRetryEdit review",
+        "role": "div",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "normal"
+        },
+        "icon": null
+      },
+      "notice-label": {
+        "bounds": {
+          "x": 292,
+          "y": 299,
+          "width": 294,
+          "height": 15
+        },
+        "text": "Design review",
+        "role": "div",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "12px",
+          "weight": "600",
+          "lineHeight": "15px"
+        },
+        "icon": null
+      },
+      "edit-notice": {
+        "bounds": {
+          "x": 292,
+          "y": 321,
+          "width": 294,
+          "height": 24
+        },
+        "text": "Native UI, measured carefully.",
+        "role": "button",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "20px",
+          "weight": "600",
+          "lineHeight": "24px"
+        },
+        "icon": null
+      },
+      "notice-message": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "text": "Compare the same component across real states before changing shared tokens.",
+        "role": "p",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "20px"
+        },
+        "icon": null
+      },
+      "notice-input": {
+        "bounds": {
+          "x": 292,
+          "y": 354,
+          "width": 294,
+          "height": 46
+        },
+        "text": "",
+        "role": "textarea",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "17px"
+        },
+        "icon": null
+      },
+      "notice-error": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "text": "Could not save changes.",
+        "role": "status",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "15px"
+        },
+        "icon": null
+      },
+      "save-notice": {
+        "bounds": {
+          "x": 292,
+          "y": 409,
+          "width": 53.125,
+          "height": 24
+        },
+        "text": "Save",
+        "role": "button",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "13px",
+          "weight": "400",
+          "lineHeight": "17px"
+        },
+        "icon": null
+      },
+      "retry-notice": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "text": "Retry",
+        "role": "button",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "13px",
+          "weight": "400",
+          "lineHeight": "17px"
+        },
+        "icon": null
+      },
+      "edit-button": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "text": "Edit review",
+        "role": "button",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "12px",
+          "weight": "600",
+          "lineHeight": "15.6px"
+        },
+        "icon": null
+      },
+      "dismiss-notice": {
+        "bounds": {
+          "x": 602,
+          "y": 299,
+          "width": 34,
+          "height": 34
+        },
+        "text": "×",
+        "role": "button",
+        "font": {
+          "family": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "weight": "400",
+          "lineHeight": "24px"
+        },
+        "icon": null
+      }
+    },
+    "semantics": {
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"notice-title\"]",
+          "expected": {
+            "text": "Native UI, measured carefully."
+          },
+          "actual": {
+            "count": 0
+          },
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "bodyState": "notice-card.editing.light.canvas-a"
+    },
+    "contextImage": "contextImage.png",
+    "contextSha256": "e835efa5f02bbc511731c8e8132853ca9141c36c6864b282243c95c71b8cf55e"
+  },
+  "provenance": {
+    "origin": "web-demo",
+    "adapter": "playwright-demo",
+    "version": "2.0.0"
+  },
+  "notes": "Browser-generated smoke evidence. Ineligible for native fidelity acceptance."
+}

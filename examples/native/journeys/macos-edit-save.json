@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/journey.schema.json",
+  "schemaVersion": 1,
+  "id": "macos-edit-save",
+  "platform": "macos",
+  "environment": {
+    "bundleId": "org.nativeuiautoresearch.fixture.macos", "mode": "source-assisted", "disposable": true,
+    "fixture": { "id": "launch-demo", "version": "notice-fixture-v1", "frozenTime": 0, "seed": 42 },
+    "theme": "light", "backdrop": "canvas-a", "locale": "en", "nativeBuild": "local-fixture-build"
+  },
+  "requires": ["observe", "capture", "tap", "reset", "originalResolution"],
+  "reset": { "args": ["--fixture", "launch-demo", "--state", "rest", "--theme", "light", "--backdrop", "canvas-a", "--time", "0", "--seed", "42"] },
+  "steps": [
+    { "id": "rest", "state": "notice-card.rest.light.canvas-a", "expected": { "present": [{ "identifier": "edit-notice" }, { "identifier": "dismiss-notice" }] } },
+    { "id": "editing", "state": "notice-card.editing.light.canvas-a", "actions": [{ "type": "tap", "locator": { "identifier": "edit-notice" } }], "expected": { "present": [{ "identifier": "save-notice" }, { "identifier": "notice-input" }] } },
+    { "id": "saved", "state": "notice-card.saved.light.canvas-a", "actions": [{ "type": "tap", "locator": { "identifier": "save-notice" } }], "expected": { "present": [{ "identifier": "notice-message" }], "absent": [{ "identifier": "save-notice" }] } }
+  ]
+}

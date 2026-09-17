@@ -1,0 +1,223 @@
+{
+  "coordinateSpace": "device-screen-points-top-left",
+  "elements": [
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 4)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": false,
+      "identifier": "fixture-surface",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": "notice-fixture-v1|launch-demo|editing|light|canvas-a|time=0.000000"
+    },
+    {
+      "bounds": {
+        "height": 874,
+        "width": 402,
+        "x": 0,
+        "y": 0
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "fixture-surface",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": "notice-fixture-v1|launch-demo|editing|light|canvas-a|time=0.000000"
+    },
+    {
+      "bounds": {
+        "height": 11,
+        "width": 11,
+        "x": 48.5,
+        "y": 365.5
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "status-dot",
+      "label": "Ready",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 14.333333333333314,
+        "width": 82.66666666666666,
+        "x": 76,
+        "y": 359
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "notice-label",
+      "label": "Design review",
+      "role": "XCUIElementType(rawValue: 48)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 48,
+        "width": 189,
+        "x": 76,
+        "y": 380.3333333333333
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "edit-notice",
+      "label": "Edit notice",
+      "role": "XCUIElementType(rawValue: 9)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 50.33333333333337,
+        "width": 216,
+        "x": 82,
+        "y": 443.3333333333333
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "notice-input",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 49)",
+      "value": "Compare the same component across real states before changing shared tokens."
+    },
+    {
+      "bounds": {
+        "height": 34.333333333333314,
+        "width": 61,
+        "x": 76,
+        "y": 508.6666666666667
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "save-notice",
+      "label": "Save",
+      "role": "XCUIElementType(rawValue: 9)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 28.66666666666663,
+        "width": 15,
+        "x": 329.5,
+        "y": 361.6666666666667
+      },
+      "enabled": true,
+      "hittable": true,
+      "identifier": "dismiss-notice",
+      "label": "Dismiss",
+      "role": "XCUIElementType(rawValue: 9)",
+      "value": ""
+    },
+    {
+      "bounds": {
+        "height": 25.166666666666686,
+        "width": 216,
+        "x": 82,
+        "y": 465.5
+      },
+      "enabled": true,
+      "hittable": false,
+      "identifier": "",
+      "label": "Horizontal scroll bar, 1 page",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": "0%"
+    },
+    {
+      "bounds": {
+        "height": 3,
+        "width": 207,
+        "x": 85,
+        "y": 487.6666666666667
+      },
+      "enabled": true,
+      "hittable": false,
+      "identifier": "",
+      "label": "",
+      "role": "XCUIElementType(rawValue: 1)",
+      "value": ""
+    }
+  ],
+  "id": "1F801D6F-F7DF-4F60-807B-571DFA05DE90",
+  "logicalBounds": {
+    "height": 874,
+    "width": 402,
+    "x": 0,
+    "y": 0
+  },
+  "sensor": "XCTest"
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "./state-map.schema.json",
+  "name": "Real iOS Native Fixture",
+  "goal": 0.97,
+  "outputDir": "runs/native-ios",
+  "target": {
+    "baseUrl": "web/index.html",
+    "browserEngine": "chromium",
+    "browserChannel": "chrome",
+    "viewport": {
+      "width": 402,
+      "height": 874,
+      "deviceScaleFactor": 3
+    },
+    "captureAnimations": "disabled",
+    "locale": "en-US",
+    "colorSpace": "srgb"
+  },
+  "vision": {
+    "enabled": true,
+    "required": true,
+    "provider": "codex-cli",
+    "command": "codex",
+    "model": null
+  },
+  "dimensions": [
+    {
+      "id": "geometry",
+      "label": "Geometry",
+      "question": "Do bounds, position, spacing, alignment, radii, and clipping match?"
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "question": "Do family, size, weight, line height, wrapping, truncation, and baseline match?"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "question": "Do foreground, surface, border, status, and icon colors match?"
+    },
+    {
+      "id": "iconography",
+      "label": "Iconography",
+      "question": "Do glyph identity, optical size, weight, alignment, and state tint match?"
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "question": "Do translucency, backdrop influence, blur, tint, shadow, border, and refraction match?"
+    },
+    {
+      "id": "state",
+      "label": "State behavior",
+      "question": "Does this state visibly behave like the same native interaction state and remain consistent with siblings?"
+    }
+  ],
+  "sourceRoots": [
+    "runtime",
+    "web",
+    "examples/website",
+    "examples/video"
+  ],
+  "states": [
+    {
+      "id": "notice-card.rest.light.canvas-a",
+      "family": "notice-card",
+      "level": "window",
+      "theme": "light",
+      "interaction": "rest",
+      "backdrop": "canvas-a",
+      "fixture": "launch-demo",
+      "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+      "url": "?state=notice-card.rest.light.canvas-a&capture=1&platform=ios",
+      "selector": "body",
+      "readySelector": "body[data-ready=true]",
+      "reference": {
+        "image": "examples/native/references/ios/notice-card.rest.light.canvas-a.png",
+        "kind": "native"
+      },
+      "nativeSource": [
+        {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "symbol": "NoticeCard",
+          "decides": "Fixture states, native layout, text, appearance, source tokens and material implementation."
+        }
+      ],
+      "capture": {
+        "padding": 0,
+        "fullContext": true,
+        "parentSelector": "#stage"
+      }
+    },
+    {
+      "id": "notice-card.editing.light.canvas-a",
+      "family": "notice-card",
+      "level": "window",
+      "theme": "light",
+      "interaction": "editing",
+      "backdrop": "canvas-a",
+      "fixture": "launch-demo",
+      "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+      "url": "?state=notice-card.editing.light.canvas-a&capture=1&platform=ios",
+      "selector": "body",
+      "readySelector": "body[data-ready=true]",
+      "reference": {
+        "image": "examples/native/references/ios/notice-card.editing.light.canvas-a.png",
+        "kind": "native"
+      },
+      "nativeSource": [
+        {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "symbol": "NoticeCard",
+          "decides": "Fixture states, native layout, text, appearance, source tokens and material implementation."
+        }
+      ],
+      "capture": {
+        "padding": 0,
+        "fullContext": true,
+        "parentSelector": "#stage"
+      }
+    },
+    {
+      "id": "notice-card.saved.light.canvas-a",
+      "family": "notice-card",
+      "level": "window",
+      "theme": "light",
+      "interaction": "saved",
+      "backdrop": "canvas-a",
+      "fixture": "launch-demo",
+      "fixtureHash": "7d1379f72f237c6dcbc9b6e9ef98472522faa85a19b3dbd088635a3385236482",
+      "url": "?state=notice-card.saved.light.canvas-a&capture=1&platform=ios",
+      "selector": "body",
+      "readySelector": "body[data-ready=true]",
+      "reference": {
+        "image": "examples/native/references/ios/notice-card.saved.light.canvas-a.png",
+        "kind": "native"
+      },
+      "nativeSource": [
+        {
+          "file": "examples/native/Shared/NoticeFixtureApp.swift",
+          "symbol": "NoticeCard",
+          "decides": "Fixture states, native layout, text, appearance, source tokens and material implementation."
+        }
+      ],
+      "capture": {
+        "padding": 0,
+        "fullContext": true,
+        "parentSelector": "#stage"
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "mode": "research",
+  "native": {
+    "sourceRoots": [
+      "examples/native/Shared"
+    ],
+    "platform": "ios"
+  },
+  "coverage": {
+    "mode": "source-assisted",
+    "inventory": "examples/native/evidence/coverage-inventory.json",
+    "nodes": [],
+    "edges": [],
+    "unknowns": [],
+    "acceptance": {
+      "allowUnknowns": false
+    }
+  },
+  "acceptance": {
+    "requireCoverage": true,
+    "requireVision": true,
+    "thresholds": {
+      "alpha": 0.999
+    },
+    "geometryTolerance": 0.5
+  }
+}

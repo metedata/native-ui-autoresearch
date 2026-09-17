@@ -1,52 +1,12 @@
-# Coding Agent Bootstrap Prompt
+Read AGENTS.md, CONTEXT.md and the selected project configuration. Recreate the native app as editable reusable HTML across its declared surfaces/states, with source-grounded semantics and original native visual evidence.
 
-Give the repository to your coding agent, fill in `CONTEXT.md`, then send this prompt:
+1. Run doctor and schema/reference validation. Resolve paths from the project config.
+2. Inventory native source and explore the explicitly selected app using actual computer-use tools. Observe before every action; prefer semantic targets. Keep unknown/source-only surfaces visible. Use disposable fixtures and respect action effects.
+3. Record journeys, reset, replay independently, assert readiness and capture original native pixels. Keep full context, source/build/fixture identity and immutable reference revisions. A simulator window screenshot is not an original device capture.
+4. Map complete surfaces, then refine tokens, atoms, components and parents. Implement explicit states/fixtures/time, reusable shared tokens and addressable semantic elements. Classify embedded media and approximations.
+5. State one scoped visual hypothesis. Use the research controller or an isolated candidate to change implementation only. Never change references, masks, thresholds or the evaluator to manufacture progress.
+6. Run target/dependent states and the full acceptance batch. Inspect native/HTML/diff, localized and contextual metrics, vision verdicts, motion and coverage. Treat execution completion separately from accepted fidelity.
+7. Verify one exact candidate/batch. Missing states, demo evidence, invalid contracts, required missing reviews, unknown coverage and failed parent guards remain unresolved.
+8. Export the exact accepted source/evaluation bundle and test its website/video consumers, backward/random seek, clipping, fonts and declared backgrounds. Use an explicitly unverified draft when acceptance is incomplete.
 
----
-
-You are responsible for recreating this native app's UI as a reusable web design system with the highest practical visual fidelity.
-
-First read, in order:
-
-1. `CONTEXT.md`
-2. `AGENTS.md`
-3. `ui-research.config.json`
-4. `docs/STATE_CAPTURE_PLAYBOOK.md`
-5. `docs/METHODOLOGY.md`
-
-Then validate the repository and audit the state map against native source and available screenshots. Do not change the web UI until you can identify:
-
-- the exact state you will work on;
-- the native component/source owner;
-- the native reference and its capture metadata;
-- the web URL and unique capture selector;
-- the sibling states that could regress from the same change.
-
-Work atomic element by atomic element across all valid states, then zoom out to components, stacks, and full windows. Every fidelity experiment must use deterministic metrics and LLM vision review. Keep each run immutable and review the methodology as well as the visual result.
-
-Start with the lowest trustworthy state or atom, not the lowest raw score. If the reference, crop, state identity, content, dimensions, or backdrop is wrong, repair the experiment contract before changing CSS.
-
-For each pass:
-
-1. State one concrete visual hypothesis.
-2. Make the smallest scoped implementation change.
-3. Run the target state and every sibling affected by the change.
-4. Inspect native, HTML, diff, metric dimensions, and vision findings.
-5. Record whether the hypothesis improved the intended dimension without regression.
-6. Improve the capture/evaluation method when the run reveals a blind spot.
-7. Continue until every required state crosses its threshold and the vision reviewer finds no material mismatch.
-
-Use:
-
-```bash
-npm run validate
-npm run audit
-npm run experiment -- --state <state-id> --vision --label <short-hypothesis>
-npm run experiment -- --family <family-id> --vision --label <shared-change>
-```
-
-The monitor is `runs/index.html`. Keep it current and use it as the audit trail.
-
----
-
-For a new project, the agent's first deliverable should be a state-map audit and native capture backlog, not a speculative HTML implementation.
+Read docs/NATIVE_COMPUTER_USE.md, docs/COVERAGE.md, docs/RESEARCH.md and docs/EXPORT.md for executable contracts. Do not claim that a toolkit adapter proves a particular app is perfectly recreated. Report scope, evidence, concrete mismatches and remaining unknowns.
