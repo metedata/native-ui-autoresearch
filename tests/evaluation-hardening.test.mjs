@@ -73,6 +73,6 @@ test('native motion geometry detects wrong paths and reports missing evidence',(
  assert.equal(compareMotionGeometry(frames.map(({time})=>({time})),bad).status,'unverified');
 });
 test('vision findings require bounded confidence and concrete evidence',()=>{
- const validate=new Ajv().compile(visionSchema(1)),review={overallScore:.9,pass:false,summary:'Mismatch',findings:[{severity:'major',dimension:'geometry',location:'button',description:'Moved',suggestedFix:'Restore position',confidence:.9,evidence:'Native button starts at x10; HTML starts at x30.'}],nextFixes:[],methodologyNotes:[]};
+ const validate=new Ajv().compile(visionSchema(1)),review={overallScore:.9,pass:false,summary:'Mismatch',findings:[{severity:'major',dimension:'geometry',location:'button',description:'Moved',suggestedFix:'Restore position',confidence:.9,evidence:'Native button starts at x10; HTML starts at x30.'}],nextFixes:[],methodologyNotes:[],methodologyConcerns:[]};
  assert.equal(validate(review),true);delete review.findings[0].evidence;assert.equal(validate(review),false);review.findings[0].evidence='Visible offset';review.findings[0].confidence=2;assert.equal(validate(review),false);
 });

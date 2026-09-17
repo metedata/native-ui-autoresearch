@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "stateId": "settings.main.light",
+  "status": "recorded",
+  "originalSha256": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e",
+  "intent": {
+    "id": "settings.main.light",
+    "family": "settings",
+    "level": "screen",
+    "url": "?state=settings.main.light",
+    "selector": "[data-capture-id=settings-screen]",
+    "readySelector": "body[data-ready=true]"
+  },
+  "missing": [],
+  "unknowns": [
+    "No source-to-build mapping was captured; source-assisted completeness is unverified."
+  ],
+  "recordedAt": "2026-09-17T15:17:59.339Z",
+  "sourceManifestSha256": "aa0dad5b3e0b55d8dd30aab84741aea6bdf58574dbdf11adcc0966627c4f6248",
+  "reference": "references/settings.main.light.png",
+  "revision": "2026-09-17T15-17-59-338Z-045005a9"
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { loadConfig } from './core.mjs';
+import { scopedStates, scopeIssues } from './scope.mjs';
 import { existsSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
@@ -15,6 +16,7 @@ function probeCommand(command, arguments_ = ['--version']) {
 /** Read-only preflight. It never launches the native app, changes TCC, or installs tooling. */
 export async function diagnose({ config, configPath, projectRoot = dirname(configPath), platform = process.platform, probe = probeCommand } = {}) {
   const checks = []; const add = (id, status, message, details = {}) => checks.push({ id, status, message, ...details });
+  for (const issue of scopeIssues(config)) add('scope', 'pending', issue);
   add('node', Number(process.versions.node.split('.')[0]) >= 20 ? 'pass' : 'fail', `Node ${process.versions.node}; version 20 or newer is required.`);
   for (const error of validateCoverage(config)) add('coverage-schema', 'fail', error);
   const browserChannel = config.target?.browserChannel;
@@ -55,7 +57,7 @@ export async function diagnose({ config, configPath, projectRoot = dirname(confi
     add('native-capabilities', 'pending', 'Run native preflight for the selected adapter to verify observation, actions, original pixel capture, and permissions; no app was launched by doctor.');
   }
   if (!(config.states || []).length) add('states', 'pending', 'No native capture states are declared yet. Explore the app, record a journey, and import its original native reference.');
-  for (const state of config.states || []) {
+  for (const state of scopedStates(config)) {
     const reference = state.reference?.image ? resolve(projectRoot, state.reference.image) : null;
     if (!reference || !existsSync(reference)) add(`reference:${state.id}`, 'pending', `Native reference missing for ${state.id}.`);
     else if (state.reference.kind !== 'native') add(`reference:${state.id}`, 'pending', `${state.id} has ${state.reference.kind} evidence; this can exercise tooling but cannot establish native fidelity.`);

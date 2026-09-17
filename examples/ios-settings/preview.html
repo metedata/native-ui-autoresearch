@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS Settings · Native to HTML</title>
+<style>
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #202126; background: #e8e9ec; }
+* { box-sizing: border-box; } body { margin: 0; padding: 38px 32px 48px; } main { max-width: 1000px; margin: auto; }
+header { display:flex; gap: 24px; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+.eyebrow { margin:0 0 12px; font-size: 12px; letter-spacing:.1em; text-transform:uppercase; color:#60636e; }
+h1 { font-size: 32px; line-height:1.1; letter-spacing:-.025em; margin:0 0 12px; }
+.description { margin:0; color:#636571; font-size:15px; line-height:1.5; max-width:570px; }
+.actions { display:flex; gap:8px; flex-shrink:0; } button, a { color:inherit; font:inherit; font-size:13px; text-decoration:none; background:#f8f8fa; border:1px solid #d4d5dc; border-radius:8px; padding:10px 12px; cursor:pointer; }
+button[aria-pressed=true] { color:#fff; background:#262831; border-color:#262831; }
+.screens { display:grid; grid-template-columns: 1fr 1fr; gap:36px; justify-items:center; }
+figure { margin:0; min-width:0; width:100%; max-width:402px; }
+figcaption { display:flex; justify-content:space-between; align-items:center; margin:0 0 12px; font-size:14px; font-weight:600; }
+.tag { font-size:11px; font-weight:400; color:#777986; }
+.frame { width:100%; aspect-ratio:402/874; overflow:hidden; border-radius:30px; box-shadow:0 10px 35px #23263314; background:#f2f2f7; position:relative; }
+iframe { border:0; width:402px; height:874px; position:absolute; left:0; top:0; transform-origin:top left; }
+.native { width:100%; display:block; }
+.note { color:#696b77; font-size:13px; line-height:1.6; margin:24px 0 0; }
+body[data-mode=html] .reference { display:none; } body[data-mode=html] .screens { grid-template-columns:1fr; }
+@media(max-width:730px) { body { padding:24px 16px; } header { display:block; } .actions { margin-top:20px; } .screens { gap:16px; } h1 { font-size:28px; } .tag { display:none; } }
+</style>
+<main>
+<header><div><p class="eyebrow">Native UI Autoresearch · Example</p><h1>One screen. Rebuilt in HTML.</h1><p class="description">The main screen of iOS Settings, captured on an iPhone simulator and recreated as an editable web surface.</p></div><div class="actions"><button id="compare" aria-pressed="true">Compare</button><button id="html" aria-pressed="false">HTML only</button><a href="web/index.html">Open asset ↗</a></div></header>
+<div class="screens">
+<figure class="reference"><figcaption>Native capture <span class="tag">iOS 26.5 · 402 × 874 pt</span></figcaption><div class="frame"><img class="native" src="references/settings.main.light.png" alt="Original iOS Settings main screen"></div></figure>
+<figure class="recreated"><figcaption>HTML recreation <span class="tag">Editable text, rows and layout</span></figcaption><div class="frame"><iframe src="web/index.html" title="Editable HTML recreation of the Settings screen"></iframe></div></figure>
+</div>
+<p class="note">Scope: this light-mode screen at its initial scroll position. Navigation and other states are outside this example. The small Apple icon artworks are reference assets; typography, layout, surfaces and controls are HTML, CSS and SVG. The bottom material is an approximation of this captured frame.</p>
+</main>
+<script>
+const frame = document.querySelector('.recreated .frame'), iframe = frame.querySelector('iframe');
+new ResizeObserver(() => {iframe.style.transform = `scale(${frame.clientWidth / 402})`;}).observe(frame);
+for (const id of ['compare','html']) document.getElementById(id).onclick = () => { document.body.dataset.mode = id; for(const item of ['compare','html']) document.getElementById(item).setAttribute('aria-pressed', String(id === item)); };
+</script>
+</html>

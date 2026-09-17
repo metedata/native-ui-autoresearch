@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "id": "ios-settings-screen",
+  "files": [
+    "assets/surface.js",
+    "assets/surface.css",
+    "assets/provenance.json",
+    "assets/icons/apple-account.png",
+    "assets/icons/general.png",
+    "assets/icons/accessibility.png",
+    "assets/icons/action-button.png",
+    "assets/icons/intelligence.png",
+    "assets/icons/camera.png",
+    "assets/icons/home-screen.png",
+    "assets/icons/search.png",
+    "assets/icons/standby.png",
+    "assets/icons/cellular.png",
+    "assets/icons/wifi.png",
+    "assets/icons/battery.png",
+    "assets/icons/chevron.png",
+    "assets/icons/microphone.png",
+    "assets/icons/magnifier.png",
+    "web/index.html",
+    "web/app.js",
+    "web/styles.css"
+  ],
+  "surfaces": [
+    {
+      "id": "settings-screen",
+      "entry": "assets/surface.js",
+      "stylesheet": "assets/surface.css",
+      "elements": [
+        "title",
+        "account-title",
+        "label.general",
+        "label.accessibility",
+        "label.actionButton",
+        "label.siri",
+        "label.camera",
+        "label.homeScreen",
+        "label.search",
+        "label.standBy"
+      ],
+      "states": [
+        "settings.main.light"
+      ]
+    }
+  ],
+  "knownMismatches": [
+    "A close visual recreation with a passing visual review, but below the unchanged 0.98 strict composite threshold. Export as draft. Fine text/icon rasterization and the lower translucent overlay still differ.",
+    "One static screen only. Search, navigation, other states and dynamic Liquid Glass behavior are outside scope.",
+    "Uses local Apple system fonts; other operating systems can render different typography. Native Apple icon artwork is separately attributed in assets/provenance.json."
+  ],
+  "consumers": [
+    {
+      "id": "website",
+      "kind": "website",
+      "entry": "web/index.html"
+    }
+  ]
+}

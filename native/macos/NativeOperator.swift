@@ -14,6 +14,13 @@ func attr(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
     var result: CFTypeRef?; guard AXUIElementCopyAttributeValue(element, name as CFString, &result) == .success else { return nil }; return result
 }
 func stringAttr(_ element: AXUIElement, _ name: String) -> String { attr(element, name) as? String ?? "" }
+func normalizedRole(_ role: String) -> String {
+    let name = role.hasPrefix("AX") ? String(role.dropFirst(2)) : role
+    if name == "TextArea" { return "textView" }
+    if name == "Checkbox" || name == "CheckBox" { return "checkBox" }
+    return name.prefix(1).lowercased() + name.dropFirst()
+}
+func elementLabel(_ element: AXUIElement) -> String { stringAttr(element, kAXTitleAttribute).isEmpty ? stringAttr(element, kAXDescriptionAttribute) : stringAttr(element, kAXTitleAttribute) }
 func elementFrame(_ element: AXUIElement) -> CGRect? {
     guard let p = attr(element, kAXPositionAttribute), let s = attr(element, kAXSizeAttribute), CFGetTypeID(p) == AXValueGetTypeID(), CFGetTypeID(s) == AXValueGetTypeID() else { return nil }
     var position = CGPoint.zero, size = CGSize.zero
@@ -25,10 +32,12 @@ func children(_ element: AXUIElement) -> [AXUIElement] { attr(element, kAXChildr
 func describe(_ element: AXUIElement, depth: Int = 0, remaining: inout Int) -> [String: Any] {
     remaining -= 1
     var result: [String: Any] = [
-        "role": stringAttr(element, kAXRoleAttribute), "identifier": stringAttr(element, kAXIdentifierAttribute),
-        "label": stringAttr(element, kAXTitleAttribute).isEmpty ? stringAttr(element, kAXDescriptionAttribute) : stringAttr(element, kAXTitleAttribute),
-        "value": stringAttr(element, kAXValueAttribute), "enabled": attr(element, kAXEnabledAttribute) as? Bool ?? false
+        "role": normalizedRole(stringAttr(element, kAXRoleAttribute)), "identifier": stringAttr(element, kAXIdentifierAttribute),
+        "label": elementLabel(element),
+        "value": attr(element, kAXValueAttribute).map { String(describing: $0) } ?? ""
     ]
+    if let enabled = attr(element, kAXEnabledAttribute) as? Bool { result["enabled"] = enabled }
+    if let selected = attr(element, kAXSelectedAttribute) as? Bool { result["selected"] = selected }
     if let frame = elementFrame(element) { result["bounds"] = rectJSON(frame) }
     if depth < 16 && remaining > 0 { result["children"] = children(element).prefix(200).map { describe($0, depth: depth + 1, remaining: &remaining) } }
     else { result["truncated"] = true }
@@ -36,12 +45,9 @@ func describe(_ element: AXUIElement, depth: Int = 0, remaining: inout Int) -> [
 }
 func matches(_ element: AXUIElement, _ locator: [String: Any], ancestors: [AXUIElement]) -> Bool {
     if let identifier = locator["identifier"] as? String, stringAttr(element, kAXIdentifierAttribute) != identifier { return false }
-    if let role = locator["role"] as? String, stringAttr(element, kAXRoleAttribute) != role { return false }
-    if let label = locator["label"] as? String {
-        let labels = [stringAttr(element, kAXTitleAttribute), stringAttr(element, kAXDescriptionAttribute), stringAttr(element, kAXValueAttribute)]
-        if !labels.contains(label) { return false }
-    }
-    if let ancestor = locator["ancestor"] as? [String: Any], !ancestors.contains(where: { matches($0, ancestor, ancestors: []) }) { return false }
+    if let role = locator["role"] as? String, normalizedRole(stringAttr(element, kAXRoleAttribute)) != normalizedRole(role) { return false }
+    if let label = locator["label"] as? String, elementLabel(element) != label { return false }
+    if let ancestor = locator["ancestor"] as? [String: Any], !ancestors.enumerated().contains(where: { matches($0.element, ancestor, ancestors: Array(ancestors.prefix($0.offset))) }) { return false }
     return true
 }
 func find(_ root: AXUIElement, _ locator: [String: Any], ancestors: [AXUIElement] = [], depth: Int = 0) -> [AXUIElement] {
@@ -110,7 +116,7 @@ func find(_ root: AXUIElement, _ locator: [String: Any], ancestors: [AXUIElement
             return ["path": url.path, "originalResolution": true, "adapter": "ScreenCaptureKit", "version": "1.0.0", "pixelWidth": image.width, "pixelHeight": image.height,
                     "logicalBounds": rectJSON(filter.contentRect), "windowBounds": rectJSON(window.frame), "displayScale": scale, "windowId": window.windowID,
                     "capturePolicy": ["cursor": "excluded", "windowShadow": "excluded", "childWindows": "excluded; capture separately", "colorSpace": "sRGB"],
-                    "os": ProcessInfo.processInfo.operatingSystemVersionString, "bundleId": bundle, "active": app.isActive,
+                    "os": ProcessInfo.processInfo.operatingSystemVersionString, "bundleId": bundle, "active": app.isActive, "executablePath": app.executableURL?.path ?? "",
                     "accessibility": ["reduceTransparency": NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency, "increaseContrast": NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast, "reduceMotion": NSWorkspace.shared.accessibilityDisplayShouldReduceMotion],
                     "locale": Locale.current.identifier] as [String: Any]
         }

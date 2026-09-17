@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-09-17T15-32-32-522Z-ad1651fc-001-settings.main.light",
+  "batchId": "2026-09-17T15-32-32-522Z-ad1651fc",
+  "candidateFingerprint": "587b3a18a776d41f059b6b850ef00bafe4b0743b4a4c01756459c365f97980af",
+  "compatibilityFingerprint": "67a705568e29acf598f0734380bad90996005e33f08548df9a6ad401459e0280",
+  "capturedAt": "2026-09-17T15:32:52.798Z",
+  "releaseStatus": "draft",
+  "scope": "One Settings root screen, light mode, 402×874 points at3x; no navigation or interaction claim.",
+  "reference": "../references/settings.main.light.png",
+  "render": "html.png",
+  "environment": {
+    "platform": "web",
+    "os": "darwin 27.0.0",
+    "browser": "chromium 152.0.7977.83",
+    "theme": "light",
+    "interaction": "main",
+    "backdrop": "settings-system-background",
+    "displayScale": 3,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "increaseContrast": false
+    },
+    "fontInventory": []
+  },
+  "metrics": "metrics.json",
+  "visualReview": "vision.json",
+  "verification": "verification.json",
+  "notes": [
+    "Visual review passed with minor findings.",
+    "The unchanged0.98 composite threshold did not pass. This is a usable example, not an accepted native-fidelity export.",
+    "Run IDs identify local evaluation artifacts. Regenerate them with npm run ui -- compare --config examples/ios-settings/ui-research.config.json --final."
+  ]
+}

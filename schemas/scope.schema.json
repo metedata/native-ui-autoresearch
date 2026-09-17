@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "purpose",
+    "extent",
+    "description",
+    "motion"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "draft",
+        "confirmed"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "video",
+        "website",
+        "assets"
+      ]
+    },
+    "extent": {
+      "enum": [
+        "selected",
+        "full-app"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "confirmedBy": {
+      "type": "string"
+    },
+    "motion": {
+      "enum": [
+        "still",
+        "transitions",
+        "interactive"
+      ]
+    },
+    "stateIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "surfaceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "journeyIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outOfScope": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "reason"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

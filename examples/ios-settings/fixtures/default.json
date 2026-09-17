@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "version": "1",
+  "implementationStatus": "observe-first",
+  "controls": {},
+  "notes": "Record the selected state with reproducible content. Add only clock, account, network or animation controls that this scope actually needs. No controls are implemented by this file."
+}

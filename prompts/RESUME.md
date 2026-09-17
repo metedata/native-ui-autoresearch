@@ -1,5 +1,3 @@
-Resume this native-to-HTML reconstruction from HANDOFF.md.
+Resume this native UI reconstruction.
 
-Read AGENTS.md, CONTEXT.md, the exact selected config/profile, and the referenced checkpoint/run records. Verify the current branch, dirty files, native reference revisions and candidate/evaluation fingerprints before trusting prior acceptance. Do not recapture references or choose a different baseline silently.
-
-If a research checkpoint is resumable, use its recorded session and the same profile/provider/vision choices. Otherwise record the changed input and begin a new experiment. Continue with the next bounded action, using fresh native observations for every UI action. Preserve existing user authorization and unrelated work. Report the new evidence, current acceptance, unresolved coverage and updated handoff.
+Read AGENTS.md, CONTEXT.md, toolkit.json and the selected config/profile. Run discover to regenerate STATUS from the current files and evaluation records. Check scope, candidate freshness and unresolved findings before using prior acceptance. Continue the next bounded action with fresh native observations. Preserve user decisions and unrelated work; do not recapture references or change scope silently. Detailed contracts stay in the toolkit and are read on demand.

@@ -50,11 +50,35 @@ export class SimulatorCaptureOperator {
 export async function replayXCTest(options) {
   return withNativeSessionLock(`ios:${options.device}`,()=>replayXCTestSession(options));
 }
+export async function normalizeXCTestCaptures({ journey, outputDir, nativeEnvironment, attachments }) {
+  const entries = JSON.parse(await fs.readFile(path.join(attachments, 'manifest.json'), 'utf8')).flatMap(test => test.attachments || []);
+  const captures = [];
+  for (const step of journey.steps.filter(step => step.capture !== false)) {
+    const find = (prefix, extension) => {
+      const found = entries.filter(entry => entry.suggestedHumanReadableName?.startsWith(prefix) && (!extension || entry.exportedFileName?.endsWith(extension)));
+      if (found.length !== 1) throw new Error(`Expected one native XCTest attachment for ${prefix}; found ${found.length}`);
+      return found[0];
+    };
+    const image = find(`${step.id}-native_`, '.png'), metadata = find(`${step.id}-native-manifest_`);
+    const original = JSON.parse(await fs.readFile(path.join(attachments, metadata.exportedFileName), 'utf8'));
+    const imagePath = path.join(attachments, image.exportedFileName);
+    const manifest = { ...original, environment: { ...journey.environment, platform: journey.platform }, nativeEnvironment,
+      nativeBuild: nativeEnvironment.nativeBuild, journey: { id: journey.id, step: step.id, path: path.join(outputDir, 'journey.json'), sha256: sha256(JSON.stringify(journey)) },
+      expected: step.expected, createdAt: original.createdAt || (Number.isFinite(image.timestamp) ? new Date(image.timestamp * 1000).toISOString() : null),
+      capture: { ...original.capture, path: imagePath, sha256: sha256(await fs.readFile(imagePath)) },
+      provenance: { ...original.provenance, sourceManifest: path.join(attachments, metadata.exportedFileName), resultBundle: path.join(outputDir, 'journey.xcresult') }
+    };
+    const manifestPath = path.join(outputDir, 'states', step.id, 'native-manifest.json');
+    await writeJSON(manifestPath, manifest); captures.push({ stateId: manifest.stateId, manifestPath, imagePath });
+  }
+  return captures;
+}
 async function replayXCTestSession({ project, scheme = 'NativeFixtureIOS', device, journey, outputDir, derivedData }) {
   validateJourney(journey);
   const capabilities=new Set(['observe','capture','originalResolution','reset','tap','click','type','longPress','swipe']);
   for(const capability of journey.requires||[])if(!capabilities.has(capability))throw new UnsupportedCapability(`XCTest ${capability}`);
   for(const step of journey.steps)if(step.stabilization?.animationTime!=null)throw new UnsupportedCapability('XCTest explicit animation time; app-owned time control is required');
+  for(const step of journey.steps)if(step.expected.state || step.expected.fixture)throw new UnsupportedCapability('XCTest app state/fixture property; use expected.assertions with an observed locator property');
   if (!device || device === 'booted') throw new Error('An explicit dedicated simulator UDID is required');
   if (!journey.environment?.disposable) throw new Error('XCTest replay requires disposable fixture data');
   await fs.mkdir(outputDir, { recursive: true });
@@ -70,11 +94,18 @@ async function replayXCTestSession({ project, scheme = 'NativeFixtureIOS', devic
   const targetPaths=[...new Set(targets.map(target=>target.UITargetAppPath).filter(Boolean))];
   if(targetPaths.length!==1)throw new Error('Expected one XCTest target app to record native build identity');
   const targetApp=targetPaths[0].replaceAll('__TESTROOT__',products);
-  const executable=(await run('/usr/bin/plutil',['-extract','CFBundleExecutable','raw','-o','-',path.join(targetApp,'Info.plist')])).trim();
-  const actualBundle=(await run('/usr/bin/plutil',['-extract','CFBundleIdentifier','raw','-o','-',path.join(targetApp,'Info.plist')])).trim();
-  if(actualBundle!==journey.environment.bundleId)throw new Error('Built XCTest target bundle differs from configured native app');
-  nativeEnvironment.binarySha256=sha256(await fs.readFile(path.join(targetApp,executable)));
+  const runnerExecutable=(await run('/usr/bin/plutil',['-extract','CFBundleExecutable','raw','-o','-',path.join(targetApp,'Info.plist')])).trim();
+  const runnerBundle=(await run('/usr/bin/plutil',['-extract','CFBundleIdentifier','raw','-o','-',path.join(targetApp,'Info.plist')])).trim();
+  // A reusable UI-test runner may inspect an installed app, including a system
+  // surface. Its own compiled fixture is never attested as the inspected app.
+  const inspectedApp = runnerBundle === journey.environment.bundleId ? targetApp : (await run('xcrun', ['simctl','get_app_container',device,journey.environment.bundleId,'app'])).trim();
+  const actualBundle=(await run('/usr/bin/plutil',['-extract','CFBundleIdentifier','raw','-o','-',path.join(inspectedApp,'Info.plist')])).trim();
+  const executable=(await run('/usr/bin/plutil',['-extract','CFBundleExecutable','raw','-o','-',path.join(inspectedApp,'Info.plist')])).trim();
+  if(actualBundle!==journey.environment.bundleId)throw new Error('Inspected simulator app bundle differs from configured native app');
+  nativeEnvironment.binarySha256=sha256(await fs.readFile(path.join(inspectedApp,executable)));
   nativeEnvironment.nativeBuild=`${actualBundle}-${nativeEnvironment.binarySha256}`;
+  nativeEnvironment.inspectedBundleId=actualBundle;
+  nativeEnvironment.runner={bundleId:runnerBundle,binarySha256:sha256(await fs.readFile(path.join(targetApp,runnerExecutable)))};
   await writeJSON(path.join(outputDir,'native-environment.json'),nativeEnvironment);
   let modified = 0;
   for (const configuration of data.TestConfigurations ?? []) for (const target of configuration.TestTargets ?? []) {
@@ -97,12 +128,13 @@ async function replayXCTestSession({ project, scheme = 'NativeFixtureIOS', devic
   const attachments = path.resolve(outputDir, 'attachments');
   await run('xcrun', ['xcresulttool', 'export', 'attachments', '--path', resultBundle, '--output-path', attachments]);
   await writeJSON(path.join(outputDir, 'journey.json'), journey);
+  const captures = testFailure ? [] : await normalizeXCTestCaptures({ journey, outputDir, nativeEnvironment, attachments });
   await writeJSON(path.join(outputDir, 'native-manifest.json'), {
     schemaVersion: 1, kind: 'native-capture', authoritative: false, adapter: 'XCTest',
-    journeyId: journey.id, device, environment: journey.environment, nativeEnvironment, attachments, resultBundle,
+    journeyId: journey.id, device, environment: journey.environment, nativeEnvironment, attachments, resultBundle, captures,
     executionStatus: testFailure ? 'failed' : 'complete', acceptanceStatus: 'unevaluated',
     note: 'Original screen captures and AX observations are retained as XCTest attachments. Import validated captures as references separately.'
   });
   if (testFailure) throw testFailure;
-  return { resultBundle, attachments, executionStatus: 'complete' };
+  return { resultBundle, attachments, captures, executionStatus: 'complete' };
 }

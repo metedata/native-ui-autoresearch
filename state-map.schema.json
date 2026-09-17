@@ -752,6 +752,155 @@
             },
             "required": [],
             "additionalProperties": true
+          },
+          "behavior": {
+            "type": "object",
+            "required": [
+              "nativeReplay",
+              "steps"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "nativeReplay": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "nativeStepId",
+                    "actions",
+                    "assertions"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "nativeStepId": {
+                      "type": "string"
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "selector"
+                        ],
+                        "properties": {
+                          "type": {
+                            "enum": [
+                              "click",
+                              "fill"
+                            ]
+                          },
+                          "selector": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "assertions": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "selector",
+                          "expected",
+                          "native"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "selector": {
+                            "type": "string"
+                          },
+                          "expected": {
+                            "type": "object",
+                            "minProperties": 1,
+                            "maxProperties": 1,
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              },
+                              "visible": {
+                                "type": "boolean"
+                              },
+                              "disabled": {
+                                "type": "boolean"
+                              },
+                              "checked": {
+                                "type": "boolean"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "native": {
+                            "type": "object",
+                            "required": [
+                              "locator",
+                              "property"
+                            ],
+                            "properties": {
+                              "locator": {
+                                "type": "object",
+                                "properties": {
+                                  "identifier": {
+                                    "type": "string"
+                                  },
+                                  "role": {
+                                    "type": "string"
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "ancestor": {
+                                    "type": "object"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              "property": {
+                                "enum": [
+                                  "label",
+                                  "value",
+                                  "enabled",
+                                  "selected",
+                                  "hittable",
+                                  "exists"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "additionalProperties": false
@@ -1001,6 +1150,108 @@
     "selectedProfile": {
       "type": "string",
       "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "purpose",
+        "extent",
+        "description",
+        "motion"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "confirmed"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "video",
+            "website",
+            "assets"
+          ]
+        },
+        "extent": {
+          "enum": [
+            "selected",
+            "full-app"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "confirmedBy": {
+          "type": "string"
+        },
+        "motion": {
+          "enum": [
+            "still",
+            "transitions",
+            "interactive"
+          ]
+        },
+        "stateIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "surfaceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "journeyIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outOfScope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "reason"
+            ],
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "type": "string"
+        },
+        "runtimeRoot": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

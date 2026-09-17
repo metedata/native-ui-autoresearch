@@ -1,0 +1,215 @@
+{
+  "name": "iOS Settings — one screen",
+  "mode": "research",
+  "goal": 0.98,
+  "outputDir": "runs",
+  "target": {
+    "baseUrl": "web/index.html",
+    "viewport": {
+      "width": 402,
+      "height": 874,
+      "deviceScaleFactor": 3
+    },
+    "captureAnimations": "disabled",
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "browserChannel": "chrome"
+  },
+  "native": {
+    "platform": "ios",
+    "sourceRoots": [],
+    "fixtures": "fixtures/default.json"
+  },
+  "vision": {
+    "enabled": true,
+    "required": true,
+    "provider": "codex-cli",
+    "command": "codex",
+    "maxFindings": 8,
+    "model": "gpt-5.6-sol"
+  },
+  "dimensions": [
+    {
+      "id": "geometry",
+      "label": "Geometry",
+      "question": "Do bounds, position, spacing, alignment, radii, and clipping match?"
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "question": "Do family, size, weight, line height, wrapping, truncation, and baseline match?"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "question": "Do foreground, surface, border, status, and icon colors match?"
+    },
+    {
+      "id": "iconography",
+      "label": "Iconography",
+      "question": "Do glyph identity, optical size, weight, alignment, and state tint match?"
+    },
+    {
+      "id": "material",
+      "label": "Material",
+      "question": "Do translucency, backdrop influence, blur, tint, shadow, border, and refraction match?"
+    },
+    {
+      "id": "state",
+      "label": "State behavior",
+      "question": "Does this state visibly behave like the same native interaction state and remain consistent with siblings?"
+    }
+  ],
+  "states": [
+    {
+      "id": "settings.main.light",
+      "family": "settings",
+      "level": "screen",
+      "theme": "light",
+      "interaction": "main",
+      "backdrop": "settings-system-background",
+      "fixture": "clean-settings-root",
+      "fixtureHash": "96d93d16ccb8fa4fd4000c65fd05818e4fb5e0056ac44ebde4244ebc94819bfa",
+      "url": "?state=settings.main.light",
+      "selector": "[data-capture-id=settings-screen]",
+      "readySelector": "body[data-ready=true]",
+      "journeyId": "settings-main-screen",
+      "reference": {
+        "kind": "native",
+        "image": "references/settings.main.light.png",
+        "revision": "2026-09-17T15-17-59-338Z-045005a9",
+        "nativeBuild": "com.apple.Preferences-9916b2d3e58ff38ac805174a923576e00d5021141162a44926d6e0d8bc6fcae9"
+      },
+      "nativeSource": [],
+      "capture": {
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "fullContext": true
+      },
+      "assertions": [
+        {
+          "selector": "[data-element-id=\"title\"]",
+          "expected": {
+            "text": "Settings"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"account-title\"]",
+          "expected": {
+            "text": "Apple Account"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.general\"]",
+          "expected": {
+            "text": "General"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.accessibility\"]",
+          "expected": {
+            "text": "Accessibility"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.actionButton\"]",
+          "expected": {
+            "text": "Action Button"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.siri\"]",
+          "expected": {
+            "text": "Apple Intelligence & Siri"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.camera\"]",
+          "expected": {
+            "text": "Camera"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.homeScreen\"]",
+          "expected": {
+            "text": "Home Screen & App Library"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.search\"]",
+          "expected": {
+            "text": "Search"
+          }
+        },
+        {
+          "selector": "[data-element-id=\"label.standBy\"]",
+          "expected": {
+            "text": "StandBy"
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "mode": "binary-only",
+    "nodes": [],
+    "edges": [],
+    "unknowns": [
+      {
+        "id": "beyond-selected-screen",
+        "description": "Other Settings screens and interactions have not been explored; explicitly outside this one-screen scope.",
+        "nodeIds": [
+          "settings-other-screens"
+        ]
+      }
+    ],
+    "acceptance": {
+      "allowUnknowns": false
+    }
+  },
+  "scope": {
+    "status": "confirmed",
+    "confirmedBy": "User request: recreate one screen of a native iOS app, not every state; agent selected Settings.",
+    "purpose": "assets",
+    "extent": "selected",
+    "description": "Main iOS Settings screen in light mode on one iPhone simulator at its initial scroll position. Recreate the visible screen as editable HTML, including system chrome in this fixed frame.",
+    "motion": "still",
+    "stateIds": [
+      "settings.main.light"
+    ],
+    "surfaceIds": [],
+    "journeyIds": [],
+    "outOfScope": [
+      {
+        "description": "Navigation, search results and other Settings screens",
+        "reason": "The requested example is one screen, not every state."
+      },
+      {
+        "description": "Other themes, devices, scrolling states and interactions",
+        "reason": "Outside this fixed screen example."
+      }
+    ]
+  },
+  "sourceRoots": [
+    "assets",
+    "web"
+  ],
+  "export": {
+    "manifest": "assets/manifest.json"
+  },
+  "research": {
+    "implementationRoots": [
+      "assets",
+      "web"
+    ],
+    "maxIterations": 5,
+    "maxMinutes": 15,
+    "maxNonImproving": 2,
+    "minImprovement": 0.001,
+    "maxRegression": 0
+  }
+}

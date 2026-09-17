@@ -2,26 +2,27 @@
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const percentage=value=>Number.isFinite(value)?(value*100).toFixed(2)+"%":"—";
 const stateId=run=>run?.state?.id,runsFor=id=>DATA.runs.filter(run=>stateId(run)===id),latest=id=>runsFor(id).at(-1);
-let selectedState=new URLSearchParams(location.search).get("state")||DATA.states[0]?.id;
+let selectedState=new URLSearchParams(location.search).get("state")||DATA.states.find(state=>state.inScope!==false)?.id||DATA.states[0]?.id;
 let selectedRun=DATA.runs.find(run=>run.id===new URLSearchParams(location.search).get("run"))?.id;
 if(selectedRun)selectedState=stateId(DATA.runs.find(run=>run.id===selectedRun));
 let blinkTimer;
 $("project").textContent=DATA.project;$("generated").textContent="Generated "+new Date(DATA.generatedAt).toLocaleString();
 const graph=DATA.coverage;
 $("coverageSummary").textContent=(graph.dimensions?.state?.verified||0)+" / "+(graph.dimensions?.state?.required||DATA.states.length)+" required states verified";
-$("coverageScope").textContent="Current candidate batch only · "+(graph.unknowns?.length||0)+" known unknowns";
+$("coverageScope").textContent=(DATA.scope?.description||"Declared states")+" · "+(DATA.scope?.purpose||"assets")+" · "+(DATA.scope?.extent||"declared scope")+" · "+(graph.unknowns?.length||0)+" in-scope unknowns · "+(graph.deferredUnknowns?.length||0)+" deferred discoveries";
 for(const family of [...new Set(DATA.states.map(state=>state.family||"unassigned"))].sort())$("family").append(new Option(family,family));
 for(const [kind,d] of Object.entries(graph.dimensions||{}))if(d.total){const item=el("div",null,"coverage-tile");item.append(el("strong",d.verified+" / "+d.required),el("span",kind+" · "+d.blocked+" blocked · "+d.excluded+" excluded"));$("coverageDimensions").append(item);}
 for(const unknown of graph.unknowns||[])$("unknowns").append(el("li",unknown.description||unknown.reason||unknown.id));
-for(const node of graph.nodes||[])if(node.type!=="state"){const row=el("tr");for(const text of [node.id,node.type,node.status,node.blockedReason||node.unverifiedReason||node.exclusion?.reason||""])row.append(el("td",text));$("inventoryRows").append(row);}
+for(const unknown of graph.deferredUnknowns||[])$("unknowns").append(el("li","Outside this scope: "+(unknown.description||unknown.reason||unknown.id),"muted"));
+for(const node of graph.nodes||[])if(node.type!=="state"){const row=el("tr");for(const text of [node.id,node.type,node.inScope===false?"outside scope":node.status,node.blockedReason||node.unverifiedReason||node.exclusion?.reason||""])row.append(el("td",text));$("inventoryRows").append(row);}
 function badge(text,kind){return el("span",text,"badge "+(kind||""));}
 function drawList(){
  const search=$("search").value.toLowerCase(),family=$("family").value,status=$("status").value,evidence=$("evidence").value;
- const shown=DATA.states.filter(state=>{const run=latest(state.id),decision=run?.acceptanceStatus||"missing",kind=run?.evidenceKind||state.reference?.kind||"unknown";return(!search||(state.id+" "+state.family).toLowerCase().includes(search))&&(!family||state.family===family)&&(!status||decision===status)&&(!evidence||kind===evidence);});
+ const shown=DATA.states.filter(state=>{const run=latest(state.id),decision=state.inScope===false?"out-of-scope":run?.acceptanceStatus||"missing",kind=run?.evidenceKind||state.reference?.kind||"unknown";return(!search||(state.id+" "+state.family).toLowerCase().includes(search))&&(!family||state.family===family)&&(!status||decision===status)&&(!evidence||kind===evidence);});
  $("stateList").replaceChildren();
  for(const state of shown){
   const run=latest(state.id),button=el("button",null,"state-row"+(state.id===selectedState?" selected":""));button.type="button";
-  button.append(el("strong",state.id),badge(run?.acceptanceStatus||"missing",run?.acceptanceStatus||"missing"));
+  button.append(el("strong",state.id),badge(state.inScope===false?"outside scope":run?.acceptanceStatus||"missing",state.inScope===false?"":run?.acceptanceStatus||"missing"));
   const label=run?percentage(run.metrics?.score??run.score)+" · "+run.evidenceKind:(state.referenceAvailable?"Reference available · not evaluated":"Reference missing · not evaluated");
   button.append(el("small",label));button.onclick=()=>{selectedState=state.id;selectedRun=null;drawList();drawDetail();};$("stateList").append(button);
  }
@@ -37,7 +38,9 @@ function drawDetail(){
  const head=el("header",null,"detail-head");head.append(el("p",(state.family||"surface")+" / "+(state.level||"state"),"eyebrow"),el("h1",state.id));
  const badges=el("div",null,"badges");badges.append(badge(run?.acceptanceStatus||"missing",run?.acceptanceStatus||"missing"),badge("Evidence: "+(run?.evidenceKind||state.reference?.kind||"unknown")));
  if(run)badges.append(badge("Execution: "+run.executionStatus),badge("Vision: "+(run.vision?.pass===true?"pass":run.vision?.pass===false?"fail":run.vision?.status||"not reviewed"),run.vision?.pass===false?"rejected":""));
+ if(state.inScope===false)badges.append(badge("Outside the current reconstruction scope"));
  head.append(badges);main.append(head);
+ if(!run&&state.inScope===false){main.append(el("p","This discovered state is outside the agreed deliverable. It remains visible and does not count as missing work for this scope.","muted"));return;}
  if(!run){const missing=section("Capture and evaluation required");missing.append(el("p",state.referenceAvailable?"A reference file exists. Its provenance and fidelity have not been evaluated.":"No reference file was found for this required state."),el("p","Missing work stays in the inventory; it does not disappear because no experiment has run.","muted"));main.append(missing);return;}
  const revision=section("Revision and comparison scope"),picker=el("select");picker.setAttribute("aria-label","Run revision");
  for(const item of [...history].reverse()){const opt=new Option((item.label||item.id)+" · "+item.acceptanceStatus+" · "+percentage(item.metrics?.score??item.score),item.id);opt.selected=item.id===run.id;picker.append(opt);}
@@ -69,6 +72,7 @@ function drawDetail(){
  metrics.append(table,el("p","A similarity score is a ranking signal, not a fidelity certificate.","muted"));main.append(metrics);
  const vision=section("Vision review");vision.append(el("p",run.vision?.summary||run.vision?.reason||"No vision review is available."));
  for(const finding of run.vision?.findings||[]){const p=el("p",null,"finding");p.append(badge(finding.severity),el("strong",finding.dimension+" · "+(finding.location||"")),el("span",finding.description),el("small",finding.suggestedFix||""));vision.append(p);}
+ for(const concern of run.vision?.methodologyConcerns||[])vision.append(el("p",(concern.blocking?"Blocking: ":"Observation: ")+concern.description));
  for(const note of run.vision?.methodologyNotes||[])vision.append(el("p",note,"muted"));main.append(vision);
  const human=section("Human review — separate decision record");human.append(el("p","Recording approval does not change source, run metrics, machine acceptance, or export eligibility.","muted"));
  for(const decision of DATA.humanDecisions.filter(item=>item.runId===run.id))human.append(el("p",decision.reviewer+" · "+decision.decision+" · "+decision.note));

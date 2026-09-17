@@ -43,8 +43,14 @@ npm run serve
 
 The server listens only on loopback. Open its printed website URL, or `/examples/video/index.html`. HTTP is required for browser modules; opening an HTML file directly does not provide a supported module-loading environment. No native app, website deployment, or external publishing occurs during export.
 
+## Manifest-declared output
+
+Version-2 asset manifests declare project-relative `files`, `surfaces` and optional `consumers`; see [ASSETS.md](ASSETS.md). Generic exports include those files, the manifest, evaluation evidence and the exact historical scope. They do not require example website/video directories, a packaged player, Node server or Playwright dependency. A surface may be a single module.
+
+The version-1 notice-card manifest remains supported. Its helper server/player files are packaged only when present in that legacy source revision. Acceptance never depends on copying unrelated example files.
+
 ## Consumer verification
 
-The manifest deliberately marks website and video contextual validation separately from the underlying accepted component states. Embedding can change fonts, size, clipping, backdrop and stacking behavior. Acceptance of a component crop does not automatically certify every downstream use.
+Review the exported modules in the intended website/video environment. Embedding can change fonts, scale, clipping, backdrop and stacking. A selected asset's acceptance cannot establish full-app completeness or certify arbitrary downstream uses.
 
-Run `node --test tests/export.test.mjs tests/runtime.test.mjs` from the source repository for packaging, tamper refusal, interactive editing and deterministic video samples. The test suite uses explicitly synthetic native-acceptance fixtures for gate tests; those fixtures are confined to temporary directories and never shipped as real native evidence.
+The export tests include both legacy consumers and an independent generic surface, actual browser rendering and repeated/backward/random time samples. Synthetic acceptance fixtures in those tests are temporary gate tests, not native reference evidence.

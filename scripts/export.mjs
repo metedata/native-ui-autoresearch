@@ -47,6 +47,30 @@ function evaluationRecords(runDir,source){
 }
 export function validateComponentManifest(manifest){
  const errors=[];
+ if(!manifest||typeof manifest!=="object"||Array.isArray(manifest))return ["Asset manifest must be an object"];
+ if(manifest?.schemaVersion===2){
+  const validPath=value=>typeof value==="string"&&value.length>0&&!isAbsolute(value)&&!value.split(/[\\/]/).some(part=>["..",""].includes(part));
+  if(typeof manifest.id!=="string"||!manifest.id)errors.push("Missing asset manifest id");
+  if(!Array.isArray(manifest.files)||!manifest.files.length||manifest.files.some(file=>!validPath(file)))errors.push("Asset files must be nonempty project-relative paths");
+  else if(new Set(manifest.files).size!==manifest.files.length)errors.push("Duplicate asset file paths");
+  if(!Array.isArray(manifest.surfaces)||!manifest.surfaces.length)errors.push("Asset manifest requires surfaces");
+  const ids=new Set();
+  for(const surface of Array.isArray(manifest.surfaces)?manifest.surfaces:[]){
+   if(!surface||typeof surface!=="object"){errors.push("Surface must be an object");continue;}
+   if(typeof surface.id!=="string"||!surface.id||ids.has(surface.id))errors.push("Surface IDs must be nonempty and unique");ids.add(surface.id);
+   for(const key of ["entry",...(surface.stylesheet?["stylesheet"]:[])])if(!validPath(surface[key])||!manifest.files?.includes(surface[key]))errors.push("Surface "+key+" must name a declared file");
+   for(const key of ["states","elements"])if(surface[key]!==undefined&&(!Array.isArray(surface[key])||surface[key].some(value=>typeof value!=="string"||!value)||new Set(surface[key]).size!==surface[key].length))errors.push("Surface "+key+" must contain unique strings");
+  }
+  if(manifest.consumers!==undefined&&!Array.isArray(manifest.consumers))errors.push("Asset consumers must be an array");
+  const consumerIds=new Set();
+  for(const consumer of Array.isArray(manifest.consumers)?manifest.consumers:[]){
+   if(!consumer||typeof consumer!=="object"){errors.push("Consumer must be an object");continue;}
+   if(typeof consumer.id!=="string"||!consumer.id||consumerIds.has(consumer.id)||!validPath(consumer.entry)||!manifest.files?.includes(consumer.entry))errors.push("Consumer requires a unique id and declared entry file");
+   consumerIds.add(consumer.id);
+  }
+  if(manifest.knownMismatches!==undefined&&(!Array.isArray(manifest.knownMismatches)||manifest.knownMismatches.some(value=>typeof value!=="string")))errors.push("Known mismatches must be strings");
+  return errors;
+ }
  if(manifest.schemaVersion!==1)errors.push("Component manifest schemaVersion must be 1");
  for(const key of ["id","version","classification"])if(typeof manifest[key]!=="string"||!manifest[key])errors.push("Missing component manifest "+key);
  if(!["editable-html","editable-svg","embedded-media","documented-approximation"].includes(manifest.classification))errors.push("Invalid component classification");
@@ -90,7 +114,7 @@ export async function exportBundle({config,projectRoot=config.__projectRoot||rep
    const verified=read(verifiedPath);
    if(!verified.accepted||verified.acceptanceStatus!=="accepted"||verified.candidateFingerprint!==candidateFingerprint||verified.configFingerprint!==fingerprint(effectiveConfig)||fingerprint([...(verified.runIds||[])].sort())!==fingerprint(selected.map(run=>run.id).sort()))throw new Error("Verification does not accept this exact revision");
    const baselineId=effectiveConfig.acceptance?.baselineBatch;
-   batch=evaluateBatch({config:effectiveConfig,runs:selected,projectRoot:evaluation.projectRoot,batchId:selected[0].batchId,baselineRuns:baselineId?all.filter(run=>run.batchId===baselineId):[],humanDecisions});
+   batch=evaluateBatch({config:effectiveConfig,runs:selected.map(run=>({...run,runPath:join(runsRoot,run.reportKey,'run.json')})),projectRoot:evaluation.projectRoot,batchId:selected[0].batchId,baselineRuns:baselineId?all.filter(run=>run.batchId===baselineId):[],humanDecisions});
    if(!batch.accepted)throw new Error("Batch acceptance failed: "+batch.reasons.join("; "));
   }
  }else{
@@ -102,9 +126,14 @@ export async function exportBundle({config,projectRoot=config.__projectRoot||rep
  const runtimeRoot=effectiveConfig.export?.runtimeRoot||"runtime",componentPath=effectiveConfig.export?.manifest||join(runtimeRoot,"component-manifest.json");
  const component=read(safePath(bundleRoot,componentPath)),manifestErrors=validateComponentManifest(component);
  if(manifestErrors.length)throw new Error(manifestErrors.join("; "));
- for(const path of [join(runtimeRoot,component.runtime.entry),join(runtimeRoot,component.runtime.stylesheet)])if(!files.some(file=>file.path===path))throw new Error("Runtime entry missing from candidate snapshot: "+path);
- const requiredConsumers=["examples/website/index.html","examples/website/consumer.js","examples/video/index.html","examples/video/composition.js","examples/video/player.js","examples/video/render-frames.mjs","runtime/server.mjs"];
- for(const path of requiredConsumers)if(!files.some(file=>file.path===path))throw new Error("Consumer absent from candidate snapshot: "+path+". Include website and video consumers in implementationRoots.");
+ const generic=component.schemaVersion===2;
+ const declaredFiles=generic?[componentPath,...component.files]:[join(runtimeRoot,component.runtime.entry),...(component.runtime.stylesheet?[join(runtimeRoot,component.runtime.stylesheet)]:[])];
+ for(const path of declaredFiles){
+  safePath(bundleRoot,path);
+  if(!files.some(file=>file.path===path))throw new Error("Declared asset missing from candidate snapshot: "+path);
+ }
+ if(generic)files=files.filter(file=>declaredFiles.includes(file.path));
+ for(const file of files)if(file.path==="export-manifest.json"||file.path==="evidence"||file.path.startsWith("evidence/"))throw new Error("Source file uses reserved export path: "+file.path);
  const tmp=outputDir+".tmp-"+randomUUID();mkdirSync(dirname(outputDir),{recursive:true});mkdirSync(tmp);
  try{
   for(const file of files){const original=safePath(bundleRoot,file.path),target=safePath(tmp,file.path);mkdirSync(dirname(target),{recursive:true});copyFileSync(original,target);if(hashFile(target)!==file.sha256)throw new Error("Source changed during export");}
@@ -114,18 +143,33 @@ export async function exportBundle({config,projectRoot=config.__projectRoot||rep
    for(const file of ["run.json","source.json","config.json","reference.json","metrics.json","vision.json"]){const original=join(runsRoot,run.reportKey,file);if(existsSync(original))copyFileSync(original,join(dir,file));}
    const runRoot=join(runsRoot,run.reportKey);
    const artifacts=new Set([...Object.values(run.artifacts||{}),...(run.capture?.frames||[]).map(frame=>frame.image)].filter(Boolean));
+   if(run.capture?.behavior?.path){
+    artifacts.add(run.capture.behavior.path);
+    const behavior=read(safePath(runRoot,run.capture.behavior.path));
+    for(const step of behavior.steps||[])for(const attachment of [step.beforeImage,step.afterImage])if(attachment?.path)artifacts.add(attachment.path);
+   }
    for(const artifact of artifacts){const original=safePath(runRoot,artifact);if(existsSync(original)&&lstatSync(original).isFile()){const target=safePath(dir,artifact);mkdirSync(dirname(target),{recursive:true});copyFileSync(original,target);}}
   }
   if(batch)writeFileSync(join(tmp,"evidence","batch-acceptance.json"),JSON.stringify(batch,null,2)+"\n");
   if(batch)copyFileSync(join(runsRoot,"batches",selected[0].batchId,"verification.json"),join(tmp,"evidence","verification.json"));
   if(evaluation){for(const file of walk(evaluation.directory,evaluation.directory)){const target=safePath(join(tmp,"evidence"),"evaluation-bundle/"+file.path);mkdirSync(dirname(target),{recursive:true});copyFileSync(safePath(evaluation.directory,file.path),target);}}
   for(const decision of humanDecisions.filter(item=>selected.some(run=>run.id===item.runId))){const path=safePath(tmp,"evidence/"+decision.record);mkdirSync(dirname(path),{recursive:true});copyFileSync(safePath(runsRoot,decision.record),path);}
-  const packagePath=join(repoRoot,"node_modules/playwright/package.json"),playwrightVersion=existsSync(packagePath)?read(packagePath).version:"1.54.1";
-  writeFileSync(join(tmp,"package.json"),JSON.stringify({name:"native-ui-asset-export",private:true,type:"module",scripts:{serve:"node serve.mjs",frames:"node examples/video/render-frames.mjs"},dependencies:{playwright:playwrightVersion}},null,2)+"\n");
-  writeFileSync(join(tmp,"serve.mjs"),'import { serveDirectory } from "./runtime/server.mjs";\nimport {fileURLToPath} from "node:url";\nconst port=Number(process.env.PORT||4173);const server=await serveDirectory(fileURLToPath(new URL(".",import.meta.url)),{port});console.log(server.url+"/examples/website/index.html");\n');
-  writeFileSync(join(tmp,"index.html"),'<!doctype html><meta charset="utf-8"><title>Native UI asset export</title><h1>'+component.id.replace(/[<>&]/g,"")+'</h1><p>'+(draft?"Draft · native fidelity unverified":"Accepted native comparison revision · see exact validation scope")+'</p><p><a href="examples/website/index.html">Website consumer</a> · <a href="examples/video/index.html">Video consumer</a> · <a href="export-manifest.json">Manifest and limitations</a></p>');
+  // Demo helpers remain backward compatible, but an app-owned bundle needs no
+  // particular website, video renderer, runtime directory or package manager.
+  if(!generic){
+   const packagePath=join(repoRoot,"node_modules/playwright/package.json"),playwrightVersion=existsSync(packagePath)?read(packagePath).version:null;
+   const has=path=>files.some(file=>file.path===path),scripts={},dependencies={};
+   if(has("runtime/server.mjs")&&!has("serve.mjs")){
+    scripts.serve="node serve.mjs";
+    writeFileSync(join(tmp,"serve.mjs"),'import { serveDirectory } from "./runtime/server.mjs";\nimport {fileURLToPath} from "node:url";\nconst server=await serveDirectory(fileURLToPath(new URL(".",import.meta.url)),{port:Number(process.env.PORT||4173)});console.log(server.url);\n');
+   }
+   if(has("examples/video/render-frames.mjs")){scripts.frames="node examples/video/render-frames.mjs";if(playwrightVersion)dependencies.playwright=playwrightVersion;}
+   if(!has("package.json"))writeFileSync(join(tmp,"package.json"),JSON.stringify({name:"native-ui-asset-export",private:true,type:"module",scripts,dependencies},null,2)+"\n");
+   if(!has("index.html"))writeFileSync(join(tmp,"index.html"),'<!doctype html><meta charset="utf-8"><title>Native UI asset export</title><h1>'+component.id.replace(/[<>&]/g,"")+'</h1><p>'+(draft?"Draft · native fidelity unverified":"Accepted native comparison revision · see exact validation scope")+'</p><p>'+[...["examples/website/index.html","examples/video/index.html"].filter(has).map(path=>'<a href="'+path+'">'+path+'</a>'),'<a href="export-manifest.json">Manifest and limitations</a>'].join(' · ')+'</p>');
+  }
   const exportFiles=walk(tmp,tmp);
-  const manifest={schemaVersion:1,id:"export-"+candidateFingerprint.slice(0,16)+"-"+(draft?"draft":"accepted"),createdAt:new Date().toISOString(),releaseStatus:draft?"draft":"accepted",candidateFingerprint,sourceSnapshot:source?{candidateFingerprint:source.candidateFingerprint,configSha256:source.configSha256,evaluatorVersion:source.evaluatorVersion}:null,batchId:selected[0]?.batchId||null,runIds:selected.map(run=>run.id),validatedStates:draft?[]:selected.map(run=>({id:run.state.id,compatibilityFingerprint:run.compatibilityFingerprint,environment:run.capture?.environment||source.environment,evidenceKind:run.evidenceKind})),component,consumerValidation:{website:"requires-contextual-validation",video:"requires-contextual-validation"},files:exportFiles,limitations:[...(component.knownMismatches||[]),...(component.material?.limitations||[]),...(draft?["Explicit draft export; no native fidelity acceptance."]:[])]};
+  const consumers=generic?(component.consumers||[]):[...["website","video"].filter(kind=>files.some(file=>file.path===`examples/${kind}/index.html`)).map(kind=>({id:kind,kind,entry:`examples/${kind}/index.html`}))];
+  const manifest={schemaVersion:1,id:"export-"+candidateFingerprint.slice(0,16)+"-"+(draft?"draft":"accepted"),createdAt:new Date().toISOString(),releaseStatus:draft?"draft":"accepted",scope:effectiveConfig.scope?structuredClone(effectiveConfig.scope):null,candidateFingerprint,sourceSnapshot:source?{candidateFingerprint:source.candidateFingerprint,configSha256:source.configSha256,evaluatorVersion:source.evaluatorVersion}:null,batchId:selected[0]?.batchId||null,runIds:selected.map(run=>run.id),validatedStates:draft?[]:selected.map(run=>({id:run.state.id,compatibilityFingerprint:run.compatibilityFingerprint,environment:run.capture?.environment||source.environment,evidenceKind:run.evidenceKind})),component,surfaces:generic?component.surfaces:[{id:component.id,entry:join(runtimeRoot,component.runtime.entry),states:component.states,elements:component.elements}],consumers,consumerValidation:Object.fromEntries(consumers.map(consumer=>[consumer.id,"requires-contextual-validation"])),files:exportFiles,limitations:[...(component.knownMismatches||[]),...(component.material?.limitations||[]),...(draft?["Explicit draft export; no native fidelity acceptance."]:[])]};
   writeFileSync(join(tmp,"export-manifest.json"),JSON.stringify(manifest,null,2)+"\n");
   renameSync(tmp,outputDir);return {outputDir,manifest};
  }catch(error){rmSync(tmp,{recursive:true,force:true});throw error;}

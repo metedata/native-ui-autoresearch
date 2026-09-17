@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "batchId": "2026-09-17T15-32-32-522Z-ad1651fc",
+  "candidateFingerprint": "587b3a18a776d41f059b6b850ef00bafe4b0743b4a4c01756459c365f97980af",
+  "status": "rejected",
+  "acceptanceStatus": "rejected",
+  "accepted": false,
+  "reasons": [
+    "settings.main.light: score 0.92746 is below 0.98.",
+    "Coverage: 1 required coverage item(s) lack verification."
+  ],
+  "states": [
+    {
+      "stateId": "settings.main.light",
+      "status": "rejected",
+      "reasons": [
+        "score 0.92746 is below 0.98."
+      ],
+      "runId": "2026-09-17T15-32-32-522Z-ad1651fc-001-settings.main.light"
+    }
+  ],
+  "coverage": {
+    "schemaVersion": 1,
+    "mode": "binary-only",
+    "batchId": "2026-09-17T15-32-32-522Z-ad1651fc",
+    "candidateFingerprint": "587b3a18a776d41f059b6b850ef00bafe4b0743b4a4c01756459c365f97980af",
+    "nodes": [
+      {
+        "id": "settings.main.light",
+        "type": "state",
+        "stateId": "settings.main.light",
+        "family": "settings",
+        "required": true,
+        "status": "reconstructed",
+        "journeyId": "settings-main-screen",
+        "fixtureId": "clean-settings-root",
+        "reference": {
+          "kind": "native",
+          "image": "references/settings.main.light.png",
+          "revision": "2026-09-17T15-17-59-338Z-045005a9",
+          "nativeBuild": "com.apple.Preferences-9916b2d3e58ff38ac805174a923576e00d5021141162a44926d6e0d8bc6fcae9"
+        },
+        "evidence": [],
+        "declaredStatus": "inferred",
+        "runId": "2026-09-17T15-32-32-522Z-ad1651fc-001-settings.main.light",
+        "acceptanceStatus": "rejected",
+        "executionStatus": "complete",
+        "score": 0.9274577345196584,
+        "inScope": true
+      }
+    ],
+    "edges": [],
+    "unknowns": [],
+    "deferredUnknowns": [
+      {
+        "id": "beyond-selected-screen",
+        "description": "Other Settings screens and interactions have not been explored; explicitly outside this one-screen scope.",
+        "nodeIds": [
+          "settings-other-screens"
+        ]
+      }
+    ],
+    "resolvedUnknowns": [],
+    "dimensions": {
+      "surface": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "component": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "element": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "state": {
+        "total": 1,
+        "outOfScope": 0,
+        "required": 1,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 1,
+        "ratio": 0
+      },
+      "transition": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "context": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "token": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      },
+      "asset": {
+        "total": 0,
+        "outOfScope": 0,
+        "required": 0,
+        "excluded": 0,
+        "optional": 0,
+        "verified": 0,
+        "blocked": 0,
+        "missing": 0,
+        "ratio": null
+      }
+    },
+    "errors": [],
+    "policy": {
+      "allowUnknowns": false
+    },
+    "requestedScope": {
+      "extent": "selected",
+      "motion": "still",
+      "journeyIds": []
+    },
+    "discovery": {
+      "available": false,
+      "source": "configured-states-only"
+    },
+    "journeys": [],
+    "scopeFingerprint": "9c49aa461b26124140b20431d383955d62cf45604098ff92f1883244265089de",
+    "acceptance": {
+      "accepted": false,
+      "status": "unverified",
+      "reasons": [
+        "1 required coverage item(s) lack verification."
+      ],
+      "unresolved": [
+        {
+          "id": "settings.main.light",
+          "type": "state",
+          "status": "reconstructed",
+          "reason": "Verification evidence is missing."
+        }
+      ],
+      "unknownCount": 0
+    }
+  },
+  "runIds": [
+    "2026-09-17T15-32-32-522Z-ad1651fc-001-settings.main.light"
+  ],
+  "configFingerprint": "44f592ff2af7cd5646a232c986fe07c6f27375ca75077f9cc41e76ac00a47a0d",
+  "createdAt": "2026-09-17T15:32:53.132Z"
+}

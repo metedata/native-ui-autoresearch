@@ -89,12 +89,16 @@ export class ComputerUseBridge {
 }
 
 export function flattenElements(elements = [], ancestors = []) {
-  return elements.flatMap(element => [{ ...element, ancestors }, ...flattenElements(element.children, [...ancestors, element])]);
+  return elements.flatMap(element => { const value = { ...element, ancestors }; return [value, ...flattenElements(element.children, [...ancestors, value])]; });
+}
+export function normalizeRole(role) {
+  const name = String(role || '').replace(/^AX/, '');
+  return ({ TextArea: 'textView', Checkbox: 'checkBox', CheckBox: 'checkBox' })[name] || name.charAt(0).toLowerCase() + name.slice(1);
 }
 export function matchesLocator(element, locator) {
   if (!locator || (!locator.identifier && !(locator.role && locator.label))) throw new Error('Locator requires identifier or role and label');
   return (!locator.identifier || element.identifier === locator.identifier) &&
-    (!locator.role || element.role === locator.role) && (!locator.label || element.label === locator.label) &&
+    (!locator.role || normalizeRole(element.role) === normalizeRole(locator.role)) && (!locator.label || element.label === locator.label) &&
     (!locator.ancestor || element.ancestors?.some(item => matchesLocator(item, locator.ancestor)));
 }
 export function locate(observation, locator) {
@@ -109,6 +113,12 @@ export function assertExpected(observation, expected = {}) {
     if (flattenElements(observation.elements).some(element => matchesLocator(element, locator))) throw new Error('Unexpected element remains present');
   }
   if (expected.fixture && observation.fixture !== expected.fixture) throw new Error('Fixture identity does not match');
+  for (const assertion of expected.assertions ?? []) {
+    if (!['value', 'label', 'enabled', 'hittable', 'selected'].includes(assertion.property)) throw new Error(`Unsupported assertion property ${assertion.property}`);
+    const element = locate(observation, assertion.locator);
+    if (!Object.hasOwn(element, assertion.property)) throw new Error(`Observed element does not expose ${assertion.property}`);
+    if (element[assertion.property] !== assertion.equals) throw new Error(`Expected ${assertion.property} ${JSON.stringify(assertion.equals)}, observed ${JSON.stringify(element[assertion.property])}`);
+  }
 }
 export function validateAction(action, observation, { disposable = false, allowedEffects = [] } = {}) {
   const effect = action.effect ?? 'local';

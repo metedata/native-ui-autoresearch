@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "file": "icons/apple-account.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 96,
+        "y": 549,
+        "width": 180,
+        "height": 181
+      },
+      "sha256": "b585a764b3f445c5352ac7c8aea637a98737f9e369bf4274c11f939cdece1988",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/general.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 1176,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "a0dfe8421122f7fbf0e11c8d6e1a2b83c81952682977e54f41132e643bde54ae",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/accessibility.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 1332,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "354a2c6566890cdb3da1c1e665c067cfa8dd02e19f0c974afeec7db6ba127d3b",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/action-button.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 1488,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "fbbdbca5b1a2d7dd09c67b3b80ab135afaedbd28c5bba2bc3bb60a67be0bf34f",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/intelligence.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 1644,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "343456348e9cd9ba424e06f5c341264b119c95f0f98b7fc8d8bf1f048ca899b5",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/camera.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 1800,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "5c9dadac075847c297805551bcd589ce64da72bbb75ab963dd90dfeed0758f84",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/home-screen.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 1956,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "925d46958ac2c59fb68ac54381e8bbcf153907aa1452751db2155567a0f411e9",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/search.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 2112,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "1f7fcc85700f7de86cc8293eeb08c530f91b6897c6f1420ac3654cf3b1ecec6a",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/standby.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 89,
+        "y": 2268,
+        "width": 87,
+        "height": 87
+      },
+      "sha256": "459d81e419fa84da5b3bc034625c7531c9bedc7956737cb5968d0f6cf005f85a",
+      "usage": "Native icon artwork only; text and layout remain HTML. Apple artwork is included as a reference for this educational reconstruction, not licensed under the code MIT license."
+    },
+    {
+      "file": "icons/cellular.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 861,
+        "y": 77,
+        "width": 63,
+        "height": 42
+      },
+      "sha256": "64ba3ae44d7e68a1951e185b4bd5ac423464a4b3914889045195cd2089d65570",
+      "usage": "Native icon artwork only; its surrounding surface and all text are DOM/CSS. Apple artwork excluded from the code MIT license."
+    },
+    {
+      "file": "icons/wifi.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 940,
+        "y": 76,
+        "width": 59,
+        "height": 44
+      },
+      "sha256": "df7cd3b51389d4a720212b1f16850941d9b4708298162b4dfd77bc3af79ddc0b",
+      "usage": "Native icon artwork only; its surrounding surface and all text are DOM/CSS. Apple artwork excluded from the code MIT license."
+    },
+    {
+      "file": "icons/battery.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 1017,
+        "y": 72,
+        "width": 86,
+        "height": 51
+      },
+      "sha256": "130738a02040436a91c0b91d8af704b3b22a83e74be0fca866a242be5854379b",
+      "usage": "Native icon artwork only; its surrounding surface and all text are DOM/CSS. Apple artwork excluded from the code MIT license."
+    },
+    {
+      "file": "icons/chevron.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 1082,
+        "y": 1201,
+        "width": 21,
+        "height": 36
+      },
+      "sha256": "f019030dcd702f0e609e402be09fbe08d4b62ac3e2b79c6e915f409a4bec1696",
+      "usage": "Native icon artwork only; its surrounding surface and all text are DOM/CSS. Apple artwork excluded from the code MIT license."
+    },
+    {
+      "file": "icons/microphone.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 1007,
+        "y": 2433,
+        "width": 52,
+        "height": 66
+      },
+      "sha256": "f2f0bd6081160610dc12674c751a490b9cf789b813b68c99079a4422c0198737",
+      "usage": "Native icon artwork only; its surrounding surface and all text are DOM/CSS. Apple artwork excluded from the code MIT license."
+    },
+    {
+      "file": "icons/magnifier.png",
+      "source": "references/settings.main.light.png",
+      "sourceSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+      "pixelCrop": {
+        "x": 138,
+        "y": 2437,
+        "width": 61,
+        "height": 56
+      },
+      "sha256": "5c9ab26d90a982d455f76670646597ac38f97d451be97643d1f0df92e095bfa1",
+      "usage": "Native icon artwork only; its surrounding surface and all text are DOM/CSS. Apple artwork excluded from the code MIT license."
+    }
+  ]
+}

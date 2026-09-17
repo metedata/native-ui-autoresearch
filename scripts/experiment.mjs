@@ -11,8 +11,11 @@ import { evaluateState,evaluateBatch } from './acceptance.mjs';
 import { validateConfig } from './validate.mjs';
 import { writeReview } from './lib.mjs';
 import { buildReport } from './report.mjs';
+import { scopedStates, scopeIssues } from './scope.mjs';
 
-export async function runExperiment({config,projectRoot=config.__projectRoot,states=config.states,label=null,visionEnabled=config.vision?.enabled===true,batchId=timestampId(),concurrency=1}){
+export async function runExperiment({config,projectRoot=config.__projectRoot,states=scopedStates(config,{projectRoot}),label=null,visionEnabled=config.vision?.enabled===true,batchId=timestampId(),concurrency=1}){
+ const scopeErrors=scopeIssues(config);if(scopeErrors.length)throw new Error(scopeErrors.join('\n'));
+ const allowedStates=new Set(scopedStates(config,{projectRoot}).map(state=>state.id));if(states.some(state=>!allowedStates.has(state.id)))throw new Error('Requested comparison is outside the confirmed scope.');
  const validation=validateConfig(config,{projectRoot});if(!validation.valid)throw new Error(validation.errors.join('\n'));
  if(!states.length)throw new Error('No states configured. Discover native states and import their references first.');
  if(!/^[a-zA-Z0-9._-]+$/.test(batchId))throw new Error('Invalid batch identifier.');

@@ -1,5 +1,7 @@
 # Methodology
 
+Begin with the user-confirmed [scope](SCOPE.md): the intended consumer, selected states and surfaces, and whether motion or interaction matters. The evidence below establishes that declared deliverable; it does not silently expand a video shot into the entire app.
+
 ## Three sources of truth
 
 Screenshot-to-web replication works best when three sources are kept distinct:
@@ -34,7 +36,7 @@ Once an atom is stable, move outward:
 token -> atom -> component -> local stack -> full window -> application flow
 ```
 
-Full-window states remain guardrails throughout the process. Atomic success does not prove spacing and composition.
+Keep the declared parent and context comparisons as guardrails throughout the process. A full-window comparison is required when that window belongs to the agreed scope or a selected asset needs it as a placement guard. Atomic success does not prove spacing and composition.
 
 ## One hypothesis per pass
 
@@ -63,7 +65,7 @@ Deterministic metrics are repeatable but incomplete. Vision review is perceptive
 
 The vision reviewer receives native, HTML, and diff images plus state metadata, native source anchors, a strict schema, and optional metric diagnostics (the default first pass is blind to the aggregate score). It should identify visible deltas in geometry, typography, color, iconography, material, and visible state differences. Behavior and motion require separate replay/sequence evidence.
 
-Vision must also review the experiment itself. A suspicious crop, stale reference, wrong backdrop, or uncontrolled content fixture belongs in `methodologyNotes`, not in a CSS patch.
+Vision must also review the experiment itself. A suspicious crop, stale reference, wrong backdrop, or uncontrolled content fixture belongs in a typed `methodologyConcerns` entry with `blocking:true`, concrete evidence and a resolution. `methodologyNotes` holds explanatory observations. Legacy untyped notes require a fresh review because their severity is ambiguous.
 
 ## Material and glass
 
@@ -97,7 +99,7 @@ Do not use one average as the definition of done. A component is ready when:
 - Every state passes required deterministic thresholds.
 - Vision finds no major or critical visible mismatch.
 - The component behaves consistently across states and backdrops.
-- Parent layout and full-window guardrails have not regressed.
+- Declared parent layout and context guardrails have not regressed.
 - Human review cannot reliably distinguish the recreation at the intended viewing scale.
 
 ## Methodology autoresearch
@@ -117,3 +119,7 @@ Improving the evaluator and source material is part of the work, not an interrup
 ## Executable contracts
 
 The principles above are enforced by schema/reference validation, `verify --batch`, coverage graphs, immutable source/evaluation bundles, the bounded research controller and accepted export. Read [Run artifacts](RUN_ARTIFACTS.md), [Coverage](COVERAGE.md) and [Research](RESEARCH.md). Approved masks retain original images and declare excluded area; they require an explicit acceptance policy and never expand a claim. `calibrate` compares repeated independent native captures and records noise without lowering thresholds automatically.
+
+## Evaluation revision 2.1
+
+Correctness failures and acceptance progress precede visual ranking in the repair controller. Fully opaque comparisons exclude alpha from the weighted aggregate; transparent comparisons retain it, and explicit alpha thresholds remain enforced. New comparisons also hash their native, HTML and diff artifacts so later pixel changes invalidate acceptance. These evaluator changes create a new fingerprint; rerun comparisons rather than interpreting historical percentages under the new formula.

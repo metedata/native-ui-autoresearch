@@ -7,9 +7,23 @@ import { chromium } from "playwright";
 import { resolveFrame } from "../runtime/surface.js";
 import { choreographyAt, timeline } from "../examples/video/composition.js";
 import { serveDirectory } from "../runtime/server.mjs";
+import { registerSurface, mountSurface } from "../runtime/core.js";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const channel=process.env.PLAYWRIGHT_CHANNEL||"chrome";
+
+test("generic registry accepts an app-owned explicit-frame renderer without legacy methods",()=>{
+ let frame,destroyed=false;
+ const unregister=registerSurface("inspector-panel",()=>({ready:async()=>{},render:input=>{frame=structuredClone(input);},destroy:()=>{destroyed=true;}}));
+ const surface=mountSurface({ownerDocument:{}},{surface:"inspector-panel"});
+ surface.render({state:"expanded",props:{title:"An independent app"},time:.25});
+ assert.deepEqual(frame,{state:"expanded",props:{title:"An independent app"},time:.25});
+ assert.equal(surface.setState,undefined);assert.equal(surface.captureContext,undefined);
+ surface.destroy();assert.equal(destroyed,true);unregister();
+ assert.throws(()=>mountSurface({ownerDocument:{}},{surface:"inspector-panel"}),/Unsupported surface/);
+ const remove=registerSurface("incomplete",()=>({ready:async()=>{},destroy:()=>{}}));
+ assert.throws(()=>mountSurface({ownerDocument:{}},{surface:"incomplete"}),/missing render/);remove();
+});
 
 test("timeline resolves boundaries and backward seeks without history",()=>{
  const model={state:"rest",timeline};

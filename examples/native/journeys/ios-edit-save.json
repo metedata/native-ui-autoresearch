@@ -46,6 +46,17 @@
           {
             "identifier": "dismiss-notice"
           }
+        ],
+        "assertions": [
+          {
+            "locator": {
+              "identifier": "edit-notice",
+              "role": "button",
+              "label": "Edit notice"
+            },
+            "property": "enabled",
+            "equals": true
+          }
         ]
       }
     },
@@ -67,6 +78,17 @@
           },
           {
             "identifier": "notice-input"
+          }
+        ],
+        "assertions": [
+          {
+            "locator": {
+              "identifier": "save-notice",
+              "role": "button",
+              "label": "Save"
+            },
+            "property": "enabled",
+            "equals": true
           }
         ]
       }
@@ -90,7 +112,8 @@
         ],
         "absent": [
           {
-            "identifier": "save-notice"
+            "role": "button",
+            "label": "Save"
           }
         ]
       }

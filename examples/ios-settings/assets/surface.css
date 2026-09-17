@@ -1,0 +1,43 @@
+.ios-settings {
+  position: relative; isolation: isolate; width: 402px; height: 874px; overflow: hidden;
+  background: #f2f2f7; color: #000; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px; line-height: 20.333333px; font-weight: 400; letter-spacing: 0;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.ios-settings *, .ios-settings *::before, .ios-settings *::after { box-sizing: border-box; }
+.ios-settings h1, .ios-settings h2, .ios-settings p { margin: 0; }
+.ios-settings svg { display: block; }
+.ios-settings .status-bar { position: absolute; inset: 0 0 auto; height: 62px; }
+.ios-settings .clock { position: absolute; left: 55.666667px; top: 21.333333px; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: 0; }
+.ios-settings .cellular { position: absolute; left: 287px; top: 25.666667px; width: 21px; height: 14px; }
+.ios-settings .wifi { position: absolute; left: 313.333333px; top: 25.333333px; width: 19.666667px; height: 14.666667px; }
+.ios-settings .battery { position: absolute; left: 339px; top: 24px; width: 28.666667px; height: 17px; }
+.ios-settings .navigation { position: absolute; left: 0; top: 62px; width: 402px; height: 106px; }
+.ios-settings h1 { position: absolute; left: 16px; top: 56.666667px; font-size: 34px; line-height: 40.666667px; font-weight: 700; letter-spacing: 0; }
+.ios-settings .account { position: absolute; left: 16px; top: 168px; width: 370px; height: 90.333333px; background: white; border-radius: 28px; }
+.ios-settings .account-art { position: absolute; left: 16px; top: 15px; width: 60px; height: 60.333333px; }
+.ios-settings h2 { position: absolute; left: 84px; top: 15px; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+.ios-settings .account p { position: absolute; left: 84px; top: 39.666667px; width: 236px; font-size: 13px; line-height: 18px; letter-spacing: 0; color: #868686; }
+.ios-settings .chevron { position: absolute; right: 18.333333px; top: 20px; width: 7px; height: 12px; fill: none; stroke: #c7c7cc; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ios-settings .account .chevron { top: 39px; }
+.ios-settings .intelligence { position: absolute; left: 16px; top: 293.333333px; width: 370px; height: 52px; border-radius: 28px; background: #fff; }
+.ios-settings .intelligence span { position: absolute; left: 16px; top: 16.166667px; }
+.ios-settings .settings-group { position: absolute; left: 16px; top: 380.333333px; width: 370px; height: 416px; overflow: hidden; border-radius: 28px; background: #fff; }
+.ios-settings .settings-row { position: relative; width: 370px; height: 52px; }
+.ios-settings .settings-row span { position: absolute; left: 56px; top: 16.166667px; }
+.ios-settings .row-icon { position: absolute; left: 13.666667px; top: 11.666667px; width: 29px; height: 29px; }
+.ios-settings .settings-row:not(:last-child)::after { content: ''; position: absolute; left: 56px; bottom: 0; right: 16px; height: 1px; background: #e8e8e8; }
+.ios-settings .screen-time-group { position: absolute; left: 16px; top: 831.333333px; width: 370px; border-radius: 28px; background: #fff; }
+.ios-settings .bottom-dimming { position: absolute; left: -120px; top: 738px; width: 642px; height: 272px; background: linear-gradient(to bottom, transparent 0, rgba(242,242,247,.01) 15%, rgba(242,242,247,.18) 30%, rgba(242,242,247,.8) 42%, #f2f2f7 64%); pointer-events: none; }
+.ios-settings .toolbar { position: absolute; left: 0; top: 788px; width: 402px; height: 86px; }
+.ios-settings .search-pill { position: absolute; left: 28px; top: 10px; width: 346px; height: 48px; border-radius: 30px; background: #fbfbff; box-shadow: 0 10px 28px 8px rgba(0,0,0,.035), inset 0 0 1px 1px rgba(255,255,255,.9); }
+.ios-settings .magnifier { position: absolute; left: 18px; top: 14.333333px; width: 20.333333px; height: 18.666667px; fill: none; stroke: black; stroke-width: 1.7; stroke-linecap: round; }
+.ios-settings .search-label { position: absolute; left: 46px; top: 14px; font-size: 17px; line-height: 20.333333px; color: #77777b; }
+.ios-settings .microphone { position: absolute; left: 307.666667px; top: 13px; width: 17.333333px; height: 22px; fill: none; stroke: black; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+/* Native text baselines fall between browser line-box rounding steps. */
+.ios-settings .clock { top: 21.666667px; transform: translateY(-.333333px); }
+.ios-settings .settings-row span, .ios-settings .intelligence span { top: 16.5px; transform: translateY(-.333333px); }
+/* Continuous corner profile, measured from the captured panels. */
+@supports (corner-shape: superellipse(1.585)) {
+  .ios-settings .account, .ios-settings .settings-group, .ios-settings .screen-time-group { border-radius: 36px; corner-shape: superellipse(1.585); }
+}

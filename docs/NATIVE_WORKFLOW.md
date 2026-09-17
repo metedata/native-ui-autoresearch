@@ -37,9 +37,11 @@ xcrun simctl boot <dedicated-udid>
 node scripts/native.mjs ios-replay --project examples/native/NativeFixtures.xcodeproj --scheme NativeFixtureIOS --device <dedicated-udid> --journey examples/native/journeys/ios-edit-save.json --output examples/native/captures/ios-run-001
 ```
 
-`ios-replay` builds the UI-test target, writes the journey into a derived `.xctestrun` environment, runs XCTest, and exports screenshots and observations from the `.xcresult`. Each action uses a semantic identifier or role/label. Supported interactions are tap, text entry, long press and directional swipe. Unknown gestures fail. Original device screenshots come from `XCUIScreen.main.screenshot()`, not a scaled Simulator window. XCTest performs semantic readiness assertions and then requires three identical original screenshot hashes within a bounded interval. Changing pixels fail capture; metadata retains the samples. This establishes a stable still, not arbitrary control of OS animation phase.
+`ios-replay` builds the UI-test target, writes the journey into a derived `.xctestrun` environment, runs XCTest, and exports screenshots and observations from the `.xcresult`. Each action uses a semantic identifier or role/label. Supported interactions are tap, text entry, long press and directional swipe. Unknown gestures fail. Original device screenshots come from `XCUIScreen.main.screenshot()`, not a scaled Simulator window. XCTest performs semantic readiness assertions followed by bounded stability checks (full-screen by default; an explicit target is described below). This establishes a stable still, not arbitrary control of OS animation phase. The runner writes a generic manifest for every captured step at `OUTPUT/states/STEP/native-manifest.json`; `OUTPUT/native-manifest.json` indexes those files.
 
 For another app, add `native/ios/NativeJourneyDriver.swift` to its UI-test target and call `replay` with the selected journey. The driver launches only the configured bundle ID. Physical iOS devices can use the same driver through a signed XCTest target and a device destination; the bundled Node runner currently automates **simulator** destinations. Device signing and device test execution have not been validated by this repository's simulator test.
+
+A reusable UI-test runner can also inspect an app already installed on the dedicated simulator. Set `environment.bundleId` to that app, and use binary-only scope when its source is unavailable. The Node runner resolves that bundle's installed executable and records its actual hash separately from the built fixture target. It never uses the fixture binary as the inspected app's build identity. The [one-screen Settings example](VALIDATION-0.3.md#one-full-screen-ios-example) exercises this route without claiming other Settings states or behaviors.
 
 The standalone `simulator-capture` adapter captures native pixels and can install/relaunch an explicitly configured disposable app. It truthfully reports that `simctl` does not expose semantic observation, tapping, hovering or native readiness. Use XCTest or a host computer-use adapter for those operations.
 
@@ -66,9 +68,30 @@ Source-assisted journeys may reset only when `environment.disposable` is true. B
 
 Replay saves the exact journey, before/after semantic observations, every action outcome, original full captures, image hashes, native platform/build metadata when supplied, and stabilization samples. Native foreground access is serialized by a platform/session lock. Failures leave their traces and release the lock. A stale lock after a killed process is an explicit operator-recovery step; it is not silently taken over.
 
-The still-capture loop requires multiple identical samples in a bounded interval. It fails when pixels keep changing. An adapter's decoded-pixel hash can avoid PNG metadata noise; without one, a byte hash is deliberately conservative. Do not resize, align, mask or recapture a different native target merely to improve a score.
+The still-capture loop requires multiple stable samples in a bounded interval. By default it checks the full capture. An explicit `stabilization.target` may select a semantic locator or capture-local logical bounds; readiness then checks that region and stable target bounds while retaining the untouched full screenshots. This does not mask differences during fidelity comparison. An adapter's decoded-pixel hash can avoid PNG metadata noise; without one, a byte hash is deliberately conservative. Do not resize, align, mask or recapture a different native target merely to improve a score.
 
-`native-manifest.json` is capture provenance, distinct from the validated version-2 reference sidecar. Import into the main evaluator only after identifying the exact state, fixture, appearance, source/build, original scale, full context and crop. A derived component crop must keep its origin and safe padding. AX bounds describe accessibility elements; they can exclude decoration or represent merged children and should never silently replace measured painted bounds.
+`native-manifest.json` is capture provenance, distinct from the validated version-2 reference sidecar. Use `node scripts/ui.mjs capture --config PROJECT_CONFIG --manifest NATIVE_MANIFEST --intent STATE_INTENT` to generate the reference sidecar/state record from the actual capture. The intent names `id`, HTML `url`/`selector`, surface/family and any source-observed theme/backdrop/fixture facts missing in the capture. Optional `target:{locator}` or `target:{bounds}` chooses a crop and `padding` preserves effects. A `needs-context` intake record lists missing facts and retains originals without declaring a reference. Conflicting identity or hashes fail. A derived component crop must keep its origin and safe padding. AX bounds describe accessibility elements; they can exclude decoration or represent merged children and should never silently replace measured painted bounds.
+
+For a complete screen, omit `target` and padding. For example, an intent file can contain:
+
+```json
+{
+  "id": "settings.main.light",
+  "family": "settings",
+  "level": "screen",
+  "url": "?state=settings.main.light",
+  "selector": "[data-capture-id=settings-screen]",
+  "readySelector": "body[data-ready=true]"
+}
+```
+
+```sh
+node scripts/ui.mjs capture --config /path/to/project/ui-research.config.json --manifest /path/to/native-output/states/main/native-manifest.json --intent /path/to/state-intent.json
+```
+
+The manifest's observed state ID must agree with the intent. Recording derives the viewport, scale, capture coordinates, fixture identity and reference sidecar from the native evidence; it preserves explicit unknowns. A native locator crop additionally requires the corresponding HTML selector. If context facts are missing, the command exits with a `needs-context` record and leaves the configuration unchanged. Use `--image` only to locate the original screenshot when its recorded location moved, and `--force` only to create a new immutable replacement revision. Existing revisions are retained.
+
+Recording saves portable copies of the original manifest, accessibility observation, journey when available, and untouched original PNG under the project's `references/.records/`. Current reference metadata uses project-relative pointers. Absolute locations in the retained original manifest are historical capture locations, not dependencies that an adopter must recreate. The runtime/OS and inspected binary identity remain inspectable through that retained manifest. An unsupported color space or missing build identity stays explicit rather than being assigned a convenient value. The specialized `import-example.mjs` remains only for the old fixture sample.
 
 ## Compatibility and claims
 
@@ -81,3 +104,7 @@ The still-capture loop requires multiple identical samples in a bounded interval
 | Command adapter | Adapter-declared | Adapter-declared | Adapter-declared | Adapter-declared | Explicit JSON protocol; unknown capabilities fail |
 
 Useful primary references: [ScreenCaptureKit filter geometry](https://developer.apple.com/documentation/screencapturekit/sccontentfilter), [single-frame capture](https://developer.apple.com/documentation/screencapturekit/scscreenshotmanager), [capture configuration](https://developer.apple.com/documentation/screencapturekit/scstreamconfiguration), [XCTest application launch](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication), [native screenshots](https://developer.apple.com/documentation/xcuiautomation/xcuiscreenshot), [SwiftUI accessibility grouping](https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)). Current ScreenCaptureKit APIs were cross-checked with Apple's headers and Context7 before implementation.
+
+## Generic native assertions
+
+Journeys use semantic `present`/`absent` locators and `assertions:[{locator,property,equals}]`. Property names are `value`, `label`, `enabled`, `hittable` and `selected`; an unavailable property fails instead of being assumed false. Values compare exactly, including their type. Ancestor locators disambiguate repeated controls and can themselves contain an ancestor. The same locator rules apply to actions, presence, absence and property assertions. XCTest no longer treats `expected.state` as a notice-card-specific shortcut; use a real locator/property assertion. Existing fixture journeys use that generic path.

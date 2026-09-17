@@ -1,6 +1,6 @@
 {
   "name": "native-ui-autoresearch",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "description": "A repeatable, auditable loop for recreating native app UI states in web code.",
@@ -26,7 +26,8 @@
     "research": "node scripts/research.mjs",
     "export": "node scripts/export.mjs",
     "test:smoke": "node scripts/validate.mjs --strict && node scripts/experiment.mjs --all --no-vision --label smoke-test",
-    "calibrate": "node scripts/calibrate.mjs"
+    "calibrate": "node scripts/calibrate.mjs",
+    "ui": "node scripts/ui.mjs"
   },
   "dependencies": {
     "ajv": "8.20.0",

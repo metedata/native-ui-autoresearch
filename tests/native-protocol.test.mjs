@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { ComputerUseBridge, locate, validateAction, sha256, withNativeSessionLock } from '../scripts/native/protocol.mjs';
+import { ComputerUseBridge, locate, validateAction, sha256, withNativeSessionLock, assertExpected } from '../scripts/native/protocol.mjs';
 import { validateJourney, replayJourney, stableCapture, journeyFromTrace } from '../scripts/native/replay.mjs';
 import { discoverSource, reconcileDiscovery } from '../scripts/native/discovery.mjs';
 import { SimulatorCaptureOperator } from '../scripts/native/ios.mjs';
+import { PNG } from 'pngjs';
 
 const temp = () => fs.mkdtemp(path.join(os.tmpdir(), 'native-protocol-test-'));
 const observation = { id: 'obs-1', coordinateSpace: 'screen-points', screenshot: { sha256: 'fresh' }, elements: [{ identifier: 'panel', children: [{ identifier: 'save', role: 'button', label: 'Save', bounds: { x: 10, y: 10, width: 20, height: 20 } }] }] };
@@ -14,6 +15,15 @@ test('semantic locators preserve ancestor context and reject ambiguity', () => {
   assert.equal(locate(observation, { role: 'button', label: 'Save', ancestor: { identifier: 'panel' } }).identifier, 'save');
   assert.throws(() => locate({ elements: [{ identifier: 'save' }, { identifier: 'save' }] }, { identifier: 'save' }), /2 elements/);
   assert.throws(() => locate(observation, { index: 3 }), /requires identifier/);
+});
+test('generic property assertions and all absent locators share ancestor/role semantics', () => {
+  const observed = { elements: [{ identifier: 'window', children: [{ identifier: 'panel', children: [{ identifier: 'save', role: 'AXButton', label: 'Save', enabled: true, value: 'ready' }] }] }] };
+  const locator = { identifier: 'save', role: 'button', label: 'Save', ancestor: { identifier: 'panel', ancestor: { identifier: 'window' } } };
+  assert.doesNotThrow(() => assertExpected(observed, { assertions: [{ locator, property: 'value', equals: 'ready' }, { locator, property: 'enabled', equals: true }] }));
+  assert.throws(() => assertExpected(observed, { absent: [locator] }), /Unexpected element/);
+  assert.throws(() => assertExpected(observed, { assertions: [{ locator, property: 'value', equals: 'saved' }] }), /Expected value/);
+  assert.throws(() => assertExpected(observed, { assertions: [{ locator, property: 'hittable', equals: true }] }), /does not expose/);
+  assert.throws(() => locate(observed, { ...locator, label: 'Other' }), /0 elements/);
 });
 test('coordinates require a fresh grounded anchor and matching transform', () => {
   const action = { type: 'tap', point: { x: 15, y: 15 }, visualAnchor: { identifier: 'visual-save', observationHash: 'fresh', coordinateSpace: 'screen-points', bounds: { x: 10, y: 10, width: 20, height: 20 } } };
@@ -51,6 +61,21 @@ test('stabilization rejects changing frames and nonoriginal screenshots', async 
   const operator = { capture: async ({ output }) => { await fs.writeFile(output, `frame${frame++}`); return { path: output, originalResolution: true }; } };
   await assert.rejects(stableCapture(operator, directory, { frames: 2, interval: 1, timeout: 10 }), /did not stabilize/);
   await assert.rejects(stableCapture({ capture: async () => ({ originalResolution: false }) }, directory), /original resolution/);
+});
+test('target stabilization tolerates changing context but retains full pixels and checks native bounds', async t => {
+  const directory = await temp(); t.after(() => fs.rm(directory, { recursive: true, force: true })); let frame = 0;
+  const capture = async ({ output }) => {
+    const png = new PNG({ width: 8, height: 6 }); png.data.fill(255); png.data[0] = frame++ % 2 ? 0 : 255;
+    await fs.writeFile(output, PNG.sync.write(png)); return { path: output, originalResolution: true, displayScale: 1, windowBounds: { x: 100, y: 200, width: 8, height: 6 } };
+  };
+  const observe = async () => ({ elements: [{ identifier: 'control', bounds: { x: 102, y: 202, width: 2, height: 2 } }] });
+  const result = await stableCapture({ capture, observe }, directory, { frames: 2, interval: 1, target: { locator: { identifier: 'control' } } });
+  assert.equal(result.stabilization.scope, 'declared-target'); assert.equal(result.stabilization.originalPixelsRetained, true);
+  assert.notEqual(result.stabilization.observations[0].sha256, result.stabilization.observations[1].sha256);
+  assert.equal(PNG.sync.read(await fs.readFile(result.path)).width, 8);
+  let boundsX = 0;
+  await assert.rejects(stableCapture({ capture, observe: async () => ({ elements: [{ identifier: 'control', bounds: { x: 102 + boundsX++ % 2, y: 202, width: 2, height: 2 } }] }) }, directory, { frames: 2, interval: 1, timeout: 30, target: { locator: { identifier: 'control' } } }), /did not stabilize/);
+  await assert.rejects(stableCapture({ capture }, directory, { frames: 2, interval: 1, target: { bounds: { x: 7, y: 0, width: 3, height: 2 } } }), /outside original capture/);
 });
 test('replay keeps native evidence immutable, records assertions and risk failures', async () => {
   const directory = await temp(); let performed = 0;

@@ -47,13 +47,15 @@ test('inventory state declarations remain in scope and unknowns block acceptance
   const graph = buildCoverage({ config: value, projectRoot: root, runs: [run('rest')] });
   assert.equal(graph.dimensions.state.total, 2); assert.equal(graph.unknowns.length, 1); assert.equal(graph.acceptance.accepted, false);
 });
-test('transition verification requires hashed phase/replay evidence, not its ending state', t => {
+test('self-authored hashed success statements cannot verify transitions or arbitrary nodes', t => {
   const root = mkdtempSync(join(tmpdir(), 'coverage-')); t.after(() => rmSync(root, { recursive: true, force: true }));
   const value = { states: [{ id: 'rest' }], coverage: { nodes: [{ id: 'open', type: 'transition', stateId: 'rest', status: 'verified' }] } };
   assert.equal(buildCoverage({ config: value, projectRoot: root, runs: [run('rest')] }).acceptance.accepted, false);
   const record = JSON.stringify({ nodeId: 'open', batchId: 'batch', candidateFingerprint: 'candidate', acceptanceStatus: 'accepted', kind: 'transition-replay' });
   writeFileSync(join(root, 'transition.json'), record); value.coverage.nodes[0].evidence = [{ path: 'transition.json', sha256: digest(record) }];
-  assert.equal(buildCoverage({ config: value, projectRoot: root, runs: [run('rest')] }).acceptance.accepted, true);
+  assert.equal(buildCoverage({ config: value, projectRoot: root, runs: [run('rest')] }).acceptance.accepted, false);
+  value.coverage.nodes[0].type='element';delete value.coverage.nodes[0].stateId;
+  assert.equal(buildCoverage({ config: value, projectRoot: root, runs: [run('rest')] }).acceptance.accepted, false);
   writeFileSync(join(root, 'transition.json'), '{}'); assert.equal(buildCoverage({ config: value, projectRoot: root, runs: [run('rest')] }).acceptance.accepted, false);
 });
 test('empty scope never passes and graph validation catches invalid edges', () => {

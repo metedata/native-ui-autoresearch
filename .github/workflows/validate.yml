@@ -23,6 +23,7 @@ jobs:
       - run: npm run validate -- --strict
       - run: npm run validate -- --config native-macos.config.json --strict
       - run: npm run validate -- --config native-ios.config.json --strict
+      - run: npm run validate -- --config examples/ios-settings/ui-research.config.json --strict
       - run: npm run experiment -- --all --no-vision --label ci-browser-smoke
       - uses: actions/upload-artifact@v4
         if: always()

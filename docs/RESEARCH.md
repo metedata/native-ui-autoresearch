@@ -1,4 +1,6 @@
-# Bounded implementation research
+# Optional bounded implementation research
+
+Use ordinary agent editing in an isolated worktree for the normal discover/capture/compare/export workflow. This controller is for explicitly requested unattended iterations.
 
 The controller makes a concrete visual hypothesis, creates an isolated candidate, evaluates the full declared state batch against fixed native references, and keeps or reverts the candidate. Original implementation files change only when `--promote` is requested and the selected complete batch is accepted.
 
@@ -50,7 +52,7 @@ Only `implementationRoots` may change. Evaluation paths, reference paths, fixtur
 
 The current controller evaluates project-local HTML targets. Build or export a served framework into local files before research. A shared HTTP development server is rejected because it does not isolate candidate code. The capture/evaluation tools separately support served URLs.
 
-The affected-state list is derived from shared dependencies, sibling states and parent guards and saved with each hypothesis. Each candidate still evaluates the whole declared state batch, providing a stronger promotion gate than a partial run. Scores must use matching comparison fingerprints. A missing state, invalid contract, mixed candidate batch, regression beyond the declared tolerance, or lost prior acceptance prevents retaining the candidate.
+The affected-state list is derived from shared dependencies, sibling states and parent guards and saved with each hypothesis. Each candidate still evaluates the whole declared state batch, providing a stronger promotion gate than a partial run. Scores must use matching comparison fingerprints. A missing scoped state, invalid contract, mixed candidate batch, new semantic/geometry/behavior blocker, regression beyond the declared tolerance, or lost prior acceptance prevents retaining the candidate. Subject to those protections, newly accepted states and resolved blocking defects take priority over aggregate score changes; a valid semantic fix may be retained with identical pixels.
 
 Before requesting a coding-agent proposal, the controller saves a ranked mismatch queue. It combines dimension deficits, reviewer severity, uncertainty, dependent-state reuse and optional `state.priority.perceptualImpact` (0.1–5). The provider receives that queue and its evidence. Invalid native provenance, failed capture and invalid comparison contracts become prerequisites to repair outside the implementation loop. A missing vision review remains uncertain; the queue never converts it into an accepted result. With no trustworthy mismatch, the provider is not called.
 

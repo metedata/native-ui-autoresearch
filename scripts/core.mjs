@@ -3,9 +3,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from '
 import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PNG } from 'pngjs';
+import { scopedStates } from './scope.mjs';
 
 export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const EVALUATOR_VERSION = '2.0.0';
+export const EVALUATOR_VERSION = '2.1.0';
 export const camel = key => key.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 export function parseArgs(argv = process.argv.slice(2), allowed) {
   const result = {};
@@ -58,18 +59,19 @@ export function within(root, path) {
   return rel === '' || (!rel.startsWith('..' + '/') && rel !== '..' && !isAbsolute(rel));
 }
 export function selectStates(config, args) {
+  const states = scopedStates(config);
   const requested = args.state ? (Array.isArray(args.state) ? args.state : String(args.state).split(',')) : null;
   if (requested) {
-    const found = requested.map(id => config.states.find(s => s.id === id));
+    const found = requested.map(id => states.find(s => s.id === id));
     if (found.some(s => !s)) throw new Error(`Unknown state: ${requested.filter((_, i) => !found[i]).join(', ')}`);
     return found;
   }
   if (args.family) {
-    const found = config.states.filter(s => s.family === args.family);
+    const found = states.filter(s => s.family === args.family);
     if (!found.length) throw new Error(`Unknown family: ${args.family}`);
     return found;
   }
-  if (args.all) return config.states;
+  if (args.all) return states;
   throw new Error('Choose --state <id>, --family <id>, or --all.');
 }
 export const slug = value => String(value).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');

@@ -1,0 +1,329 @@
+{
+  "score": 0.9274577345196584,
+  "scorePercent": 92.74577345196585,
+  "contract": {
+    "valid": true,
+    "native": {
+      "width": 1206,
+      "height": 2622
+    },
+    "html": {
+      "width": 1206,
+      "height": 2622
+    },
+    "reason": null,
+    "reasons": []
+  },
+  "dimensions": {
+    "score": 1,
+    "widthDelta": 0,
+    "heightDelta": 0
+  },
+  "pixel": {
+    "score": 0.9987701335681116,
+    "mismatchPixels": 3889,
+    "mismatchRatio": 0.0012298664318883589,
+    "threshold": 0.1
+  },
+  "structural": {
+    "score": 0.9919508819906703,
+    "ssim": 0.9919508819906703
+  },
+  "edge": {
+    "mismatchRatio": 0.31551661119981533,
+    "score": 0.6844833888001847,
+    "threshold": 32
+  },
+  "material": {
+    "score": 0.9988414963751768,
+    "meanDelta": 0.5116797714865405,
+    "brightnessDelta": 0.2236880364103624,
+    "worstCells": [
+      {
+        "column": 9,
+        "row": 7,
+        "delta": 4.618990254666732,
+        "brightnessDelta": 2.666767452798524,
+        "actualRgb": [
+          243.42395686353558,
+          243.42395686353558,
+          247.37494960693408
+        ],
+        "referenceRgb": [
+          240.76181717395687,
+          240.76169119129207,
+          244.6990526103608
+        ]
+      },
+      {
+        "column": 0,
+        "row": 7,
+        "delta": 4.376194872766908,
+        "brightnessDelta": 2.52635501355014,
+        "actualRgb": [
+          235.64860264227642,
+          235.52123983739838,
+          240.97728658536585
+        ],
+        "referenceRgb": [
+          233.13912601626015,
+          233.02672764227643,
+          238.40221036585365
+        ]
+      },
+      {
+        "column": 8,
+        "row": 7,
+        "delta": 3.110639259562784,
+        "brightnessDelta": 1.7959164818920879,
+        "actualRgb": [
+          243.55732211247732,
+          243.55631425115905,
+          246.31891251763759
+        ],
+        "referenceRgb": [
+          241.7671336424108,
+          241.76383289659344,
+          244.51383289659344
+        ]
+      },
+      {
+        "column": 6,
+        "row": 7,
+        "delta": 2.708779291685429,
+        "brightnessDelta": 1.5638312168245534,
+        "actualRgb": [
+          248.58801148961902,
+          248.58801148961902,
+          251.4313898407579
+        ],
+        "referenceRgb": [
+          247.03648457972184,
+          247.03467042934892,
+          249.84476416045152
+        ]
+      },
+      {
+        "column": 5,
+        "row": 7,
+        "delta": 2.7061330945929827,
+        "brightnessDelta": 1.5623136856368471,
+        "actualRgb": [
+          248.5876524390244,
+          248.5876524390244,
+          251.4310213414634
+        ],
+        "referenceRgb": [
+          247.03701727642277,
+          247.03498475609757,
+          249.8473831300813
+        ]
+      }
+    ]
+  },
+  "weights": {
+    "pixel": 0.28,
+    "structural": 0.32,
+    "edge": 0.22,
+    "material": 0.18
+  },
+  "masks": {
+    "regions": [],
+    "maskedPixels": 0,
+    "excludedRatio": 0
+  },
+  "alpha": {
+    "applicable": false,
+    "nativeTransparentPixels": 0,
+    "htmlTransparentPixels": 0,
+    "reason": "Both images are fully opaque; alpha is diagnostic only.",
+    "score": 1,
+    "mismatchRatio": 0
+  },
+  "composites": [],
+  "geometry": {
+    "score": 1,
+    "passed": true,
+    "maxDelta": 0,
+    "deltas": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "tolerance": 0.5
+  },
+  "semantic": {
+    "score": 1,
+    "evaluated": 26,
+    "findings": []
+  },
+  "regions": [],
+  "artifactHashes": {
+    "native": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+    "html": "a60e2b73081b200ac947c1e0cf386608725f3753795c374400c86832575c70fb",
+    "diff": "871e8146d724aec42edbfca367f2defff3812679bd8ec29cf02324a89f21e7e7"
+  },
+  "version": "3.0.0",
+  "scoreRole": "diagnostic; acceptance also requires the declared geometry, semantics, regions, review and scope gates",
+  "context": {
+    "score": 0.9274577345196584,
+    "scorePercent": 92.74577345196585,
+    "contract": {
+      "valid": true,
+      "native": {
+        "width": 1206,
+        "height": 2622
+      },
+      "html": {
+        "width": 1206,
+        "height": 2622
+      },
+      "reason": null
+    },
+    "dimensions": {
+      "score": 1,
+      "widthDelta": 0,
+      "heightDelta": 0
+    },
+    "pixel": {
+      "score": 0.9987701335681116,
+      "mismatchPixels": 3889,
+      "mismatchRatio": 0.0012298664318883589,
+      "threshold": 0.1
+    },
+    "structural": {
+      "score": 0.9919508819906703,
+      "ssim": 0.9919508819906703
+    },
+    "edge": {
+      "mismatchRatio": 0.31551661119981533,
+      "score": 0.6844833888001847,
+      "threshold": 32
+    },
+    "material": {
+      "score": 0.9988414963751768,
+      "meanDelta": 0.5116797714865405,
+      "brightnessDelta": 0.2236880364103624,
+      "worstCells": [
+        {
+          "column": 9,
+          "row": 7,
+          "delta": 4.618990254666732,
+          "brightnessDelta": 2.666767452798524,
+          "actualRgb": [
+            243.42395686353558,
+            243.42395686353558,
+            247.37494960693408
+          ],
+          "referenceRgb": [
+            240.76181717395687,
+            240.76169119129207,
+            244.6990526103608
+          ]
+        },
+        {
+          "column": 0,
+          "row": 7,
+          "delta": 4.376194872766908,
+          "brightnessDelta": 2.52635501355014,
+          "actualRgb": [
+            235.64860264227642,
+            235.52123983739838,
+            240.97728658536585
+          ],
+          "referenceRgb": [
+            233.13912601626015,
+            233.02672764227643,
+            238.40221036585365
+          ]
+        },
+        {
+          "column": 8,
+          "row": 7,
+          "delta": 3.110639259562784,
+          "brightnessDelta": 1.7959164818920879,
+          "actualRgb": [
+            243.55732211247732,
+            243.55631425115905,
+            246.31891251763759
+          ],
+          "referenceRgb": [
+            241.7671336424108,
+            241.76383289659344,
+            244.51383289659344
+          ]
+        },
+        {
+          "column": 6,
+          "row": 7,
+          "delta": 2.708779291685429,
+          "brightnessDelta": 1.5638312168245534,
+          "actualRgb": [
+            248.58801148961902,
+            248.58801148961902,
+            251.4313898407579
+          ],
+          "referenceRgb": [
+            247.03648457972184,
+            247.03467042934892,
+            249.84476416045152
+          ]
+        },
+        {
+          "column": 5,
+          "row": 7,
+          "delta": 2.7061330945929827,
+          "brightnessDelta": 1.5623136856368471,
+          "actualRgb": [
+            248.5876524390244,
+            248.5876524390244,
+            251.4310213414634
+          ],
+          "referenceRgb": [
+            247.03701727642277,
+            247.03498475609757,
+            249.8473831300813
+          ]
+        }
+      ]
+    },
+    "weights": {
+      "pixel": 0.28,
+      "structural": 0.32,
+      "edge": 0.22,
+      "material": 0.18
+    },
+    "masks": {
+      "regions": [],
+      "maskedPixels": 0,
+      "excludedRatio": 0
+    },
+    "alpha": {
+      "applicable": false,
+      "nativeTransparentPixels": 0,
+      "htmlTransparentPixels": 0,
+      "reason": "Both images are fully opaque; alpha is diagnostic only.",
+      "score": 1,
+      "mismatchRatio": 0
+    },
+    "composites": [],
+    "geometry": {
+      "score": null,
+      "reason": "No corresponding native layout bounds."
+    },
+    "semantic": {
+      "score": null,
+      "evaluated": 0,
+      "findings": []
+    },
+    "regions": [],
+    "artifactHashes": {
+      "native": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e",
+      "html": "a60e2b73081b200ac947c1e0cf386608725f3753795c374400c86832575c70fb",
+      "diff": "871e8146d724aec42edbfca367f2defff3812679bd8ec29cf02324a89f21e7e7"
+    },
+    "version": "3.0.0",
+    "scoreRole": "diagnostic; acceptance also requires the declared geometry, semantics, regions, review and scope gates"
+  }
+}

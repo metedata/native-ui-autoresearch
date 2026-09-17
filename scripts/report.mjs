@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { loadConfig, parseArgs, repoRoot } from "./lib.mjs";
 import { buildCoverage } from "./coverage.mjs";
+import { scopeSummary, scopedStates } from "./scope.mjs";
 
 const toolRoot=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const readJson=path=>JSON.parse(readFileSync(path,"utf8"));
@@ -58,14 +59,15 @@ export function collectHumanDecisions(outputDir,runs){
 export async function buildReport({config,outputDir,projectRoot=repoRoot}){
  mkdirSync(outputDir,{recursive:true});
  const runs=collectRuns(outputDir),coverage=buildCoverage({config,runs,projectRoot});
- const states=(config.states||[]).map(state=>({...state,referenceAvailable:!!state.reference?.image&&existsSync(resolve(projectRoot,state.reference.image))}));
+ const inScope=new Set(scopedStates(config,{projectRoot}).map(state=>state.id));
+ const states=(config.states||[]).map(state=>({...state,inScope:inScope.has(state.id),referenceAvailable:!!state.reference?.image&&existsSync(resolve(projectRoot,state.reference.image))}));
  const stateIds=new Set(states.map(state=>state.id));
- for(const node of coverage.nodes||[])if(node.type==="state"&&!stateIds.has(node.stateId||node.id)){states.push({id:node.stateId||node.id,family:node.family||"discovered",level:"state",referenceAvailable:!!node.referenceAvailable});stateIds.add(node.stateId||node.id);}
+ for(const node of coverage.nodes||[])if(node.type==="state"&&!stateIds.has(node.stateId||node.id)){states.push({id:node.stateId||node.id,family:node.family||"discovered",level:"state",inScope:node.inScope!==false,referenceAvailable:!!node.referenceAvailable});stateIds.add(node.stateId||node.id);}
  for(const run of runs)if(run.state?.id&&!states.some(state=>state.id===run.state.id))states.push({...run.state,legacy:true});
- const data={project:config.name,goal:config.goal,generatedAt:new Date().toISOString(),states,runs,coverage,humanDecisions:collectHumanDecisions(outputDir,runs)};
+ const data={scope:scopeSummary(config,{projectRoot}),project:config.name,goal:config.goal,generatedAt:new Date().toISOString(),states,runs,coverage,humanDecisions:collectHumanDecisions(outputDir,runs)};
  const serialized=JSON.stringify(data).replaceAll("<","\\u003c").replaceAll("\u2028","\\u2028").replaceAll("\u2029","\\u2029");
  const css=readFileSync(join(toolRoot,"runtime/gallery.css"),"utf8"),client=readFileSync(join(toolRoot,"runtime/gallery.js"),"utf8");
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(config.name)+' — evidence gallery</title><style>'+css+'</style></head><body><header class="topbar"><strong id="project"></strong><small id="generated"></small></header><section class="coverage"><div class="coverage-top"><strong id="coverageSummary"></strong><p id="coverageScope" class="muted"></p></div><details><summary>Coverage dimensions, discovered surfaces, and unknowns</summary><div id="coverageDimensions"></div><ul id="unknowns"></ul><table><tbody id="inventoryRows"></tbody></table></details></section><div class="layout"><aside><div class="filters"><input id="search" aria-label="Search states" placeholder="Search states"><select id="family" aria-label="Family"><option value="">All families</option></select><select id="status" aria-label="Acceptance"><option value="">All decisions</option><option>accepted</option><option>rejected</option><option>unverified</option><option>missing</option></select><select id="evidence" aria-label="Evidence"><option value="">All evidence</option><option>native</option><option>demo-seed</option><option>context-only</option><option>unknown</option></select></div><div id="stateList"></div></aside><main id="detail"></main></div><script>const DATA='+serialized+';\n'+client+'</script></body></html>';
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(config.name)+' — evidence gallery</title><style>'+css+'</style></head><body><header class="topbar"><strong id="project"></strong><small id="generated"></small></header><section class="coverage"><div class="coverage-top"><strong id="coverageSummary"></strong><p id="coverageScope" class="muted"></p></div><details><summary>Coverage dimensions, discovered surfaces, and unknowns</summary><div id="coverageDimensions"></div><ul id="unknowns"></ul><table><tbody id="inventoryRows"></tbody></table></details></section><div class="layout"><aside><div class="filters"><input id="search" aria-label="Search states" placeholder="Search states"><select id="family" aria-label="Family"><option value="">All families</option></select><select id="status" aria-label="Acceptance"><option value="">All decisions</option><option>accepted</option><option>rejected</option><option>unverified</option><option>missing</option><option value="out-of-scope">outside scope</option></select><select id="evidence" aria-label="Evidence"><option value="">All evidence</option><option>native</option><option>demo-seed</option><option>context-only</option><option>unknown</option></select></div><div id="stateList"></div></aside><main id="detail"></main></div><script>const DATA='+serialized+';\n'+client+'</script></body></html>';
  const outputPath=join(outputDir,"index.html");writeFileSync(outputPath,html);return outputPath;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

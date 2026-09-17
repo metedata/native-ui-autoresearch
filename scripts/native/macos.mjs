@@ -30,7 +30,12 @@ export class MacOSOperator {
   waitForState({ expected, ...options }) { return waitForExpected(this, expected, options); }
   async capture(params) {
     const result = await this.invoke('capture', { windowTitle: this.windowTitle, ...params });
-    result.sha256 = sha256(await fs.readFile(result.path)); return result;
+    result.sha256 = sha256(await fs.readFile(result.path));
+    if (result.executablePath) {
+      result.binarySha256 = sha256(await fs.readFile(result.executablePath));
+      result.nativeBuild = `${this.bundleId}-${result.binarySha256}`;
+    }
+    return result;
   }
   record() { throw new UnsupportedCapability('passive event recording; use explicit exploration traces'); }
 }

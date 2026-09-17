@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import { ssim } from "ssim.js";
-import { readPng } from "./core.mjs";
+import { readPng, hashFile } from "./core.mjs";
 function opaqueCanvas(width, height) {
   const png = new PNG({ width, height });
   for (let index = 0; index < png.data.length; index += 4) {
@@ -154,11 +154,14 @@ function basicComparison({ nativePath, htmlPath, diffPath, threshold = 0.1 }) {
 }
 
 function alphaMetrics(native, html) {
-  if(native.width!==html.width||native.height!==html.height)return {score:0,mismatchRatio:1};
+  const transparentPixels = image => { let count=0; for(let i=3;i<image.data.length;i+=4)if(image.data[i]<255)count++; return count; };
+  const nativeTransparentPixels=transparentPixels(native),htmlTransparentPixels=transparentPixels(html),applicable=nativeTransparentPixels>0||htmlTransparentPixels>0;
+  const relevance={applicable,nativeTransparentPixels,htmlTransparentPixels,reason:applicable?'Transparency is present in the reference or reconstruction.':'Both images are fully opaque; alpha is diagnostic only.'};
+  if(native.width!==html.width||native.height!==html.height)return {...relevance,score:0,mismatchRatio:1};
   let delta=0,mismatched=0;
   for(let i=3;i<native.data.length;i+=4){const d=Math.abs(native.data[i]-html.data[i]);delta+=d;if(d>1)mismatched++;}
   const pixels=native.width*native.height;
-  return {score:1-delta/(pixels*255),mismatchRatio:mismatched/pixels};
+  return {...relevance,score:1-delta/(pixels*255),mismatchRatio:mismatched/pixels};
 }
 function composite(png, background) {
   const output=new PNG({width:png.width,height:png.height});
@@ -218,7 +221,7 @@ export function compareScreenshots(options){
   }
   const metrics=basicComparison(comparisonOptions);
   metrics.masks={regions:masks,maskedPixels,excludedRatio:maskedPixels/(native.width*native.height)};
-  metrics.alpha=alphaMetrics(native,html);metrics.composites=colorComposites(native,html);
+  metrics.alpha=alphaMetrics(native,html);metrics.composites=metrics.alpha.applicable?colorComposites(native,html):[];
   metrics.geometry=geometryMetrics(referenceMetadata?.capture?.logicalBounds,capture?.bounds,geometryTolerance);
   metrics.semantic=semanticMetrics(referenceMetadata?.capture,capture,state.expected);
   metrics.regions=[];
@@ -231,10 +234,12 @@ export function compareScreenshots(options){
     const result=basicComparison({nativePath:nPath,htmlPath:hPath,diffPath:join(dirname(diffPath),`region-${region.id}-diff.png`),threshold:options.threshold});
     metrics.regions.push({id:region.id,kind:region.kind,required:region.required!==false,thresholds:region.thresholds||{},...result,alpha:alphaMetrics(n,h)});
   }
-  metrics.weights={pixel:0.25,structural:0.28,edge:0.18,material:0.14,alpha:0.15};
+  metrics.weights=metrics.alpha.applicable?{pixel:0.25,structural:0.28,edge:0.18,material:0.14,alpha:0.15}:{pixel:0.28,structural:0.32,edge:0.22,material:0.18};
   metrics.score=metrics.contract.valid?Object.entries(metrics.weights).reduce((sum,[key,w])=>sum+w*metrics[key].score,0):0;
   metrics.scorePercent=metrics.score*100;
-  metrics.version='2.0.0';
+  metrics.artifactHashes={native:hashFile(nativePath),html:hashFile(htmlPath),diff:hashFile(diffPath)};
+  metrics.version='3.0.0';
+  metrics.scoreRole='diagnostic; acceptance also requires the declared geometry, semantics, regions, review and scope gates';
   return metrics;
 }
 export function compareMotionGeometry(nativeFrames,htmlFrames,{tolerance=0.5}={}){
@@ -278,9 +283,9 @@ export function compareSequence({nativeFrames,htmlFrames,outputDir}){
   if(!nativeFrames?.length||nativeFrames.length!==htmlFrames?.length)return {score:null,valid:false,reason:'Paired native and HTML frame sequences are required.',frames:[]};
   const frames=nativeFrames.map((native,index)=>{
     const html=htmlFrames[index];
-    if(!Number.isFinite(native.time)||!Number.isFinite(html.time)||native.time<0||html.time<0||Math.abs(native.time-html.time)>1e-6)return {time:native.time,score:0,valid:false,reason:'Frame phases differ or are invalid.'};
+    if(!Number.isFinite(native.time)||!Number.isFinite(html.time)||native.time<0||html.time<0||(index>0&&native.time<=nativeFrames[index-1].time)||Math.abs(native.time-html.time)>1e-6)return {time:native.time,score:0,valid:false,reason:'Frame phases differ or are invalid.'};
     const result=compareScreenshots({nativePath:native.image,htmlPath:html.image,diffPath:join(outputDir,`temporal-${index}-diff.png`)});
-    return {time:native.time,score:result.score,valid:result.contract.valid};
+    return {time:native.time,score:result.score,valid:result.contract.valid,native:{image:relative(outputDir,native.image),sha256:hashFile(native.image)},html:{image:relative(outputDir,html.image),sha256:hashFile(html.image)}};
   });
   return {score:Math.min(...frames.map(f=>f.score)),valid:frames.every(f=>f.valid),frames,motionGeometry:compareMotionGeometry(nativeFrames,htmlFrames)};
 }

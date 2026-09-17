@@ -1,0 +1,40 @@
+{
+  "status": "reviewed",
+  "provider": "codex-cli",
+  "model": "gpt-5.6-sol",
+  "overallScore": 0.997,
+  "pass": true,
+  "summary": "The HTML recreation is visually indistinguishable from the native reference at normal viewing scale. Geometry, typography, colors, materials, and visible state all match. The deterministic diff exposes only sparse edge-level rasterization differences, primarily around icons and a few glyph contours.",
+  "findings": [
+    {
+      "severity": "minor",
+      "dimension": "iconography",
+      "location": "Status bar and settings-row icons",
+      "description": "Several glyph edges have tiny pixel-level differences despite matching in identity, size, tint, and placement.",
+      "suggestedFix": "If exact pixel parity is required, align the icon rendering pipeline, source scale, and antialiasing settings with the native capture. No geometric adjustment is visibly warranted.",
+      "confidence": 0.93,
+      "evidence": "The diff contains thin red contours around the Wi-Fi/battery indicators and the General, Accessibility, Action Button, Siri, Camera, Home Screen, Search, and StandBy icons; the paired screenshots otherwise appear identical."
+    },
+    {
+      "severity": "minor",
+      "dimension": "typography",
+      "location": "StandBy row and partially visible Screen Time row",
+      "description": "Sparse glyph-edge differences suggest slightly different text antialiasing or compositing at the lower portion of the screen.",
+      "suggestedFix": "Match the native text rasterization and compositing environment; retain the current font metrics and positioning, which visibly align.",
+      "confidence": 0.78,
+      "evidence": "The diff shows small red fragments around “StandBy” and the clipped “Screen Time” text, without a visible baseline, size, wrapping, or spacing shift in the source images."
+    }
+  ],
+  "nextFixes": [
+    "Preserve the current layout and styling; investigate only renderer-scale and antialiasing parity if deterministic pixel equality is required.",
+    "Re-run the same-state comparison under an identical browser/device-pixel-ratio and font-rendering environment."
+  ],
+  "methodologyNotes": [
+    "Assessment was made independently from the visible native, HTML, and deterministic diff images.",
+    "The native-context and context images corroborate that the compared crop, backdrop, and visible state are aligned.",
+    "Sparse diff marks are concentrated on high-contrast edges and do not reveal a coherent positional or dimensional offset."
+  ],
+  "methodologyConcerns": [],
+  "cacheKey": "e39c52237bc63050094a154ece18f2f20e3c06339959fdc4af84a42c946c99ad",
+  "cached": false
+}

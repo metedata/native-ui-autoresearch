@@ -7,6 +7,7 @@ import { chromium, firefox, webkit } from 'playwright';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import { fingerprint, repoRoot, resolveTargetUrl, within, writeJson } from './core.mjs';
+import { recordBehavior } from './behavior.mjs';
 
 export async function serveProject(projectRoot, forbidden = []) {
   const root = realpathSync(projectRoot);
@@ -158,7 +159,23 @@ export async function captureState({ config, state, outputPath, session, project
       frames.push({time,image:file,elements});
     }
     if(frames.length)writeJson(join(dirname(outputPath),'timeline.json'),{phase,frames});
+    let behavior=null;
+    if(state.behavior){
+      // Replay starts at the declared route in a new page, independently of the
+      // still/timeline seeks above. Its first step asserts the native baseline.
+      const behaviorPage=await context.newPage();behaviorPage.setDefaultTimeout(config.target.timeoutMs||15000);
+      behaviorPage.on('pageerror',error=>errors.push(error.message));
+      try{
+        if(config.target.frozenTime)await behaviorPage.clock.setFixedTime(new Date(config.target.frozenTime));
+        await behaviorPage.addInitScript(seed=>{let n=seed;Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};},parseInt(fingerprint(config.target.seed??1).slice(0,8),16));
+        await behaviorPage.goto(url,{waitUntil:'load'});
+        if(state.readySelector)await behaviorPage.locator(state.readySelector).waitFor({state:'visible'});
+        await behaviorPage.evaluate(async({name,timeout})=>{if(window[name]?.ready){let timer;try{await Promise.race([window[name].ready(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Behavior ready() exceeded deadline')),timeout);})]);}finally{clearTimeout(timer);}}},{name:global,timeout:config.target.timeoutMs||15000});
+        const referencePath=resolve(projectRoot,state.reference.metadata||`${state.reference.image}.json`);
+        behavior=await recordBehavior({page:behaviorPage,state,projectRoot,outputDir:dirname(outputPath),referenceMetadata:JSON.parse(readFileSync(referencePath,'utf8')),timeout:config.target.timeoutMs||5000});
+      }finally{await behaviorPage.close();}
+    }
     if(errors.length)throw new Error(`Browser errors: ${errors.join('; ')}`);
-    return {url:resolveTargetUrl(config,state),bounds,cropBounds:clip,padding,viewport,phase,fixture:state.fixture||'demo-v2',environment:{platform:'web',os:`${os.platform()} ${os.release()}`,browser:`${session.engine} ${session.browser.version()}`,theme:state.theme,interaction:state.interaction,backdrop:state.backdrop,displayScale:viewport.deviceScaleFactor,locale:config.target.locale||'en-US',colorSpace:config.target.colorSpace||'srgb',accessibility:observed.accessibility,fontInventory:observed.fonts},runtime:observed.runtime,elements:observed.elements,semantics:{assertions:checks,passed:checks.every(c=>c.passed),bodyState:observed.bodyState},stabilization:{stable:true,samples:samples+1,consecutive,maxDifference},contextPath,parentPath,parentBounds,frames};
+    return {url:resolveTargetUrl(config,state),bounds,cropBounds:clip,padding,viewport,phase,fixture:state.fixture||'demo-v2',environment:{platform:'web',os:`${os.platform()} ${os.release()}`,browser:`${session.engine} ${session.browser.version()}`,theme:state.theme,interaction:state.interaction,backdrop:state.backdrop,displayScale:viewport.deviceScaleFactor,locale:config.target.locale||'en-US',colorSpace:config.target.colorSpace||'srgb',accessibility:observed.accessibility,fontInventory:observed.fonts},runtime:observed.runtime,elements:observed.elements,semantics:{assertions:checks,passed:checks.every(c=>c.passed),bodyState:observed.bodyState},stabilization:{stable:true,samples:samples+1,consecutive,maxDifference},contextPath,parentPath,parentBounds,frames,behavior};
   } finally {if(context)await context.close();if(own)await session.close();}
 }

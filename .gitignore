@@ -8,8 +8,12 @@ test-results/
 **/xcuserdata/
 *.xcresult/
 examples/native/captures/
-runs/**
+**/runs/**
 !runs/.gitkeep
 exports/
 artifacts/
 computer-use-session/
+
+examples/*/STATUS*.json
+examples/*/STATUS*.md
+examples/*/doctor.json

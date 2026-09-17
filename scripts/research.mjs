@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { args, contained, digest, isMain, readJson, safePath, stableJson, walkFiles, writeJson } from './automation/io.mjs';
 import { affectedStates, loadRunRecords } from './coverage.mjs';
 import { loadConfig } from './core.mjs';
+import { scopedStates, scopeIssues } from './scope.mjs';
 
 const toolkitRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EXCLUDED = new Set(['.git', 'node_modules', 'DerivedData', '.build', '.worktrees', '.backups', '.research', 'runs']);
@@ -106,34 +107,78 @@ export function applyProposal({ proposal, candidateRoot, implementationRoots = [
   return patch;
 }
 
-/** Compare every required state against fixed baseline and the current best, never cherry-pick runs. */
+/** Stable blocker identities prevent a visual gain from trading away correct behavior. */
+function correctnessBlockers(run) {
+  const blockers = new Set(); const metrics = run.metrics || {};
+  if (run.executionStatus !== 'complete') blockers.add('execution');
+  if (metrics.contract?.valid !== true) blockers.add('comparison-contract');
+  if (metrics.geometry?.passed === false) blockers.add('geometry');
+  if (metrics.semantic?.score === 0) {
+    const findings = metrics.semantic.findings || [];
+    if (!findings.length) blockers.add('semantic');
+    for (const finding of findings) blockers.add(`semantic:${finding.element || finding.selector || finding.id || finding.kind || ''}:${finding.reason || finding.type || 'assertion'}`);
+  }
+  if (metrics.temporal?.valid === false) blockers.add('temporal-contract');
+  const motion = metrics.temporal?.motionGeometry;
+  if (motion?.status === 'rejected' || motion?.valid === false) blockers.add('motion-geometry');
+  for (const assertion of run.capture?.semantics?.assertions || []) if (assertion.passed === false) blockers.add(`behavior:${assertion.selector || assertion.id || assertion.type || 'assertion'}`);
+  if (run.vision?.status === 'reviewed') {
+    if (run.vision.pass === false) blockers.add('vision-rejected');
+    for (const concern of run.vision.methodologyConcerns || []) if (concern.blocking) blockers.add(`methodology:${concern.category}`);
+    for (const finding of run.vision.findings || []) if (['major', 'critical'].includes(finding.severity)) blockers.add(`vision:${finding.dimension}:${finding.location}`);
+  }
+  return blockers;
+}
+function failureCount(run) {
+  return Array.isArray(run.acceptance?.failures) ? run.acceptance.failures.length : run.acceptanceStatus === 'rejected' ? 1 : 0;
+}
+
+/** Correctness and acceptance progress precede the visual tie-breaker, within the explicit regression budget. */
 export function compareCandidate({ baseline, best, candidate, requiredStateIds, minImprovement = 0.001, maxRegression = 0 }) {
-  const reasons = []; const maps = [baseline, best, candidate].map(result => new Map((result.runs || []).map(run => [run.state?.id || run.stateId, run])));
-  let improvement = 0; let compared = 0;
-  const candidates = new Set((candidate.runs || []).map(run => run.candidateFingerprint));
-  const batches = new Set((candidate.runs || []).map(run => run.batchId));
+  const reasons = []; const lists = [baseline, best, candidate].map(result => result.runs || []);
+  const batchAccepted = value => value.acceptance?.accepted === true && value.acceptance?.acceptanceStatus === 'accepted';
+  const acceptedBatchGain = Number(batchAccepted(candidate)) - Number(batchAccepted(best));
+  const verifiedCoverage = value => new Set([...(value.acceptance?.coverage?.nodes || []).filter(node => node.inScope !== false && node.required !== false && node.status === 'verified').map(node => `node:${node.id}`), ...(value.acceptance?.coverage?.journeys || []).filter(journey => journey.status === 'verified' && journey.behaviorVerified).map(journey => `journey:${journey.id}`)]);
+  const previousCoverage = verifiedCoverage(best), currentCoverage = verifiedCoverage(candidate);
+  const verifiedCoverageGain = [...currentCoverage].filter(id => !previousCoverage.has(id)).length;
+  for (const id of previousCoverage) if (!currentCoverage.has(id)) reasons.push(`Previously verified coverage lost proof (${id}).`);
+  if ((batchAccepted(best) || batchAccepted(baseline)) && !batchAccepted(candidate)) reasons.push('A previously accepted batch lost acceptance.');
+  let improvement = 0; let compared = 0; let acceptedGain = 0; let resolvedBlockers = 0; let resolvedFailures = 0; let resolvedUnknowns = 0;
+  const candidates = new Set(lists[2].map(run => run.candidateFingerprint));
+  const batches = new Set(lists[2].map(run => run.batchId));
   if (candidates.size !== 1 || ![...candidates][0] || batches.size !== 1 || ![...batches][0]) reasons.push('Candidate results must be one fingerprint in one complete batch.');
   for (const stateId of requiredStateIds) {
-    const [initial, previous, current] = maps.map(map => map.get(stateId));
-    if (!initial || !previous || !current) { reasons.push(`${stateId}: baseline or candidate result is missing.`); continue; }
-    if (current.executionStatus !== 'complete' || current.metrics?.contract?.valid === false || !Number.isFinite(current.metrics?.score ?? current.score)) { reasons.push(`${stateId}: invalid candidate execution or comparison contract.`); continue; }
+    const matches = lists.map(runs => runs.filter(run => (run.state?.id || run.stateId) === stateId));
+    if (matches.some(items => items.length !== 1)) { reasons.push(`${stateId}: baseline or candidate result is missing or duplicated.`); continue; }
+    const [initial, previous, current] = matches.map(items => items[0]);
+    if (current.executionStatus !== 'complete' || current.metrics?.contract?.valid !== true || !Number.isFinite(current.metrics?.score ?? current.score)) { reasons.push(`${stateId}: invalid candidate execution or comparison contract.`); continue; }
     if (!current.compatibilityFingerprint || current.compatibilityFingerprint !== initial.compatibilityFingerprint || current.compatibilityFingerprint !== previous.compatibilityFingerprint) { reasons.push(`${stateId}: comparison input fingerprint changed.`); continue; }
     const score = current.metrics?.score ?? current.score; const original = initial.metrics?.score ?? initial.score; const old = previous.metrics?.score ?? previous.score;
     if (!Number.isFinite(original) || !Number.isFinite(old)) { reasons.push(`${stateId}: baseline score is not finite.`); continue; }
     if (score < original - maxRegression || score < old - maxRegression) reasons.push(`${stateId}: regression exceeds the allowed ${maxRegression}.`);
-    if (previous.acceptanceStatus === 'accepted' && current.acceptanceStatus !== 'accepted') reasons.push(`${stateId}: a previously accepted state lost acceptance.`);
+    if ([initial, previous].some(run => run.acceptanceStatus === 'accepted') && current.acceptanceStatus !== 'accepted') reasons.push(`${stateId}: a previously accepted state lost acceptance.`);
+    const currentBlockers = correctnessBlockers(current), priorBlockers = correctnessBlockers(previous);
+    for (const blocker of currentBlockers) if (!priorBlockers.has(blocker)) reasons.push(`${stateId}: new correctness blocker (${blocker}).`);
+    resolvedBlockers += [...priorBlockers].filter(blocker => !currentBlockers.has(blocker)).length;
+    acceptedGain += Number(current.acceptanceStatus === 'accepted') - Number(previous.acceptanceStatus === 'accepted');
+    resolvedFailures += failureCount(previous) - failureCount(current);
+    resolvedUnknowns += (previous.acceptance?.unverified?.length || 0) - (current.acceptance?.unverified?.length || 0);
     improvement += score - old; compared++;
   }
   const averageImprovement = compared ? improvement / compared : 0;
-  if (averageImprovement < minImprovement) reasons.push(`Average improvement ${averageImprovement.toFixed(6)} is below ${minImprovement}.`);
-  return { keep: reasons.length === 0, reasons, averageImprovement, comparedStates: compared, accepted: candidate.acceptance?.accepted === true && candidate.acceptance?.acceptanceStatus === 'accepted' };
+  if (!requiredStateIds.length) reasons.push('At least one required state must be compared.');
+  if (resolvedFailures < 0) reasons.push('Candidate introduces additional acceptance failures.');
+  if (resolvedUnknowns < 0) reasons.push('Candidate introduces additional verification gaps.');
+  const progress = acceptedGain > 0 || acceptedBatchGain > 0 || verifiedCoverageGain > 0 ? 'acceptance' : resolvedBlockers > 0 ? 'correctness' : resolvedFailures > 0 ? 'failures' : resolvedUnknowns > 0 ? 'verification' : 'visual';
+  if (progress === 'visual' && averageImprovement < minImprovement) reasons.push(`Average improvement ${averageImprovement.toFixed(6)} is below ${minImprovement}; no correctness or acceptance progress.`);
+  return { keep: reasons.length === 0, reasons, progress, acceptedGain, acceptedBatchGain, verifiedCoverageGain, resolvedBlockers, resolvedFailures, resolvedUnknowns, averageImprovement, comparedStates: compared, accepted: candidate.acceptance?.accepted === true && candidate.acceptance?.acceptanceStatus === 'accepted' };
 }
 
 /** Rank trustworthy defects by visual impact, shared reuse, reviewer severity and remaining uncertainty. */
 export function prioritizeMismatches({ config, runs = [] } = {}) {
   const queue = []; const prerequisites = []; const severityWeights = { minor: 0.25, major: 0.65, critical: 1 };
   const dimensionWeights = { geometry: 1.5, semantic: 1.5, typography: 1.3, iconography: 1.3, edge: 0.8, material: 1, alpha: 1, structural: 1, pixel: 0.6, context: 0.8, parent: 1, temporal: 1.2 };
-  for (const state of config.states || []) {
+  for (const state of scopedStates(config)) {
     if (state.required === false || state.exclusion) continue;
     const records = runs.filter(run => (run.state?.id || run.stateId) === state.id);
     if (records.length !== 1) { prerequisites.push({ stateId: state.id, kind: 'capture', reason: 'Exactly one current candidate run is required before selecting a repair.' }); continue; }
@@ -142,7 +187,7 @@ export function prioritizeMismatches({ config, runs = [] } = {}) {
       prerequisites.push({ stateId: state.id, kind: 'evidence', reason: 'Repair reference provenance, native capture or comparison contract before optimizing implementation.', findings: run.evidence?.reasons || run.acceptance?.reasons || [], runId: run.id }); continue;
     }
     const findings = run.vision?.findings || [];
-    const deficits = Object.entries(dimensionWeights).flatMap(([id, weight]) => Number.isFinite(run.metrics?.[id]?.score) ? [{ id, deficit: Math.max(0, 1 - run.metrics[id].score), weight }] : []);
+    const deficits = Object.entries(dimensionWeights).flatMap(([id, weight]) => Number.isFinite(run.metrics?.[id]?.score) && run.metrics?.[id]?.applicable !== false ? [{ id, deficit: Math.max(0, 1 - run.metrics[id].score), weight }] : []);
     const weightTotal = deficits.reduce((sum, item) => sum + item.weight, 0);
     const dimensionalDeficit = weightTotal ? deficits.reduce((sum, item) => sum + item.deficit * item.weight, 0) / weightTotal : Math.max(0, 1 - (run.metrics?.score ?? 0));
     const severity = findings.reduce((maximum, finding) => Math.max(maximum, severityWeights[finding.severity] ?? 0.5), 0);
@@ -222,6 +267,7 @@ function prepareEvaluationConfig({ config, originalRoot, candidateRoot, outputRo
 
 export async function runResearch({ configPath, profile, proposals = [], providerEnabled = false, vision = false, session, resume = false, promote = false, signal, evaluate = evaluateWithToolkit, onProgress = () => {} } = {}) {
   configPath = resolve(configPath || 'ui-research.config.json'); const { config, projectRoot } = loadConfig(configPath, { profile }); const policy = config.research || {};
+  const scopeErrors = scopeIssues(config); if (scopeErrors.length) throw new Error(scopeErrors.join('\n'));
   const implementationRoots = policy.implementationRoots || ['web'];
   if (!implementationRoots.length || implementationRoots.some(path => !path || path === '.' || isAbsolute(path) || path.split(/[\\/]/).includes('..') || FORBIDDEN.test(path))) throw new Error('research.implementationRoots must name safe implementation directories, excluding evaluator/reference/configuration paths.');
   for (const root of implementationRoots) safePath(projectRoot, root);
@@ -286,7 +332,7 @@ export async function runResearch({ configPath, profile, proposals = [], provide
       assertSession();
       if (hashMap(beforeProvider) !== hashMap(fileMap(checkpoint.best.candidateRoot))) throw new Error('Provider modified the read-only candidate snapshot. Use proposal JSON instead of direct edits.');
       writeJson(join(recordDir, 'proposal.json'), proposal);
-      const root = mirrorPath(sessionRoot, id, projectRoot); const record = { id, index, hypothesis: proposal.hypothesis || null, startedAt: new Date().toISOString(), decision: null, affectedStateIds: affectedStates(config, proposal.changedIds || proposal.changes?.map(change => change.path) || []), evaluatedStateIds: config.states.map(state => state.id) };
+      const root = mirrorPath(sessionRoot, id, projectRoot); const record = { id, index, hypothesis: proposal.hypothesis || null, startedAt: new Date().toISOString(), decision: null, affectedStateIds: affectedStates(config, proposal.changedIds || proposal.changes?.map(change => change.path) || []), evaluatedStateIds: scopedStates(config,{projectRoot}).map(state => state.id) };
       try {
         copyProject(checkpoint.best.candidateRoot, root, { extraFiles: sourceFiles(readJson(join(checkpoint.best.candidateRoot, 'ui-research.config.json')), checkpoint.best.candidateRoot) });
         const patch = applyProposal({ proposal, candidateRoot: root, implementationRoots, protectedPaths }); writeJson(join(recordDir, 'patch.json'), patch);
@@ -296,7 +342,7 @@ export async function runResearch({ configPath, profile, proposals = [], provide
         const candidate = await evaluateCandidate(root, id);
         assertSession();
         record.candidateFingerprint = candidate.runs?.[0]?.candidateFingerprint || hashMap(fileMap(root)); record.evaluationPath = candidate.evaluationPath;
-        const decision = compareCandidate({ baseline: checkpoint.baseline, best: checkpoint.best, candidate, requiredStateIds: config.states.filter(state => state.required !== false && !state.exclusion).map(state => state.id), minImprovement: policy.minImprovement ?? 0.001, maxRegression: policy.maxRegression ?? 0 });
+        const decision = compareCandidate({ baseline: checkpoint.baseline, best: checkpoint.best, candidate, requiredStateIds: scopedStates(config,{projectRoot}).filter(state => state.required !== false && !state.exclusion).map(state => state.id), minImprovement: policy.minImprovement ?? 0.001, maxRegression: policy.maxRegression ?? 0 });
         record.decision = decision.keep ? 'keep' : 'revert'; record.reasons = decision.reasons; record.averageImprovement = decision.averageImprovement; record.accepted = decision.accepted;
         if (decision.keep) { checkpoint.best = candidate; checkpoint.nonImproving = 0; } else checkpoint.nonImproving++;
       } catch (error) {

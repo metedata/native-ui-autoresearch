@@ -9,6 +9,7 @@ export type SurfaceOptions = {
 };
 export interface Surface {
   ready(): Promise<Surface>;
+  render(frame: {state: string; props?: Partial<SurfaceOptions>; time: number}): unknown;
   setState(state: string, options?: { slots?: Record<string, string>; transition?: {duration: number} }): unknown;
   setProps(props: Partial<SurfaceOptions>): unknown;
   seek(seconds: number): unknown;

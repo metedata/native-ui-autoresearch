@@ -89,3 +89,42 @@ test('optional capture failures remain visible without blocking required-state i
   } });
   assert.equal(result.iterations[0].decision, 'keep'); assert.equal(result.best.runs.find(run => run.state.id === 'window').executionStatus, 'error');
 });
+
+function comparedRun({score=.95,accepted=false,failures=['Content differs.'],semantic=0,...extra}={}) {
+ return {id:'run-rest',state:{id:'rest'},batchId:'one',candidateFingerprint:'candidate',compatibilityFingerprint:'fixed-inputs',executionStatus:'complete',acceptanceStatus:accepted?'accepted':'rejected',acceptance:{failures,unverified:[]},metrics:{score,contract:{valid:true},semantic:{score:semantic}},...extra};
+}
+function compareRuns(previous,current,options={}) { const best={runs:[previous]}; return compareCandidate({baseline:best,best,candidate:{runs:[current]},requiredStateIds:['rest'],...options}); }
+test('semantic fixes and newly accepted states are kept when pixel score is unchanged',()=>{
+ const old=comparedRun(),fixed=comparedRun({accepted:true,failures:[],semantic:1});
+ const result=compareRuns(old,fixed); assert.equal(result.keep,true,result.reasons.join());assert.equal(result.progress,'acceptance');assert.equal(result.averageImprovement,0);
+ const stillRejected=comparedRun({failures:['Visual score is low.'],semantic:1});
+ assert.equal(compareRuns(old,stillRejected).keep,true);
+});
+test('pixel improvements cannot introduce semantic, geometry, or behavior failures',()=>{
+ const old=comparedRun({semantic:1,failures:['Visual score is low.']});
+ for(const metrics of [{semantic:{score:0}},{geometry:{passed:false,maxDelta:5}},{temporal:{valid:false}},{temporal:{valid:true,motionGeometry:{status:'rejected'}}}]) {
+  const current=comparedRun({score:.96,semantic:1,failures:['Visual score is low.']});Object.assign(current.metrics,metrics);
+  const result=compareRuns(old,current);assert.equal(result.keep,false);assert.match(result.reasons.join(),/new correctness blocker/);
+ }
+});
+test('acceptance progress preserves explicit regression budgets and cannot hide duplicate results',()=>{
+ const old=comparedRun(),fixed=comparedRun({score:.94,accepted:true,failures:[],semantic:1});
+ assert.equal(compareRuns(old,fixed).keep,false);
+ assert.equal(compareRuns(old,fixed,{maxRegression:.02}).keep,true);
+ const best={runs:[old]};const candidate={runs:[fixed,fixed]};assert.equal(compareCandidate({baseline:best,best,candidate,requiredStateIds:['rest'],maxRegression:.02}).keep,false);
+});
+
+test('batch acceptance progress from verified behavior is kept without a pixel change',()=>{
+ const previous=comparedRun({accepted:true,semantic:1,failures:[]}),best={runs:[previous],acceptance:{accepted:false,acceptanceStatus:'unverified'}};
+ const candidate={runs:[structuredClone(previous)],acceptance:{accepted:true,acceptanceStatus:'accepted'}};
+ const result=compareCandidate({baseline:best,best,candidate,requiredStateIds:['rest']});assert.equal(result.keep,true,result.reasons.join());assert.equal(result.acceptedBatchGain,1);
+ assert.equal(compareCandidate({baseline:candidate,best:candidate,candidate:best,requiredStateIds:['rest']}).keep,false);
+});
+
+test('one newly verified journey counts as progress even when another journey remains unverified',()=>{
+ const stateRun=comparedRun({accepted:true,semantic:1,failures:[]}),journey=id=>({id,status:'unverified',behaviorVerified:false});
+ const best={runs:[stateRun],acceptance:{accepted:false,acceptanceStatus:'unverified',coverage:{journeys:[journey('first'),journey('second')]}}};
+ const candidate=structuredClone(best);candidate.acceptance.coverage.journeys[0]={id:'first',status:'verified',behaviorVerified:true};
+ const result=compareCandidate({baseline:best,best,candidate,requiredStateIds:['rest']});assert.equal(result.keep,true,result.reasons.join());assert.equal(result.verifiedCoverageGain,1);
+ assert.equal(compareCandidate({baseline:best,best:candidate,candidate:best,requiredStateIds:['rest']}).keep,false);
+});

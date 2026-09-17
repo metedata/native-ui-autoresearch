@@ -1,0 +1,7 @@
+{
+  "version": "0.3.0",
+  "path": "../..",
+  "pathBase": "directory-containing-this-file",
+  "revisionPolicy": "Use the enclosing repository checkout; each experiment records its exact evaluator and implementation fingerprints.",
+  "repository": "https://github.com/metedata/native-ui-autoresearch"
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "stateId": "settings.main.light",
+  "kind": "native",
+  "revision": "2026-09-17T15-17-59-338Z-045005a9",
+  "capturedAt": "2026-09-17T15:16:19Z",
+  "imageSha256": "2201a02c2d810e5174d83ce92546ea7b0d981cfea41fd48b547e4d93a3062c39",
+  "nativeBuild": "com.apple.Preferences-9916b2d3e58ff38ac805174a923576e00d5021141162a44926d6e0d8bc6fcae9",
+  "fixture": "clean-settings-root",
+  "fixtureHash": "96d93d16ccb8fa4fd4000c65fd05818e4fb5e0056ac44ebde4244ebc94819bfa",
+  "environment": {
+    "platform": "ios",
+    "os": "iOS 26.5 (23F77) Simulator",
+    "theme": "light",
+    "interaction": "main",
+    "backdrop": "settings-system-background",
+    "displayScale": 3,
+    "locale": "en-US",
+    "colorSpace": "srgb",
+    "accessibility": {
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false
+    },
+    "device": "Native UI Settings Screen"
+  },
+  "capture": {
+    "logicalBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "cropBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "pixelWidth": 1206,
+    "pixelHeight": 2622,
+    "padding": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "cursor": "hidden",
+    "phase": null,
+    "contextImage": "contextImage.png",
+    "contextSha256": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e",
+    "parentBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 402,
+      "height": 874
+    },
+    "stabilization": {
+      "frames": 3,
+      "interval": 150,
+      "method": "consecutive image hashes and stable target bounds; full original image retained",
+      "originalPixelsRetained": true,
+      "samples": [
+        {
+          "comparisonHash": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e",
+          "elapsedMs": 61.36596202850342,
+          "sha256": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e"
+        },
+        {
+          "comparisonHash": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e",
+          "elapsedMs": 275.9840488433838,
+          "sha256": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e"
+        },
+        {
+          "comparisonHash": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e",
+          "elapsedMs": 492.387056350708,
+          "sha256": "a4ae597978d71db7d60330c791913ebef14e51c2d942122c6d4d74877ad0da0e"
+        }
+      ],
+      "scope": "full-capture",
+      "stable": true,
+      "target": {}
+    },
+    "elements": {
+      "Settings": {
+        "height": 106,
+        "width": 402,
+        "x": 0,
+        "y": 62,
+        "source": "native-accessibility"
+      },
+      "AdditionalDimmingOverlay": {
+        "height": 272,
+        "width": 642,
+        "x": -120,
+        "y": 738,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.primaryAppleAccount": {
+        "height": 90.33333333333331,
+        "width": 370,
+        "x": 16,
+        "y": 168,
+        "source": "native-accessibility"
+      },
+      "apple.id": {
+        "height": 60.333333333333314,
+        "width": 60,
+        "x": 32,
+        "y": 183,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.followUpItem.com.apple.icloud.gm": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 293.3333333333333,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.general": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 380.33333333333337,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.accessibility": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 432.3333333333333,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.actionButton": {
+        "height": 51.99999999999994,
+        "width": 370,
+        "x": 16,
+        "y": 484.3333333333333,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.siri": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 536.3333333333333,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.camera": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 588.3333333333333,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.homeScreen": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 640.3333333333333,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.search": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 692.3333333333334,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.standBy": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 744.3333333333334,
+        "source": "native-accessibility"
+      },
+      "com.apple.settings.screenTime": {
+        "height": 52,
+        "width": 370,
+        "x": 16,
+        "y": 831.3333333333334,
+        "source": "native-accessibility"
+      },
+      "Toolbar": {
+        "height": 86,
+        "width": 402,
+        "x": 0,
+        "y": 788,
+        "source": "native-accessibility"
+      },
+      "magnifyingglass": {
+        "height": 18.66666666666663,
+        "width": 20.33333333333333,
+        "x": 45.99999999999994,
+        "y": 812.3333333333334,
+        "source": "native-accessibility"
+      }
+    },
+    "geometryProvenance": "Original complete native capture; no resizing."
+  },
+  "provenance": {
+    "adapter": "XCTest",
+    "origin": "native",
+    "version": "1.1.0",
+    "journeyId": "settings-main-screen",
+    "trace": "references/.records/settings.main.light/2026-09-17T15-17-59-338Z-045005a9/journey.json",
+    "sourceImage": "references/.records/settings.main.light/2026-09-17T15-17-59-338Z-045005a9/original.png",
+    "sourceManifest": "references/.records/settings.main.light/2026-09-17T15-17-59-338Z-045005a9/native-manifest.json",
+    "attestedBy": "native operator capture manifest",
+    "sourceManifestSha256": "aa0dad5b3e0b55d8dd30aab84741aea6bdf58574dbdf11adcc0966627c4f6248",
+    "originalLocations": {
+      "sourceManifest": "/tmp/native-ui-settings-screen/replay/attachments/EDF1D255-EFE4-48F0-B921-5E86D29F878D.json",
+      "resultBundle": "/tmp/native-ui-settings-screen/replay/journey.xcresult",
+      "note": "Original capture locations; the retained sourceManifest above is the portable evidence. The XCTest result bundle is not distributed."
+    },
+    "binarySha256": "9916b2d3e58ff38ac805174a923576e00d5021141162a44926d6e0d8bc6fcae9"
+  },
+  "sourceHashes": {},
+  "notes": "Recorded from original native pixels; HTML fidelity has not been evaluated. No source-to-build mapping was captured; source-assisted completeness is unverified."
+}

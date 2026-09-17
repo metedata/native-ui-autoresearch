@@ -33,7 +33,7 @@ export function visionSchema(maxFindings = 8) {
   return {
     type: "object",
     additionalProperties: false,
-    required: ["overallScore", "pass", "summary", "findings", "nextFixes", "methodologyNotes"],
+    required: ["overallScore", "pass", "summary", "findings", "nextFixes", "methodologyNotes", "methodologyConcerns"],
     properties: {
       overallScore: { type: "number", minimum: 0, maximum: 1 },
       pass: { type: "boolean" },
@@ -57,7 +57,21 @@ export function visionSchema(maxFindings = 8) {
         }
       },
       nextFixes: { type: "array", items: { type: "string" } },
-      methodologyNotes: { type: "array", items: { type: "string" } }
+      methodologyNotes: { type: "array", items: { type: "string" } },
+      methodologyConcerns: {
+        type: "array", maxItems: maxFindings,
+        items: {
+          type: "object", additionalProperties: false,
+          required: ["category", "blocking", "description", "evidence", "resolution"],
+          properties: {
+            category: { type: "string", enum: ["crop", "reference", "state", "fixture", "backdrop", "metric", "other"] },
+            blocking: { type: "boolean" },
+            description: { type: "string", minLength: 1 },
+            evidence: { type: "string", minLength: 1 },
+            resolution: { type: "string", minLength: 1 }
+          }
+        }
+      }
     }
   };
 }
@@ -80,7 +94,7 @@ function visionPrompt({ config, state, metrics }) {
     "Look for concrete subtle differences: bounds, spacing, alignment, font weight, line breaks, glyph identity, icon tint, blur, backdrop color pickup, shadow softness, border/refraction. Do not infer interaction behavior or sibling consistency from one still. Additional labeled context/sequence images may follow the first three images.",
     "Do not give generic advice. Each finding must identify a visible delta and a scoped fix.",
     "For every finding, provide confidence from 0 to 1 and concrete evidence identifying the native versus HTML observation; distinguish uncertain interpretation from directly visible differences.",
-    "Also review the methodology. If the crop, reference, state identity, content fixture, backdrop, or metric appears untrustworthy, record that in methodologyNotes instead of proposing a CSS fix.",
+    "Record neutral observations about the comparison in methodologyNotes; these do not block acceptance. Put concrete crop, reference, state identity, fixture, backdrop, or metric concerns in methodologyConcerns with visible evidence and a resolution. Set blocking:true when the concern prevents a trustworthy fidelity judgment, otherwise false. An empty concerns array explicitly means no methodology blocker was found. Do not turn a matching crop or a helpful explanatory note into a blocker.",
     `Return at most ${config.vision.maxFindings || 8} findings as JSON matching the provided schema.`
   ].filter(Boolean).join("\n\n");
 }

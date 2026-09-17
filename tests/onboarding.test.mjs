@@ -14,12 +14,14 @@ test('init creates a separate discovery project without invented native states o
   assert.ok(result.config.dimensions.length > 0);
   assert.match(readFileSync(join(root, 'Web/CONTEXT.md'), 'utf8'), /Native app: Example/);
   assert.ok(readFileSync(join(root, 'Web/CONTEXT.md'), 'utf8').includes(source));
-  assert.equal(JSON.parse(readFileSync(join(root, 'Web/fixtures/default.json'))).implementationStatus, 'app-bridge-required');
-  assert.match(readFileSync(join(root, 'Web/AGENTS.md'), 'utf8'), /agent-context\/docs\/AGENT_WORKFLOW.md/);
+  assert.equal(JSON.parse(readFileSync(join(root, 'Web/fixtures/default.json'))).implementationStatus, 'observe-first');
+  assert.match(readFileSync(join(root, 'Web/AGENTS.md'), 'utf8'), /confirmed scope/);
   assert.match(readFileSync(join(root, 'Web/CLAUDE.md'), 'utf8'), /Read AGENTS.md/);
-  assert.match(readFileSync(join(root, 'Web/agent-context/TOOLKIT.md'), 'utf8'), /Toolkit checkout:/);
-  assert.match(readFileSync(join(root, 'Web/agent-context/prompts/HANDOFF_TEMPLATE.md'), 'utf8'), /Candidate fingerprint/);
-  assert.ok(existsSync(join(root, 'Web/agent-context/templates/reference-metadata.template.json')));
+  const locator=JSON.parse(readFileSync(join(root, 'Web/toolkit.json')));
+  assert.ok(locator.path); assert.ok(locator.commit);
+  assert.equal(existsSync(join(root,'Web/agent-context')),false);
+  assert.equal(result.config.scope.status,'draft');
+  assert.equal(result.config.export.manifest,'assets/manifest.json');
   assert.throws(() => initializeProject({ directory: join(root, 'Web') }), /Refusing to overwrite/);
 });
 test('doctor reports missing source, target and malformed native metadata without launching app', async t => {

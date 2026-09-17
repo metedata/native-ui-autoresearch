@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "settings-main-screen",
+  "platform": "ios",
+  "environment": {
+    "bundleId": "com.apple.Preferences",
+    "mode": "binary-only",
+    "disposable": true,
+    "fixture": {
+      "id": "clean-settings-root",
+      "deviceSetup": "new simulator with no signed-in account",
+      "statusBar": {
+        "time": "9:41",
+        "dataNetwork": "wifi",
+        "wifiBars": 3,
+        "cellularBars": 4,
+        "batteryState": "charged",
+        "batteryLevel": 100
+      }
+    },
+    "theme": "light",
+    "backdrop": "settings-system-background"
+  },
+  "requires": [
+    "observe",
+    "capture",
+    "originalResolution"
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "state": "settings.main.light",
+      "expected": {
+        "present": [
+          {
+            "role": "application",
+            "label": "Settings"
+          }
+        ]
+      },
+      "stabilization": {
+        "frames": 3,
+        "interval": 150,
+        "timeout": 12000
+      }
+    }
+  ]
+}
